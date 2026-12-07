@@ -1,0 +1,281 @@
+{
+ "mark-check": {
+  "made_utc": "2026-11-29T18:36:14Z",
+  "source": "data/raw/dp_mark_1h",
+  "liquidations": [
+   {
+    "period": "train",
+    "coin": "LINAUSDT",
+    "event_utc": "2021-11-07 07:00",
+    "bar_utc": "2021-11-07 06:00",
+    "liq_px": 0.08660927812705882,
+    "margin_lost_usdt": 45.7273169562518,
+    "file": "LINAUSDT-1h-2021-11.zip",
+    "result": "missing (not downloaded yet)"
+   },
+   {
+    "period": "train",
+    "coin": "NEARUSDT",
+    "event_utc": "2021-12-15 05:00",
+    "bar_utc": "2021-12-15 04:00",
+    "liq_px": 15.348465049019605,
+    "margin_lost_usdt": 40.16377236859876,
+    "file": "NEARUSDT-1h-2021-12.zip",
+    "mark_high": 17.30713445,
+    "result": "mark also reached the liquidation price"
+   },
+   {
+    "period": "train",
+    "coin": "TRBUSDT",
+    "event_utc": "2023-12-31 19:00",
+    "bar_utc": "2023-12-31 18:00",
+    "liq_px": 418.6855294117647,
+    "margin_lost_usdt": 40.30684986270194,
+    "file": "TRBUSDT-1h-2023-12.zip",
+    "result": "missing (not downloaded yet)"
+   },
+   {
+    "period": "seen",
+    "coin": "BANANAS31USDT",
+    "event_utc": "2025-07-11 02:00",
+    "bar_utc": "2025-07-11 01:00",
+    "liq_px": 0.054805882352941176,
+    "margin_lost_usdt": 39.9601937704233,
+    "file": "BANANAS31USDT-1h-2025-07.zip",
+    "result": "missing (not downloaded yet)"
+   },
+   {
+    "period": "seen",
+    "coin": "HEMIUSDT",
+    "event_utc": "2026-09-02 03:00",
+    "bar_utc": "2026-09-02 02:00",
+    "liq_px": 0.0211877777505,
+    "margin_lost_usdt": 27.795854937973274,
+    "file": "HEMIUSDT-1h-2026-09.zip",
+    "result": "missing (not downloaded yet)"
+   }
+  ],
+  "checked": 1,
+  "missing": 4
+ },
+ "btc-exposure": {
+  "made_utc": "2026-11-29T18:36:20Z",
+  "target_hedged_over_nav": 0.5714285714285714,
+  "books": {
+   "carry_a_from_2020": {
+    "start": "2020-01-01 00:00",
+    "funding_usdt": 4601.29526237758,
+    "logged_funding_usdt": 4601.29526237758,
+    "years": {
+     "2020": {
+      "return": 0.10791143025629424,
+      "funding_usdt": 1132.8761638349633,
+      "rate_sum_on_notional": 0.17252078,
+      "hedged_over_nav_mean": 0.5649922382098407,
+      "hedged_over_nav_min": 0.28093062263879903,
+      "hedged_over_nav_max": 0.7415202516623995,
+      "payments": 1097
+     },
+     "2021": {
+      "return": 0.1877550809012507,
+      "funding_usdt": 2086.035302445029,
+      "rate_sum_on_notional": 0.30608423,
+      "hedged_over_nav_mean": 0.4787791246139259,
+      "hedged_over_nav_min": 0.28325365780125744,
+      "hedged_over_nav_max": 0.770937208857292,
+      "payments": 1095
+     },
+     "2022": {
+      "return": 0.01222102217238441,
+      "funding_usdt": 154.92593557496718,
+      "rate_sum_on_notional": 0.04164925,
+      "hedged_over_nav_mean": 0.2570525385306576,
+      "hedged_over_nav_min": 0.1427393951738293,
+      "hedged_over_nav_max": 0.4371274948253432,
+      "payments": 1095
+     },
+     "2023": {
+      "return": 0.02162208852218983,
+      "funding_usdt": 297.53500515252233,
+      "rate_sum_on_notional": 0.07865712000000001,
+      "hedged_over_nav_mean": 0.25825626280060177,
+      "hedged_over_nav_min": 0.14955069943362426,
+      "hedged_over_nav_max": 0.39403076725380404,
+      "payments": 1095
+     },
+     "2024": {
+      "return": 0.06782684631730018,
+      "funding_usdt": 929.9228553700847,
+      "rate_sum_on_notional": 0.11956883000000001,
+      "hedged_over_nav_mean": 0.5355199878843694,
+      "hedged_over_nav_min": 0.34611742285014424,
+      "hedged_over_nav_max": 0.7492929706169591,
+      "payments": 1098
+     }
+    },
+    "resizes": [
+     {
+      "utc": "2020-01-29 00:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2020-10-22 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2020-11-05 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2020-11-18 08:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2020-12-17 08:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2020-12-27 00:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2021-01-02 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2021-01-07 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2021-02-20 00:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2024-11-12 08:00",
+      "why": "reserve too small"
+     }
+    ],
+    "topups_by_year": {
+     "2020": 8,
+     "2021": 4,
+     "2024": 3
+    }
+   },
+   "carry_a_from_b_first_fill": {
+    "start": "2021-01-01 01:00",
+    "funding_usdt": 3027.6513762843556,
+    "logged_funding_usdt": 3027.6513762843556,
+    "years": {
+     "2021": {
+      "return": 0.18318878233074432,
+      "funding_usdt": 1858.6316504052356,
+      "rate_sum_on_notional": 0.30585670000000004,
+      "hedged_over_nav_mean": 0.46531225674777316,
+      "hedged_over_nav_min": 0.26486677548334014,
+      "hedged_over_nav_max": 0.7579726497673721,
+      "payments": 1094
+     },
+     "2022": {
+      "return": 0.011455053288194295,
+      "funding_usdt": 130.56771773825577,
+      "rate_sum_on_notional": 0.04164925,
+      "hedged_over_nav_mean": 0.24104193990322312,
+      "hedged_over_nav_min": 0.1338882768923619,
+      "hedged_over_nav_max": 0.409735192541952,
+      "payments": 1095
+     },
+     "2023": {
+      "return": 0.02028224324965655,
+      "funding_usdt": 250.75508775098928,
+      "rate_sum_on_notional": 0.07865712000000002,
+      "hedged_over_nav_mean": 0.2423863928951314,
+      "hedged_over_nav_min": 0.14028395987070036,
+      "hedged_over_nav_max": 0.3699757249967792,
+      "payments": 1095
+     },
+     "2024": {
+      "return": 0.06405463457802663,
+      "funding_usdt": 787.6969203898732,
+      "rate_sum_on_notional": 0.11956883000000001,
+      "hedged_over_nav_mean": 0.505026989142932,
+      "hedged_over_nav_min": 0.32517037460115633,
+      "hedged_over_nav_max": 0.6862560753647473,
+      "payments": 1098
+     }
+    },
+    "resizes": [
+     {
+      "utc": "2021-01-03 08:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2021-02-08 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2021-03-14 00:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2024-11-11 16:00",
+      "why": "reserve too small"
+     },
+     {
+      "utc": "2024-12-05 08:00",
+      "why": "reserve too small"
+     }
+    ],
+    "topups_by_year": {
+     "2021": 4,
+     "2024": 2
+    }
+   },
+   "b_engine_btc": {
+    "start": "2021-01-01 01:00",
+    "funding_usdt": 3715.2952392295415,
+    "logged_funding_usdt": 3715.295239229535,
+    "years": {
+     "2021": {
+      "return": 0.18985357248610302,
+      "funding_usdt": 1982.8860421113152,
+      "rate_sum_on_notional": 0.3058567,
+      "hedged_over_nav_mean": 0.5715326247596303,
+      "hedged_over_nav_min": 0.41700924508164866,
+      "hedged_over_nav_max": 0.7122577379378796,
+      "payments": 1094
+     },
+     "2022": {
+      "return": 0.020043820249673105,
+      "funding_usdt": 259.7133397940596,
+      "rate_sum_on_notional": 0.04164925,
+      "hedged_over_nav_mean": 0.49509649346075185,
+      "hedged_over_nav_min": 0.34784087490085525,
+      "hedged_over_nav_max": 0.6757237442616618,
+      "payments": 1095
+     },
+     "2023": {
+      "return": 0.042584391428498014,
+      "funding_usdt": 551.4168937559114,
+      "rate_sum_on_notional": 0.07865712000000002,
+      "hedged_over_nav_mean": 0.5613356455563719,
+      "hedged_over_nav_min": 0.3839993601507186,
+      "hedged_over_nav_max": 0.676985380700562,
+      "payments": 1095
+     },
+     "2024": {
+      "return": 0.06957292824662242,
+      "funding_usdt": 921.2789635682491,
+      "rate_sum_on_notional": 0.11956883000000001,
+      "hedged_over_nav_mean": 0.5779925146328955,
+      "hedged_over_nav_min": 0.48326532261700206,
+      "hedged_over_nav_max": 0.693783690649515,
+      "payments": 1098
+     }
+    },
+    "decisions": 210,
+    "decisions_growth_scaled_down": 41,
+    "resizes": 3
+   }
+  }
+ }
+}

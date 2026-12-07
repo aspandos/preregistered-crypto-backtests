@@ -1,0 +1,333 @@
+# Risk brake on BTC and ETH: hold both on Binance spot, and cut the holding to half or to cash when risk readings
+# from data no bot reads yet are high. Long or cash only. Checked daily, slow by design.
+# Pre-registration, written 3 Dec 2026 at about 18:10 UTC, before any riskbrake code existed and before any file of
+# the signal datasets (1m klines, metrics, bookDepth, premium, mark, index, spot against futures) was opened for this
+# study: only their file names and sizes were listed (about 18:05 UTC). No reading, rank, level or return of these rules has
+# been computed. What had been seen before is listed in [riskbrake.disclosure].
+#
+# Why this study exists. 113 versions were scored in this project and none passed; costs decided most of them. The
+# owner's realistic goal since 29 Nov 2026 is smaller drops at a fair return, not a high win rate, and slow rules that
+# trade a few times a year. The project also holds about 390 GB of Binance Vision data that the four running paper
+# bots don't read. The owner asked how it gets used, then (3 Dec 2026) asked to use
+# that data as fully as possible and (3 Dec 2026) agreed to this study and to the waiting-orders measurement. This study is
+# where the idle datasets get one fair, pre-written test at a slow horizon.
+#
+# Honest odds, stated before any number. A volatility-sized book is known to drop less than holding (slowtrend's
+# sizing alone took the worst drop from 82% to 61% on 2018-2024). Whether the other data adds anything beyond
+# volatility is open and probably small: the liquidity study found that order-book depth mostly mirrors volatility,
+# and volbot3 found that open interest, long/short ratios, premium and depth changed nothing for a 4-hour bot on
+# volatile coins. A brake built on readings ranked against their own last year also can't protect in a slow grind
+# down: once high risk becomes normal, the brake lets go. One forward year can't prove an edge (see [riskbrake.power]).
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every version ever run is listed in riskbrake/report.md and research/ledger.toml.
+#
+# Paper only. No exchange account, no API key, no orders. "Risk brake" names a paper rule. A result here is not advice
+# to buy, sell or hold anything.
+
+registered_utc = "2026-12-03"
+
+[riskbrake.user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens riskbrake/report.md on the PC. On the first screen they see, after measured costs, for each of the three brakes on the train years and on 2025-Oct 2026: the return a year, the worst drop next to holding BTC and ETH, and the same next to cash, a random brake and slow trend V1, all marked 'not evidence'. One line says whether the extra data did anything beyond the volatility-only brake.",
+  "2. A later reader finds this file's commit, dated before any signal file was opened. They see three versions, the rule by which a dataset earns its place from past data only, and a run log showing that 2025-Oct 2026 was read once and nothing was chosen from it.",
+  "3. On 27 Jan 2027 the final report shows the brake's first 7 forward weeks next to slow trend's, marked 'demo, not a verdict'. The verdict comes once, after 52 forward weeks.",
+  "4. Each week a scheduled run tops up the forward files under the owner's yes and writes one screen the owner can read: the brake's level now, which readings are high, and the paper book against holding. It holds no verdict.",
+]
+
+[riskbrake]
+instrument = "Binance spot BTCUSDT and ETHUSDT, long or USDT cash; no shorts, no hedge, no leverage, no borrowing"
+venue_why = "holding is a spot position: no funding, no liquidation, and slow trend V1 (the baseline) is on spot too. The readings come from the USD-M perpetual's data; they only decide how much spot is held"
+capital_usdt = 10000             # starting capital; the book compounds (NAV)
+split = "half the book per coin: each coin's target is 0.5 x its level x NAV, level in {1, 0.5, 0}"
+timezone = "UTC for every clock time below"
+decision_time = "every day at 00:00 UTC, from data stamped before 00:00"
+fill_time = "the open of the spot 1h bar starting 01:00 UTC, one hour after the decision"
+fill_fallback = "if that bar is missing, the open of the coin's first existing bar in the next 23 hours; if none, the coin isn't traded that day (counted) and keeps its holdings"
+only_cuts = "every reading can only lower the holding below the full 50/50 book. No reading opens a short, a hedge or more than the full holding, and none is traded as an entry signal: the crowded-funding fade stays closed"
+
+[riskbrake.data]
+# Every file is a Binance Vision zip with a .zip.ok checksum marker, read in memory with python -I, never extracted.
+# A run opens no file dated after its period's last day. Coverage from the file names (listed 3 Dec 2026, about 18:05 UTC):
+candles_1m = "data/raw/dp_klines_1m (batch b5, USD-M 1m klines, monthly): BTCUSDT and ETHUSDT 2020-01 .. 2026-11; daily files in data/raw/dp_klines_1m_daily from 2026-12-01"
+futures_stats = "data/raw/dp_metrics (batch b2, 5-minute snapshots, daily): BTCUSDT 2020-09-01 .. 2026-11-28, ETHUSDT 2021-12-01 .. 2026-11-28"
+book_depth = "data/derived/bookdepth (the cost model's tables built from data/raw/dp_bookDepth, batch b4, by lmap.costs.book: half-hour medians per level with its frozen and stuck rules): BTCUSDT and ETHUSDT from 2023-01-01"
+premium = "data/raw/dp_premium_1h (batch b1, premiumIndexKlines 1h, monthly): both coins 2020-01 .. 2026-10"
+mark = "data/raw/dp_mark_1h (batch b1, markPriceKlines 1h): both coins 2020-01 .. 2026-10"
+index = "data/raw/dp_index_1h (batch b1, indexPriceKlines 1h): both coins 2020-01 .. 2026-10"
+spot = "data/raw/dp_spot_1h (batch b6, spot klines 1h, monthly): both coins 2017-08 .. 2026-10"
+forward_files = "riskbrake/forward/preregistration.toml: own folders, own downloads, each asked of the owner with its size"
+load_check = "after the pre-registration commit and before any reading is computed: per dataset the columns, the stamp format and spacing, missing days and bars, and for the depth tables the share of unmeasured points. No reading, rank, level or return. If a column or level named below is absent, a dated amendment fixes the reading before it is computed"
+lag_rules = """Nothing stamped at or after the decision D (00:00 UTC) is read for D.
+1m and 1h bars: only bars that closed at or before D (open time < D).
+Metrics: snapshots stamped up to and including D - 5 min (the house rule of lmap.extra, the crowd study and volbot3).
+Depth: the cost table's half-hour points P <= D; a point's window is [P - 30 min, P - 1 min]."""
+
+# ---------------------------------------------------------------------------------------------
+# Readings: eight, in five families, one family per idle dataset. All are fixed here, before any of them is computed.
+
+[riskbrake.readings]
+# Each reading is one number per coin per day boundary D, built from the 7 days ending at D, and turned so that
+# higher means more risk for a holder. "Day X" is [X 00:00, X + 24 h). Why 7 days for all: one clock for every input,
+# slow enough for a rule that trades a few times a year, and the squared 1m returns still move the volatility reading
+# the morning after a crash day.
+vol = "candles family. DV(X) = sum of squared ln(close / previous close) over the perp's consecutive 1m bars inside day X (two bars one minute apart, both with trades). A day is valid with at least 1,296 such returns. vol(D) = sqrt(mean of DV over the valid days of the 7), needing at least 6 valid days"
+oi = "futures family. Mean of ln(sum_open_interest), open interest in coins, over the metrics snapshots stamped in [D - 7 d, D - 5 min]. Needs at least 6 of the 7 days with 259 or more of their 288 snapshots. High = more leverage standing in the market"
+crowd = "futures family. Mean of ln(count_long_short_ratio), the all-account long/short ratio, over the same snapshots and with the same data rule. High = the crowd leans long"
+sell = "futures family. Minus the mean of ln(sum_taker_long_short_vol_ratio), the taker buy/sell volume ratio, over the same snapshots and with the same data rule. High = takers sell more than they buy"
+thin = "book family. d1(P) = the geometric mean of the +1% and -1% median cumulative notional at the cost table's half-hour point P, over the sides lmap.costs.book.side_ok calls measured; a point with no measured side is skipped. Day value = median of d1 over the day's points P = X + 00:30 .. X + 24:00, needing 24 or more of the 48, divided by the perp's last 1m close of the day (depth in coins). thin(D) = minus ln(median of the day values of the 7 days), needing at least 4 valid days. High = thin books"
+froth = "premium family. Mean of the premium-index 1h closes (a fraction of the index) over the bars opened in [D - 7 d, D). Needs 151 or more of the 168 bars. High = the perpetual trades rich to its index, so longs pay up"
+gap = "spot family. Mean of |ln(mark 1h close / Binance spot 1h close)| over the hours opened in [D - 7 d, D) that have both bars; needs 151 or more. High = futures and spot have come apart, in either direction"
+xgap = "spot family. Mean of |ln(Binance spot 1h close / index 1h close)| over the same hours with the same data rule. High = Binance spot has come away from the index basket of exchanges"
+not_used = "the top-trader long/short ratios: no risk direction could be argued before the data, and a guessed sign would be a coin-flip vote. The 5m klines (b3), aggTrades (b7) and bookTicker (b8) belong to other work"
+
+[riskbrake.score]
+rank = "p(D) for a reading and a coin = (the number of its valid values on the 365 days before D that are below today's value + half of those equal to it) / the number valid. Needs today's value and at least 300 valid values"
+book_rank = "a reading's book-level rank = the mean of BTC's and ETH's ranks, or the one that exists (ETH's futures stats start in Dec 2021)"
+family_rank = "P_f(D) = the mean of the family's book-level reading ranks that exist at D"
+in_the_score = "a family is in the score at D if P_f exists at D and existed on at least 300 of the 365 days before D"
+score = "for a version at D: S(d) = the mean of P_f(d) over the version's families that are in the score at D and exist at d, for d = D - 365 .. D"
+thresholds = "q80(D) and q95(D) = the 0.80 and 0.95 quantiles (numpy.quantile, linear) of S(d), d = D - 365 .. D - 1, needing at least 300 values. They set themselves from the past year, so nothing is tuned"
+raw_level = "L*(D) = 0 if S(D) > q95(D); 0.5 if S(D) > q80(D); else 1. If S(D) or a threshold can't be computed, L*(D) = L*(D - 1) (carried, counted); before the first computed level there is no decision"
+why_80_95 = "round numbers fixed before any data: a brake that is on about one day in five and fully out about one day in twenty, before the 7-day rule below lengthens each spell"
+applied_level = "L(D) = the lowest raw level of the last 7 days, min of L*(D - 6) .. L*(D). So the brake tightens the morning after a high reading, and the full holding comes back only after 7 days in a row of readings that allow it; from cash, half comes back first if the readings still say half"
+one_brake = "one level for the whole book, from both coins' readings together. Why: crashes hit both coins at once, two coins' readings are less noisy than one's, and each coin then makes exactly half of the brake's trades"
+
+# ---------------------------------------------------------------------------------------------
+# Versions: three, the brief's cap. Each is one ledger try.
+
+[riskbrake.versions.VOL]
+families = ["candles"]
+reason = "the yardstick: a brake on volatility alone, from the 1m candles. Whether the other data adds anything is judged against it"
+[riskbrake.versions.ALL]
+families = ["candles", "futures", "book", "premium", "spot"]
+reason = "every idle dataset with one equal vote and no judgement: the plain reading of 'squeeze the data'. A family joins as soon as it is in the score (the book family about Sep 2024)"
+[riskbrake.versions.EARNED]
+families = ["candles", "plus each family that earned its place for the calendar year"]
+reason = "more inputs mean more ways to fit, so a dataset has to earn its vote from past data only, by the rule below. If none earns it, EARNED is VOL, and that is a result"
+
+[riskbrake.earning]
+# Walk-forward, written before any data. The four extra families are candidates; candles is always in.
+refit = "each 1 Jan 00:00 UTC, from data before that instant only; the result decides the decisions of that calendar year"
+pair = "for a candidate family f: the two-family brake {candles, f}, built exactly as [riskbrake.score] says"
+window = "the days before the refit on which f was in that brake's score, from the first such day to 31 Dec. The family is a candidate only with at least 730 such days"
+test = "the window is cut into two halves at its middle day. In each half the book of {candles, f} and the book of VOL are run by this file's rules, each half on its own (starting in cash, sold at the end, the same costs). f earns its place for the year only if, in both halves, its book has a smaller max drawdown than VOL's and a total return at least VOL's"
+why = "it is the study's own goal (smaller drops without giving up return), asked twice on separate stretches. A family of pure noise passes roughly one time in ten (a guess: about one in three per half); with four candidates that is about 0.4 lucky entries a year, which the forward weeks have to survive"
+expected_first_candidacy = "a guess from the file dates, computed and reported by the code: premium and spot from 1 Jan 2024, futures from 1 Jan 2025, book from 1 Jan 2027. Before a family's first candidacy EARNED can't include it"
+forward = "decisions in Dec 2026 use the 1 Jan 2026 refit; decisions in 2027 use the 1 Jan 2027 refit, which reads data through 31 Dec 2026"
+
+# ---------------------------------------------------------------------------------------------
+# The book.
+
+[riskbrake.trading]
+target = "x_c(D) = 0.5 x Lc(D), where Lc is the applied level L, or 0 while the coin is stopped (see [riskbrake.loss_limits])"
+band = 0.10                      # of NAV, per coin
+trade_rule = "at a fill, coin c is traded to its target if the target differs from the last one traded to, or if its share of NAV has drifted 0.10 or more from the target; an exit to zero always executes. Otherwise the holding is left as it drifted"
+order = "sells before buys; a buy never borrows: its cost comes out of the cash it uses"
+holding = "quantities are constant between fills; the rest of NAV is USDT cash earning 0%"
+start_and_end = "each period starts in cash at its first decision and sells everything at its last exit fill, with the cost"
+
+[riskbrake.loss_limits]
+# The project's research priorities, 2 Dec 2026: fixed before any data.
+size_cap = "a coin is never bought above half the book, and a share that drifts to 0.60 of NAV or more is cut back at the next fill (the band). Nothing is borrowed, so the book can't lose more than it holds"
+stop = "per coin: A_c is the average fill price of the coin now held (buys average in by quantity, sells leave it, zero holdings reset it). If at a decision D the coin is held and its last spot 1h close before D is at or under 0.75 x A_c, the coin's raw level is 0 that day, for that coin only. The 7-day rule then keeps it out for 7 days; it comes back at the book's level with a new A_c"
+most_one_position_may_lose = "about 25% of what it cost, plus whatever the price moves in the day before the check and the hour to the fill, plus costs. With half the book per coin, one stopped position costs the book about 12.5% plus that gap. Every stop is listed in the report with its realized loss"
+why_25 = "far outside a normal day (BTC and ETH move about 3 to 4% a day) and well short of a crash-sized fall; a round number fixed before any data. It is a loss limit, not a trend filter: a position in profit has a cushion"
+coin_share_cap = "each coin makes half of the brake's trades by construction (one level for the book). Stops and drift resets are per coin and are counted apart. If one coin makes more than 60% of all fills in a period, the report says so beside the result"
+reported = "how much of the result the 5 best and the 5 worst brake episodes account for, the 5 best and 5 worst weeks, and the bigger coin's share (see [riskbrake.scoring])"
+
+[riskbrake.costs]
+venue = "spot"
+taker_fee = 0.0010               # per side on traded notional: slow trend's setting (lmap.slowtrend.engine.FEE), spot VIP0, no BNB discount
+spread_and_depth = "per fill, from the measured model lmap.costs.book.cost(coin, T = the fill bar's open time, side, Q = the traded notional): its half_spread and walk are added to the fee. The model's own fee (0.05%, the perpetual's) is not used"
+unmeasured = "where cost() returns nothing (no table, a frozen or stuck side, or the order doesn't fit) the two parts together are the 2 bp floor; where it labels the spread 'floor' the half-spread is that floor. Both are counted per period. Before 1 Jan 2023 there is no bookDepth, so every fill costs 0.12% a side, slow trend's rate"
+proxy = "bookDepth and the spread fit cover the perpetual, not spot. The perpetual's book stands in for the spot book of the same coin. For BTC and ETH and orders of a few thousand USDT both parts are a small fraction of a basis point, so the fee is nearly the whole cost. Valid for a book up to about 100,000 USDT"
+cash_rate = 0.0
+sensitivity = ["costs x 2", "costs x 0 (gross)", "slow trend's flat 0.12% a side on every fill", "half-spread x 1.7 and x 2.5 (the signal-time stress of docs/signal-spreads.md: the brake sells into stressed markets)", "cash earning 4% a year on the uninvested part (reported only)", "the decision at 06:00, 12:00 and 18:00 UTC with the fill an hour later (timing luck)"]
+
+[riskbrake.periods]
+warm_up = "candles from 1 Jan 2020; VOL's first level needs a year of ranks and then a year of scores (each at least 300 of 365 days) and 7 days of raw levels"
+train = ["first_decision", "2024-12-31"]
+train_first_decision = "the first Monday on which VOL has an applied level (expected about Sep 2021; computed from the files and reported). All three versions trade the same weeks"
+seen = ["2025-01-01", "2026-10-31"]
+week_rule = "weeks run Monday 01:00 fill to Monday 01:00 fill; a week belongs to the period of its Monday and is taken only if its exit fill is at or before 23:00 of the period's last day"
+not_scored = "1 Nov 2026 to the first forward decision: warm-up for the readings only"
+train_use = "code checks and the description in the report. The four checks of [riskbrake.pass_bar] are shown on train as a read, marked 'train, not evidence'. Nothing is chosen on train: the versions, readings, thresholds and windows are fixed here. Train may be run more than once while the code is built; every run is logged in out/riskbrake_runs.jsonl"
+seen_use = "read once, for all three versions together, after the train run is committed; logged in out/riskbrake_runs.jsonl (a started line before and a finished line after), marked 'seen, not evidence'. Nothing is chosen from it"
+why_no_history_counts = "BTC and ETH through Oct 2026 were already scored at this horizon by slow trend (train 2018-2024, seen 2025-Oct 2026), and the analyst knows the price path. So the verdict comes from forward weeks alone"
+forward_use = "riskbrake/forward/preregistration.toml, in the same commit: all three versions from the first Monday after this commit, whatever train and seen show; a demo on or after 27 Jan 2027; the verdict once after 52 weeks"
+stop_and_review = "if a version meets all four checks on train and on seen, the work stops there and is reported: a blind second read for lookahead and code bugs comes before the forward run is built. The forward decisions follow from public data, so a pause loses no week"
+
+[riskbrake.benchmarks]
+cash = "0% (and 4% a year as the sensitivity)"
+buy_and_hold = "HOLD: 50/50 BTC/ETH bought at the period's first fill with the same costs, never rebalanced, sold at the last exit fill with the cost. HOLD is the benchmark of checks 2 and 3. HOLD_BTC and HOLD_ETH are reported"
+always_in = "ALWAYS_IN (reported): this file's book with the level fixed at 1, so the band and the stop act alone. It shows what the brake itself adds"
+random_brake = """TWIN (scored, check 4): the version's own applied level series L(D) over the period's days, shifted in a circle by a
+random whole number of days in 1 .. N - 1, then traded by the same rules (the stop, the band, the costs of its own
+trades). 1,000 draws, seed 0; the twin's weekly return is the mean over the draws. It is a brake that is reduced for
+the same share of time, in spells of the same lengths, at random times: rule - twin is the timing. The spread of the
+twin's max drawdown over the draws is reported, with where the rule's falls in it."""
+yardstick = "VOL, for ALL and EARNED (see [riskbrake.extra_data])"
+slow_trend = "slow trend V1 over the same weeks, computed read-only with its own engine, files and costs (0.12% a side). Reported beside the brakes, not scored here. Nothing under slowtrend/ or src/lmap/slowtrend/ is changed"
+
+[riskbrake.scoring]
+weekly_return = "R(k) = V(k+1) / V(k) - 1, V(k) = NAV at the Monday 01:00 fill prices before that fill's trades; a week carries the costs of the fills inside it, and the last week also the final sale"
+cagr = "(V_end / V_start) ^ (365.25 / days) - 1, days from the first fill to the last exit fill"
+max_drawdown = "largest fall of NAV from its running peak, NAV marked at every spot 1h close (holdings at the last existing close) and at every fill; the cost of a final sale isn't in the marks"
+return_per_drawdown = "CAGR / max drawdown, signs kept. With a loss on both sides the comparison still means the same thing: better than simply holding a smaller amount"
+bootstrap_history = "moving blocks of 13 weeks, 10,000 reps, seed 0 (train and seen reads)"
+statistic_check1 = "mean weekly log return ln(1 + R(k)); its interval maps to a CAGR interval by exp(mean x 365.25 / 7) - 1"
+statistic_check4 = "mean of d(k) = R_rule(k) - R_TWIN(k), simple returns"
+n_tests = 3
+interval = 0.9833                # 1 - 0.05 / 3, two-sided, Bonferroni over the 3 versions
+episodes = "a brake episode is a run of days with L below 1, from the fill that cuts the book to the fill that restores it. Its value is ln(NAV end / NAV start) of the version minus the same of ALWAYS_IN over those fills. The report gives the sum over all episodes, the 5 best, the 5 worst, and each as a share of the sum"
+also_reported = [
+  "profit after costs in USDT and as total return, CAGR, annual volatility and Sharpe of weekly returns, worst week, worst month, max drawdown with its dates, time to recover",
+  "per calendar year: return and max drawdown of each version against HOLD",
+  "fills a year, brake episodes a year, turnover a year, cost drag in % a year with its measured and floor parts, mean exposure, the share of days at full, half and cash",
+  "per coin: the BTC and ETH halves on their own against holding the coin, and the bigger coin's share of the book's profit and of the brake's episode value",
+  "the 5 best and 5 worst weeks as a share of the total log return",
+  "every stop: date, coin, loss from the average cost, days out",
+  "per reading and family: valid days, the share of days its rank is above 0.80, and the rank correlation between families",
+  "EARNED: for each refit, each candidate's window, both halves' drawdowns and returns, and the decision",
+  "the sensitivities of [riskbrake.costs]",
+  "measured MDE80 = the factor of [riskbrake.power] x the bootstrap SE (check 1 and check 4)",
+  "the equity curves and drawdowns against HOLD, as derived charts (CC BY-NC-SA 4.0, credit Binance Vision)",
+]
+
+[riskbrake.extra_data]
+# How "does the extra data add anything" is judged, fixed before any data. On forward weeks for the verdict; shown on
+# train and seen as a read. One judgement each for ALL and EARNED, against VOL over the same weeks.
+helped = "max drawdown smaller than VOL's, CAGR / max drawdown at least VOL's, and the 97.5% interval (5% over the 2 comparisons) of the mean weekly return minus VOL's above zero"
+no_sign = "max drawdown not smaller than VOL's, or CAGR / max drawdown below VOL's"
+cannot_tell = "anything else"
+identical = "if EARNED had no extra family on any day of the period it is reported as 'no dataset earned a place', with no judgement"
+
+[riskbrake.power]
+# Before any data (an assumption, not a result). With about iid weekly returns, the smallest annualized Sharpe that
+# check 1 detects 80% of the time at the 98.33% interval is (z(1 - 0.0167/2) + z(0.80)) x sqrt(52.18 / weeks)
+# = 3.236 x sqrt(52.18 / weeks): about 3.2 on 52 forward weeks, 1.8 on about 171 train weeks, 2.4 on 94 seen weeks.
+# A true Sharpe of 1 passes check 1 on 52 weeks about 8 times in 100. Check 4 asks the same of the timing alone.
+# So after 52 weeks the likely verdicts are inconclusive, or fail if BTC and ETH fall over the year: a long-or-cash
+# book loses money in a falling year whatever its timing. 13-week blocks widen the history intervals further.
+mde_factor = 3.236
+mde80_sharpe_guess = {forward_52w = 3.2, train = 1.8, seen = 2.4}
+fills_a_year_guess = "about 10 to 20 brake episodes a year, each with 2 to 4 fills a coin, so very roughly 50 to 150 coin fills a year and under 1% of NAV a year in costs. A guess, counted in the report. The unit of every statistic is the week"
+
+[riskbrake.pass_bar]
+# PROPOSED to the owner on 3 Dec 2026, before any reading existed. Binding only after their yes, recorded as a dated
+# amendment here and in CRITERIA.md. It is slow trend's bar (CRITERIA.md section 19) with one change, in check 2.
+# It gives a verdict on forward weeks only (riskbrake/forward/preregistration.toml); on train and seen the same four
+# checks are shown as a read.
+status = "proposed"
+pass_if_all = [
+  "1. Beats cash: CAGR > 0, and the 98.33% interval of the mean weekly log return is above zero",
+  "2. Smaller drops: max drawdown at most three quarters of HOLD's over the same weeks (point estimates)",
+  "3. Paid for the drops: CAGR / max drawdown at least HOLD's (point estimates)",
+  "4. Timing, not just holding less: mean of rule - TWIN has its 98.33% interval above zero",
+]
+why_three_quarters = "slow trend asked for half, with a book that was 35% invested on average. This brake is built to hold the full book about two days in three, so half would ask for near-perfect timing. A random brake with the same time off is expected to land near 0.8 to 0.95 of HOLD's drop (a guess), so three quarters asks for more than holding less"
+fail_if_any = ["CAGR <= 0", "check 2 missed", "check 3 missed"]
+inconclusive = "CAGR > 0 and checks 2 and 3 met, but the interval of check 1 or of check 4 includes zero"
+win_rate = "never part of the bar"
+not_scored = "the train and seen reads; the sensitivities; the per-coin halves; ALWAYS_IN; slow trend V1; the other decision hours"
+
+[riskbrake.after_a_pass]
+# The house challenges (research/ledger.toml header), in this order. Nothing live starts from this study.
+steps = [
+  "1. The identical version on fresh data: a second forward year of the same version, under a new registration asked of the owner.",
+  "2. A blind second read for lookahead and code bugs, plus local-review (ask the owner whether the GPU is free first).",
+  "3. The robustness reads: each cost sensitivity, each half of the weeks, each coin, the other decision hours, the shares of the 5 best and 5 worst episodes and weeks.",
+  "4. No change after a pass: any tweak is a new version, in the ledger.",
+]
+
+[riskbrake.limits]
+items = [
+  "readings ranked against their own last year: a slow grind down makes high risk normal and the brake lets go; this is a brake on sudden risk, not a trend filter",
+  "the perpetual's book stands in for the spot book in the cost model; spot spreads and depth are not measured; one fill an hour after the decision at a 1h open, no partial fills",
+  "about 3% of bookDepth points are unmeasured (16 Apr to 19 May 2025, 10 to 15 Oct 2025 with frozen bids through the crash, 3 to 11 Sep 2026): the thin reading is missing or built from one side there, and sells in those weeks cost the floor",
+  "the earning rule compares two point estimates on two halves; it is noisy, and a lucky family can enter for a year",
+  "two coins on one exchange: exchange failure, frozen withdrawals, a USDT de-peg and tax aren't modelled",
+  "one market history; a year forward is one more path, not a sample of many",
+  "a book of 10,000 USDT growing with NAV; costs are valid to about 100,000 USDT",
+]
+
+[riskbrake.disclosure]
+seen = """The analyst (Claude Fable 5.2) knows the broad BTC and ETH price path from its training data, which runs to about
+mid-2026: the March 2020 crash, the 2020-21 bull run with the May 2021 fall, the 2022 fall (LUNA, FTX), the 2023-24
+recovery and much of 2025. It also knows the general findings that volatility-managed books fall less, and that high
+open interest and rich futures have come before liquidation cascades. That knowledge can't be removed. It is why the
+readings and their directions are fixed here before any file is opened, why every threshold sets itself from the
+past year, why a volatility-only version is the yardstick, and why no history number counts as evidence.
+Seen in this project before these rules were written (reports, notes and code, not the signal files):
+- BTC and ETH prices: slow trend's train and seen results (V1 +32.5% a year with a 40.7% worst drop on 2018-2024
+  against holding's 81.5%; its volatility sizing alone took the drop from 82% to 61%; holding fell 60.6% on
+  2025-Oct 2026), the day-trade, pattern, S1, carry and crowd studies on BTC, ETH and SOL, and trend + ML's note that
+  BTC fell 21.5% from 2 to 23 Nov 2026.
+- The 10 Oct 2025 crash: the 21:00 UTC alt crash was studied from trades (batch b9), and bookDepth's bids on BTC,
+  ETH and SOL are frozen or stuck from 10 to 15 Oct 2025 (docs/data-plan.md).
+- The bookDepth cost tables and the cost recheck: a BTC or ETH round trip costs about 10 bp at the perpetual's fee,
+  nearly all of it the fee; signal-time spreads widen 1.45 to 1.7 times at the 90th percentile.
+- The liquidity study (live book, 29 Nov to 2 Dec 2026): market makers pull bids in drops and refill within seconds;
+  the depth gauge mostly mirrors volatility and adds little beyond past 15-minute volatility.
+- Open interest, long/short ratios, premium and depth as inputs elsewhere: volbot3 (no change against its base
+  version on volatile coins, 4 h holds), the crowd study's B5 and B6 on BTC, the liquidation map built from BTC, ETH
+  and SOL open interest, and its long/short crowding extra (not supported).
+- Funding: the carry and funding studies read BTC, ETH and SOL funding levels for 2019-2026.
+No study here has computed a daily risk reading, a rank against a trailing year, or a brake on a BTC and ETH book.
+In this session, before this file: the brief, the project's instructions, CRITERIA.md, the ledger, the 3 Dec strategies update, slow
+trend's files and engine, docs/data-plan.md and lmap.costs.book were read, and the file names and sizes of the
+signal folders were listed for BTCUSDT and ETHUSDT. No signal file was opened."""
+design_origin = """From the coordinator's brief (3 Dec 2026): BTC and ETH, long or cash, cuts to half or cash, daily or weekly
+decisions, at most 3 versions with a volatility-only yardstick, thresholds that set themselves from the past, inputs
+that earn their place walk-forward, the measured cost model, a loss limit and a coin cap, buy-and-hold, slow trend V1
+and a random twin as baselines, forward weeks as the only evidence. Fixed by this session without data: spot as the
+venue; daily decisions with the 01:00 fill; the eight readings, their directions and 7-day windows; five families,
+one per dataset; ranks over 365 days needing 300; the 0.80 and 0.95 thresholds; the lowest-of-7-days rule; one level
+for the book; the earning test on two halves with at least 730 days; the 25% stop from the average cost; the 10%
+band; three quarters in check 2; the circular-shift twin; brake episodes as the unit for the best-5 and worst-5
+shares."""
+
+[amendments]
+# 1. 3 Dec 2026, about 18:12 UTC, in the same commit as the file itself: before any riskbrake code existed, before
+#    any signal file was opened and before any reading, rank, level or return was computed. The rules were shown to the
+# owner in plain words, and they
+# agreed to register them as written. The message listed: the spot book of BTC and ETH with one level for the book
+#    (full, half, cash), decided daily and filled an hour later; the eight readings by dataset, each over 7 days and
+#    ranked against its own last 365 days; half above the score's 80th percentile of the last year, cash above the
+#    95th, the full holding back after 7 calm days; the three versions and the earning rule; half the book per coin
+#    and the stop at 25% under the average buy price; the spot fee plus the measured spread and depth, with the
+#    perpetual's book as a stand-in; history as not evidence, with 2025-Oct 2026 read once; the verdict from 52
+#    forward weeks from Monday 7 Dec 2026 and a 7-week demo on 27 Jan 2027; the four checks, the fail and
+#    inconclusive rules and the extra-data judgement; and the expected outcome (a likely inconclusive, or a fail if
+#    BTC and ETH fall over the year). Three choices were named as open to change and were accepted as written:
+#    spot and not the perpetual; a losing forward year is a fail even if it fell less than holding; three quarters
+#    of holding's drop in check 2. So [riskbrake.pass_bar] is binding, the seen read is run once, and the forward run
+#    is registered (riskbrake/forward/preregistration.toml, its amendment 1). The forward data downloads are asked
+#    separately, with their sizes.
+rules_agreed = true
+rules_agreed_utc = "2026-12-03T18:12Z"
+owner_answer = "yes, as written"
+pass_bar_agreed = true
+seen_read_agreed = true
+
+# 2. 3 Dec 2026, about 18:25 UTC, by the build session (Claude Opus 5.5), after the load check (riskbrake/loadcheck.md)
+#    and before any reading, rank, level or return was computed. No rule changes. The load check found every column
+#    and level the readings name. The items below record how the code reads points the text leaves open; each is a
+#    reading of the text, not a choice made from data, and none was compared with an alternative.
+a2_utc = "2026-12-03T18:25Z"
+a2_readings = [
+  "Data: a 1m perp bar or a spot 1h bar with no trades counts as missing (slow trend's loader does the same). Premium, mark and index bars carry no trade count and are kept. The premium index is a signed fraction, so it is kept when zero or negative. Duplicated metrics stamps: the last row wins (BTC has 75,255, all with identical values).",
+  "Metrics: a snapshot counts for a reading only where its column is a positive number (the reading takes its log), so the 259-snapshot rule is counted per reading. The long/short ratio is empty from 31 Dec 2021 to 18 Jan 2022 and the taker ratio from 31 Dec 2021 to 8 May 2022 on both coins; crowd and sell are missing there by the data rule, and their ranks come back once 300 of the past 365 days are valid. The futures family meanwhile is the mean of the ranks that exist, as [riskbrake.score] says.",
+  "Spot: data/raw/dp_spot_1h, the folder [riskbrake.data] names, is the spot source for the gap readings, the fills, the stop check and the hourly marks. Slow trend V1 keeps its own loader and files.",
+  "Thin: a side counts in d1 when side_ok calls it measured and its +-1% median is a positive number.",
+  "Stop: a coin's level is 0 on the day its stop fires and the 6 days after, else the book's applied level. This equals the lowest of the coin's raw levels over 7 days with the stop's 0 among them, so it is the rule as written, and the TWIN's shifted level series gets the same stop.",
+  "Earning halves: the window's decision days are cut into the first floor(n/2) and the rest. Each half's book trades on its own decision days and sells at the fill of the day after its last one; for the second half that day is 31 Dec, whose decision is not traded and whose 01:00 fill is the sale. So no fill and no mark of the refit falls at or after 1 Jan 00:00. 'At least 730 such days' counts the window's days on which the family was in the score.",
+  "Fills: a buy is cut to cash / (1 + its cost rate), the rate taken at the wanted size, then costed at the size bought. HOLD's second buy is cut the same way (a buy never borrows). A coin with no fill bar in the 24 hours keeps its holding and its last traded target; it is valued at its last close before the fill.",
+  "Costs: cost() is evaluated through lmap.costs.book.point, lmap.costs.spread.half_spread and lmap.costs.book.walk at the fill bar's open time, each fill time looked up once, which is the same arithmetic as cost(). The half-spread stress (x1.7, x2.5) scales the half-spread of fills where cost() returned a value; floor fills and the flat 0.12% before 2023 are unchanged.",
+  "Per-coin halves: each coin on its own as a one-coin book with target = its level x NAV and band 0.20 (slow trend's per-coin read did the same), against holding that coin.",
+  "Episodes: NAV is taken at the cutting fill and at the restoring fill, both before that fill's trades; an episode still open at the period's end closes at the final sale. A coin's share of the episode value is its share of the USDT difference between the version and ALWAYS_IN over the episodes.",
+  "Other decision hours (sensitivity): every reading's day runs from that hour, the fill is an hour later, and the refit stays at 1 Jan 00:00 with no fill or mark at or after it.",
+  "Cash at 4% (sensitivity): the cash balance grows by 4% a year pro rata between fills.",
+]

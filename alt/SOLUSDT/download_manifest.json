@@ -1,0 +1,61 @@
+{
+ "symbol": "SOLUSDT",
+ "items": 2547,
+ "bytes": 89301190,
+ "counts": {
+  "ok": 2547
+ },
+ "failures": [],
+ "datasets": {
+  "metrics": {
+   "zips": 1796,
+   "bytes": 20280803,
+   "range": [
+    "2021-12-01",
+    "2026-10-31"
+   ]
+  },
+  "klines_5m": {
+   "zips": 74,
+   "bytes": 25530544,
+   "range": [
+    "2020-09",
+    "2026-10"
+   ]
+  },
+  "mark_5m": {
+   "zips": 74,
+   "bytes": 14680927,
+   "range": [
+    "2020-09",
+    "2026-10"
+   ]
+  },
+  "funding": {
+   "zips": 74,
+   "bytes": 66967,
+   "range": [
+    "2020-09",
+    "2026-10"
+   ]
+  },
+  "carry_spot_5m": {
+   "zips": 74,
+   "bytes": 28293808,
+   "range": [
+    "2020-09",
+    "2026-10"
+   ]
+  },
+  "liq_binance_cm": {
+   "zips": 455,
+   "bytes": 448141,
+   "range": [
+    "2023-06-25",
+    "2024-10-14"
+   ]
+  }
+ },
+ "sha256": "every zip checked against Binance's .CHECKSUM file (lmap.download.fetch_one)",
+ "finished_utc": "2026-11-28T14:56:38Z"
+}

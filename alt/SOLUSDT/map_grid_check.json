@@ -1,0 +1,7 @@
+{
+ "price_min": 0.1,
+ "price_max": 10000.0,
+ "lowest_possible_long_level": 6.252708,
+ "highest_possible_short_level": 353.5376,
+ "ok": true
+}

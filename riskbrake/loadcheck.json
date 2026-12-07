@@ -1,0 +1,1063 @@
+{
+ "made_utc": "2026-12-03T18:23:14Z",
+ "last_day": "2026-10-31",
+ "note": "load check only: no reading, rank, level or return computed",
+ "datasets": {
+  "k1m": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 3594240,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 369,
+     "nonpositive_price": 0,
+     "headers": 58,
+     "bars": 3593871,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:59",
+     "missing_between": 369
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 527040,
+      "missing": 2
+     },
+     "2021": {
+      "expected": 525600,
+      "missing": 59
+     },
+     "2022": {
+      "expected": 525600,
+      "missing": 64
+     },
+     "2023": {
+      "expected": 525600,
+      "missing": 118
+     },
+     "2024": {
+      "expected": 527040,
+      "missing": 89
+     },
+     "2025": {
+      "expected": 525600,
+      "missing": 37
+     },
+     "2026": {
+      "expected": 437760,
+      "missing": 0
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 0,
+     "threshold": 1297,
+     "zero_days": 0,
+     "below_list": [],
+     "min": 1341
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 3594240,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 302,
+     "nonpositive_price": 0,
+     "headers": 58,
+     "bars": 3593938,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:59",
+     "missing_between": 302
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 527040,
+      "missing": 30
+     },
+     "2021": {
+      "expected": 525600,
+      "missing": 59
+     },
+     "2022": {
+      "expected": 525600,
+      "missing": 64
+     },
+     "2023": {
+      "expected": 525600,
+      "missing": 22
+     },
+     "2024": {
+      "expected": 527040,
+      "missing": 89
+     },
+     "2025": {
+      "expected": 525600,
+      "missing": 38
+     },
+     "2026": {
+      "expected": 437760,
+      "missing": 0
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 0,
+     "threshold": 1297,
+     "zero_days": 0,
+     "below_list": [],
+     "min": 1351
+    }
+   }
+  },
+  "premium": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59711,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59711,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 193
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 1
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 120
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 8,
+     "threshold": 22,
+     "zero_days": 8,
+     "below_list": [
+      "2021-07-01:0",
+      "2021-07-24:0",
+      "2021-07-25:0",
+      "2021-07-26:0",
+      "2021-07-27:0",
+      "2022-10-02:0",
+      "2023-02-24:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59711,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59711,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 193
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 1
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 120
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 8,
+     "threshold": 22,
+     "zero_days": 8,
+     "below_list": [
+      "2021-07-01:0",
+      "2021-07-24:0",
+      "2021-07-25:0",
+      "2021-07-26:0",
+      "2021-07-27:0",
+      "2022-10-02:0",
+      "2023-04-09:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   }
+  },
+  "mark": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59688,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59688,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 216
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 120
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 48
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 9,
+     "threshold": 22,
+     "zero_days": 9,
+     "below_list": [
+      "2021-07-01:0",
+      "2021-07-24:0",
+      "2021-07-25:0",
+      "2021-07-26:0",
+      "2021-07-27:0",
+      "2022-07-31:0",
+      "2022-10-02:0",
+      "2023-02-24:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59832,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59832,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 72
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 3,
+     "threshold": 22,
+     "zero_days": 3,
+     "below_list": [
+      "2022-10-02:0",
+      "2023-02-24:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   }
+  },
+  "index": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59592,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59592,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 312
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 192
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 96
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 13,
+     "threshold": 22,
+     "zero_days": 13,
+     "below_list": [
+      "2022-04-27:0",
+      "2022-07-24:0",
+      "2022-07-25:0",
+      "2022-07-27:0",
+      "2022-07-28:0",
+      "2022-07-30:0",
+      "2022-07-31:0",
+      "2022-10-02:0",
+      "2023-02-13:0",
+      "2023-02-24:0",
+      "2023-04-07:0",
+      "2023-04-08:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59808,
+     "unparsed": 0,
+     "us_stamps": 0,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 0,
+     "nonpositive_price": 0,
+     "headers": 55,
+     "bars": 59808,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 96
+    },
+    "header_line": "open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,taker_buy_quote_volume,ignore",
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 48
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 24
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 24
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 4,
+     "threshold": 22,
+     "zero_days": 4,
+     "below_list": [
+      "2022-07-31:0",
+      "2022-10-02:0",
+      "2023-02-24:0",
+      "2026-06-29:0"
+     ],
+     "min": 0
+    }
+   }
+  },
+  "spot": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59873,
+     "unparsed": 0,
+     "us_stamps": 16056,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 3,
+     "nonpositive_price": 0,
+     "headers": 0,
+     "bars": 59870,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 34
+    },
+    "header_line": null,
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 18
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 14
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 2
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 0
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 5,
+     "threshold": 22,
+     "zero_days": 0,
+     "below_list": [
+      "2020-02-19:19",
+      "2020-06-28:21",
+      "2020-12-21:20",
+      "2021-04-25:21",
+      "2021-08-13:20"
+     ],
+     "min": 19
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 82,
+     "monthly": 82,
+     "daily": 0,
+     "missing_files": [],
+     "rows": 59873,
+     "unparsed": 0,
+     "us_stamps": 16056,
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "zero_trade": 3,
+     "nonpositive_price": 0,
+     "headers": 0,
+     "bars": 59870,
+     "first_bar": "2020-01-01 00:00",
+     "last_bar": "2026-10-31 23:00",
+     "missing_between": 34
+    },
+    "header_line": null,
+    "missing_bars_by_year": {
+     "2020": {
+      "expected": 8784,
+      "missing": 18
+     },
+     "2021": {
+      "expected": 8760,
+      "missing": 14
+     },
+     "2022": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2023": {
+      "expected": 8760,
+      "missing": 2
+     },
+     "2024": {
+      "expected": 8784,
+      "missing": 0
+     },
+     "2025": {
+      "expected": 8760,
+      "missing": 0
+     },
+     "2026": {
+      "expected": 7296,
+      "missing": 0
+     }
+    },
+    "bars_per_day": {
+     "days": 2496,
+     "below": 5,
+     "threshold": 22,
+     "zero_days": 0,
+     "below_list": [
+      "2020-02-19:19",
+      "2020-06-28:21",
+      "2020-12-21:20",
+      "2021-04-25:21",
+      "2021-08-13:20"
+     ],
+     "min": 19
+    }
+   }
+  },
+  "metrics": {
+   "BTCUSDT": {
+    "qa": {
+     "files": 2252,
+     "monthly": 0,
+     "daily": 2252,
+     "missing_files": [],
+     "rows": 723197,
+     "unparsed": 0,
+     "headers": 2252,
+     "formats": {
+      "text": 2252
+     },
+     "columns_seen": [
+      [
+       "create_time",
+       "symbol",
+       "sum_open_interest",
+       "sum_open_interest_value",
+       "count_toptrader_long_short_ratio",
+       "sum_toptrader_long_short_ratio",
+       "count_long_short_ratio",
+       "sum_taker_long_short_vol_ratio"
+      ]
+     ],
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 75255,
+     "not_positive": {
+      "oi": 481,
+      "crowd": 5797,
+      "taker": 37272
+     },
+     "other_file_day": 0,
+     "off_grid_examples": [],
+     "duplicates_differing": 0,
+     "snapshots": 647461,
+     "first": "2020-09-01 00:00"
+    },
+    "snapshots_per_day": {
+     "oi": {
+      "days": 2252,
+      "below": 10,
+      "threshold": 259,
+      "zero_days": 0,
+      "below_list": [
+       "2021-02-19:218",
+       "2021-04-27:258",
+       "2021-06-22:126",
+       "2022-03-07:186",
+       "2024-02-16:163",
+       "2024-07-10:248",
+       "2024-07-11:241",
+       "2024-07-12:246",
+       "2024-07-13:235",
+       "2024-07-14:203"
+      ],
+      "min": 126
+     },
+     "crowd": {
+      "days": 2252,
+      "below": 25,
+      "threshold": 259,
+      "zero_days": 19,
+      "below_list": [
+       "2021-02-19:218",
+       "2021-04-27:258",
+       "2021-06-22:126",
+       "2021-12-30:175",
+       "2021-12-31:0",
+       "2022-01-01:0",
+       "2022-01-02:0",
+       "2022-01-03:0",
+       "2022-01-04:0",
+       "2022-01-05:0",
+       "2022-01-06:0",
+       "2022-01-07:0",
+       "2022-01-08:0",
+       "2022-01-09:0",
+       "2022-01-10:0",
+       "2022-01-11:0",
+       "2022-01-12:0",
+       "2022-01-13:0",
+       "2022-01-14:0",
+       "2022-01-15:0",
+       "2022-01-16:0",
+       "2022-01-17:0",
+       "2022-01-18:0",
+       "2022-01-19:128",
+       "2024-02-16:163"
+      ],
+      "min": 0
+     },
+     "taker": {
+      "days": 2252,
+      "below": 136,
+      "threshold": 259,
+      "zero_days": 128,
+      "below_list": [
+       "2021-02-19:218",
+       "2021-04-27:258",
+       "2021-06-22:126",
+       "2021-12-30:175",
+       "2021-12-31:0",
+       "2022-01-01:0",
+       "2022-01-02:0",
+       "2022-01-03:0",
+       "2022-01-04:0",
+       "2022-01-05:0",
+       "2022-01-06:0",
+       "2022-01-07:0",
+       "2022-01-08:0",
+       "2022-01-09:0",
+       "2022-01-10:0",
+       "2022-01-11:0",
+       "2022-01-12:0",
+       "2022-01-13:0",
+       "2022-01-14:0",
+       "2022-01-15:0",
+       "2022-01-16:0",
+       "2022-01-17:0",
+       "2022-01-18:0",
+       "2022-01-19:0",
+       "2022-01-20:0",
+       "2022-01-21:0",
+       "2022-01-22:0",
+       "2022-01-23:0",
+       "2022-01-24:0",
+       "2022-01-25:0",
+       "2022-01-26:0",
+       "2022-01-27:0",
+       "2022-01-28:0",
+       "2022-01-29:0",
+       "2022-01-31:0",
+       "2022-02-01:0",
+       "2022-02-02:0",
+       "2022-02-03:0",
+       "2022-02-04:0",
+       "2022-02-05:0"
+      ],
+      "min": 0
+     }
+    }
+   },
+   "ETHUSDT": {
+    "qa": {
+     "files": 1796,
+     "monthly": 0,
+     "daily": 1796,
+     "missing_files": [],
+     "rows": 517108,
+     "unparsed": 0,
+     "headers": 1796,
+     "formats": {
+      "text": 1796
+     },
+     "columns_seen": [
+      [
+       "create_time",
+       "symbol",
+       "sum_open_interest",
+       "sum_open_interest_value",
+       "count_toptrader_long_short_ratio",
+       "sum_toptrader_long_short_ratio",
+       "count_long_short_ratio",
+       "sum_taker_long_short_vol_ratio"
+      ]
+     ],
+     "off_grid": 0,
+     "out_of_range": 0,
+     "duplicates": 0,
+     "not_positive": {
+      "oi": 215,
+      "crowd": 5789,
+      "taker": 37250
+     },
+     "other_file_day": 0,
+     "off_grid_examples": [],
+     "duplicates_differing": 0,
+     "snapshots": 516893,
+     "first": "2021-12-01 00:00"
+    },
+    "snapshots_per_day": {
+     "oi": {
+      "days": 1796,
+      "below": 2,
+      "threshold": 259,
+      "zero_days": 0,
+      "below_list": [
+       "2022-03-07:186",
+       "2024-02-16:163"
+      ],
+      "min": 163
+     },
+     "crowd": {
+      "days": 1796,
+      "below": 22,
+      "threshold": 259,
+      "zero_days": 19,
+      "below_list": [
+       "2021-12-30:175",
+       "2021-12-31:0",
+       "2022-01-01:0",
+       "2022-01-02:0",
+       "2022-01-03:0",
+       "2022-01-04:0",
+       "2022-01-05:0",
+       "2022-01-06:0",
+       "2022-01-07:0",
+       "2022-01-08:0",
+       "2022-01-09:0",
+       "2022-01-10:0",
+       "2022-01-11:0",
+       "2022-01-12:0",
+       "2022-01-13:0",
+       "2022-01-14:0",
+       "2022-01-15:0",
+       "2022-01-16:0",
+       "2022-01-17:0",
+       "2022-01-18:0",
+       "2022-01-19:128",
+       "2024-02-16:163"
+      ],
+      "min": 0
+     },
+     "taker": {
+      "days": 1796,
+      "below": 133,
+      "threshold": 259,
+      "zero_days": 128,
+      "below_list": [
+       "2021-12-30:175",
+       "2021-12-31:0",
+       "2022-01-01:0",
+       "2022-01-02:0",
+       "2022-01-03:0",
+       "2022-01-04:0",
+       "2022-01-05:0",
+       "2022-01-06:0",
+       "2022-01-07:0",
+       "2022-01-08:0",
+       "2022-01-09:0",
+       "2022-01-10:0",
+       "2022-01-11:0",
+       "2022-01-12:0",
+       "2022-01-13:0",
+       "2022-01-14:0",
+       "2022-01-15:0",
+       "2022-01-16:0",
+       "2022-01-17:0",
+       "2022-01-18:0",
+       "2022-01-19:0",
+       "2022-01-20:0",
+       "2022-01-21:0",
+       "2022-01-22:0",
+       "2022-01-23:0",
+       "2022-01-24:0",
+       "2022-01-25:0",
+       "2022-01-26:0",
+       "2022-01-27:0",
+       "2022-01-28:0",
+       "2022-01-29:0",
+       "2022-01-31:0",
+       "2022-02-01:0",
+       "2022-02-02:0",
+       "2022-02-03:0",
+       "2022-02-04:0",
+       "2022-02-05:0",
+       "2022-02-06:0",
+       "2022-02-07:0",
+       "2022-02-08:0"
+      ],
+      "min": 0
+     }
+    }
+   }
+  },
+  "depth": {
+   "BTCUSDT": {
+    "qa": {
+     "months": 46,
+     "missing_months": [],
+     "versions": [
+      2
+     ],
+     "sources": 1396,
+     "points": 66586,
+     "duplicate_points": 0,
+     "off_half_hour": 0,
+     "first": "2023-01-01 00:30",
+     "last": "2026-11-01 00:00"
+    },
+    "points": 66586,
+    "no_side_share": 0.0247,
+    "one_side_share": 0.0064,
+    "by_year": {
+     "2023": {
+      "points": 17101,
+      "no_side": 0.0014,
+      "one_side": 0.0
+     },
+     "2024": {
+      "points": 17472,
+      "no_side": 0.0005,
+      "one_side": 0.0
+     },
+     "2025": {
+      "points": 17518,
+      "no_side": 0.0914,
+      "one_side": 0.0135
+     },
+     "2026": {
+      "points": 14495,
+      "no_side": 0.0008,
+      "one_side": 0.0129
+     }
+    },
+    "days_with_under_24_measured_points": 45,
+    "those_days": [
+     "2023-01-09..2023-01-09",
+     "2023-01-15..2023-01-16",
+     "2023-01-21..2023-01-21",
+     "2023-02-07..2023-02-09",
+     "2023-03-17..2023-03-17",
+     "2024-04-18..2024-04-18",
+     "2024-06-12..2024-06-12",
+     "2025-04-16..2025-05-18",
+     "2026-10-07..2026-10-08"
+    ]
+   },
+   "ETHUSDT": {
+    "qa": {
+     "months": 46,
+     "missing_months": [],
+     "versions": [
+      2
+     ],
+     "sources": 1397,
+     "points": 66634,
+     "duplicate_points": 0,
+     "off_half_hour": 0,
+     "first": "2023-01-01 00:30",
+     "last": "2026-11-01 00:00"
+    },
+    "points": 66634,
+    "no_side_share": 0.0247,
+    "one_side_share": 0.0323,
+    "by_year": {
+     "2023": {
+      "points": 17101,
+      "no_side": 0.0014,
+      "one_side": 0.0
+     },
+     "2024": {
+      "points": 17520,
+      "no_side": 0.0005,
+      "one_side": 0.0
+     },
+     "2025": {
+      "points": 17518,
+      "no_side": 0.0914,
+      "one_side": 0.1036
+     },
+     "2026": {
+      "points": 14495,
+      "no_side": 0.0008,
+      "one_side": 0.0235
+     }
+    },
+    "days_with_under_24_measured_points": 44,
+    "those_days": [
+     "2023-01-09..2023-01-09",
+     "2023-01-15..2023-01-16",
+     "2023-01-21..2023-01-21",
+     "2023-02-07..2023-02-09",
+     "2023-03-17..2023-03-17",
+     "2024-06-12..2024-06-12",
+     "2025-04-16..2025-05-18",
+     "2026-10-07..2026-10-08"
+    ]
+   }
+  }
+ },
+ "seconds": 24
+}

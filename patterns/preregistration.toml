@@ -1,0 +1,202 @@
+# Chart-pattern backtest, Binance USD-M BTCUSDT perpetual: pre-registration.
+# Written 28 Nov 2026, about 14:00 UTC, before any chart-pattern return on real data was computed.
+# At that moment the pattern code (src/lmap/patterns/) and its synthetic tests existed and had run on random walks
+# only. No BTC close had been smoothed, no BTC pattern detected and no BTC pattern return computed. The bars and
+# funding files on disk had been used by the liquidation-map, carry and day-trade studies; the day-trade study had
+# scored its own test period (daytrade/report.md), which shows BTC's day-level spread but no pattern result.
+#
+# The definitions come from the literature (research/patterns-literature-2026-11-28.md), not from the data:
+# Lo, Mamaysky and Wang 2000 (LMW) for the detection and the ten patterns, Savin, Weller and Zvingelis 2007 (SWZ)
+# for the holding period, Edwards and Magee via LMW for the trade directions, Sullivan, Timmermann and White 1999
+# for why the set is small and the test period is scored once.
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[patterns]
+symbol = "BTCUSDT"
+venue = "Binance USD-M perpetual BTCUSDT, taker (market) fills"
+capital_usdt = 10000
+notional_usdt = 10000            # 1x: every trade has the same notional; no compounding, no volatility sizing
+one_position_per_test = true     # each family x timeframe is its own book and is scored on its own (8 tests)
+timezone = "UTC for every clock time below"
+
+[patterns.costs]
+taker_fee = 0.0005               # per side, VIP0 regular, no BNB discount (same as daytrade, carry and [paper])
+slippage_bps = 1.0               # per side, adverse, on top of the fee
+round_trip = "2 x (5 bp + 1 bp) = 12 bp of notional"
+entry_fill = "open of the perp 5m bar starting at the entry time, +-1 bp adverse"
+exit_fill = "close of the perp 5m bar ending at the exit time, +-1 bp adverse"
+# Funding: charged or paid at every Binance settlement F with entry_time < F < exit_time.
+# Amount = direction x rate x Q x mark price, the mark price being the open of the mark 5m bar starting at F,
+# or the previous perp 5m close if that mark bar is missing. A long pays when rate > 0.
+funding = "applied at each settlement strictly inside the holding interval"
+# Reported next to the scored numbers, never scored (same three as daytrade):
+sensitivity = ["slippage_bps = 0", "slippage_bps = 2", "taker_fee = 0.0004"]
+
+[patterns.data]
+# Already on disk, Binance Vision monthly zips (SHA-256 checked by `lmap download`), read in memory with the
+# day-trade loader (lmap.daytrade.data.load), never extracted: perp 5m klines, mark 5m klines, settled funding.
+# No new download. Timeframe bars are built from the perp 5m bars: a 4h bar is the 48 5m bars starting at
+# 00:00, 04:00, ..., 20:00 UTC; a daily bar is the 288 5m bars of a UTC day. Its close is the close of its last
+# 5m bar. Only closes are used for detection (LMW use closing prices).
+perp_klines = ["carry_perp_5m_early", "klines_5m"]
+mark_klines = ["carry_mark_5m_early", "mark_5m"]
+funding = ["carry_funding_early", "funding"]
+missing = "a window with a missing close is skipped and counted; a trade whose entry or exit bar is missing is skipped and counted; a held position is marked over missing bars at the last close"
+
+[patterns.periods]
+# Same split as daytrade and preregistration.toml [periods]. A trade belongs to the period of its entry bar.
+# Detection windows may reach back before the period start (38 bars of history); no trade enters before it.
+train = ["2020-12-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+period_edge = "no entry whose exit bar would close after the period's last 5m bar (23:55 UTC of the last day); this is known at entry, so it is no lookahead"
+# The train run loads no bar or funding after 2024-12-31 23:59:59 UTC. The test period is scored once, for all
+# eight tests together. Every scoring run is appended to out/patterns_test_runs.jsonl and listed in patterns/report.md.
+train_use = "code checks only: trade counts against the power check below, the random-direction twin nets exactly minus the costs, train-only run = train part of the test run, the shuffled-train check, cost and funding arithmetic. No parameter is chosen on train; any change is an amendment and a new counted variant."
+shuffled_train_check = "the same 8 tests on the train bars with their 5m log returns randomly permuted (seed 0; funding and mark kept). Expected: no rule-minus-timing-twin interval above zero. Reported, not scored."
+
+# ---------------------------------------------------------------------------------------------
+# Detection: LMW section II.B, read in the Journal of Finance text (vol. 55 no. 4, pp. 1718-1720).
+
+[patterns.detection]
+timeframes = ["4h", "1d"]
+window_l = 35                    # LMW l
+lag_d = 3                        # LMW d: bars between the pattern's completion and its detection
+window = "the 38 closes of timeframe bars j-37 .. j (window index 0..37), rolled forward one bar at a time"
+kernel = "Nadaraya-Watson regression of close on the bar index 0..37, Gaussian kernel (LMW equations 9, 10, 14)"
+bandwidth_bars = 1.5
+# Why not LMW's rule (0.3 x the leave-one-out cross-validation bandwidth): on a random walk without measurement
+# noise, which 4h and daily BTC closes are close to, the CV curve is flat near zero. In a synthetic check on 400
+# random-walk windows of 38 bars, the CV minimum sat at the grid floor (0.2 bars) in 53% of the windows, so
+# 0.3 x h* would put an extremum at almost every wiggle. SWZ went the other way, 1 to 2.5 x the CV bandwidth on
+# 63-day windows. Here h is fixed so that a 35-bar span holds about five smoothed extrema, the number a
+# five-extremum pattern needs: for Gaussian-smoothed Brownian motion the mean spacing of extrema is pi x sqrt(2) x h
+# (Rice formula), so h = 1.5 bars gives 6.7 bars, about 5.3 extrema per 35 bars (5.0 in the synthetic check).
+# Chosen on that arithmetic and on random walks only, before any BTC close was smoothed.
+# Both numbers: `python -I -X utf8 -m lmap.patterns synthetic` (patterns/synthetic.json).
+bandwidth_reason = "LMW's CV rule degenerates on noise-free random walks; h fixed a priori for ~5 extrema per 35 bars"
+derivative = "the analytic derivative m'(t) of the kernel estimate at t = 0..37"
+smoothed_extremum = "a maximum at t where sign m'(t) = +1 and sign m'(t+1) = -1, a minimum for -1, +1; a run of zero derivatives is bridged as LMW describe"
+actual_extremum = "the highest (lowest) actual close in [t-1, t+1]; its bar is the extremum's date"
+completion = "the extremum that completes a pattern has date 34 (LMW: day t+l-1); extrema dated 35..37 are ignored"
+decision = "at the close of bar j (window index 37); uses closes up to bar j only"
+tolerance_note = "'within x percent of their average' = every value is within x% of the mean of the values"
+
+# ---------------------------------------------------------------------------------------------
+# Four families, each one test per timeframe: 4 x 2 = 8 tests. LMW's broadening tops and bottoms are left out:
+# Edwards and Magee give them no agreed direction. E1..E5 are the last five extrema, E5 dated 34.
+
+[patterns.families.HS]
+source = "LMW Definition 1; direction from Edwards and Magee (reversal)"
+HS = "E1 a maximum; E3 > E1 and E3 > E5; E1, E5 within 1.5% of their average; E2, E4 within 1.5% of their average"
+IHS = "E1 a minimum; E3 < E1 and E3 < E5; E1, E5 within 1.5%; E2, E4 within 1.5%"
+direction = "HS short, IHS long"
+confirmation = "none (LMW detect at completion + d; the neckline break that SWZ and Edwards and Magee require is not tested)"
+
+[patterns.families.DT]
+source = "LMW Definition 5; direction from Edwards and Magee (reversal)"
+DTOP = "E1 any maximum dated more than 22 bars before the final extremum Ea (a maximum dated 34); Ea = the highest of all extrema dated after E1; E1, Ea within 1.5% of their average"
+DBOT = "mirror: E1 a minimum, Eb (dated 34) the lowest of all extrema after E1, within 1.5%, more than 22 bars apart"
+direction = "DTOP short, DBOT long"
+confirmation = "none"
+
+[patterns.families.TRI]
+source = "LMW Definition 3; breakout direction from Edwards and Magee (a triangle has no direction until it breaks out)"
+TTOP = "E1 a maximum; E1 > E3 > E5; E2 < E4"
+TBOT = "E1 a minimum; E1 < E3 < E5; E2 > E4"
+lines = "upper line through the last two maxima, lower line through the last two minima (TTOP: E3-E5 and E2-E4; TBOT: E2-E4 and E3-E5), extended to window index 37"
+direction = "long if the decision close is above the upper line, short if below the lower line; no trade if neither, or both (lines already crossed)"
+
+[patterns.families.RECT]
+source = "LMW Definition 4; breakout direction from Edwards and Magee"
+RTOP = "E1 a maximum; the maxima among E1..E5 within 0.75% of their average; the minima within 0.75% of theirs; lowest maximum > highest minimum"
+RBOT = "the same with E1 a minimum"
+direction = "long if the decision close is above the highest maximum, short if below the lowest minimum; no trade otherwise"
+
+# ---------------------------------------------------------------------------------------------
+[patterns.trades]
+entry = "open of timeframe bar j+1 (its first 5m bar), j = the detection window's last bar"
+hold_bars = 20
+exit = "close of timeframe bar j+20 (its last 5m bar): 20 x 4 h = 80 h, or 20 UTC days"
+# 20 bars is SWZ's shortest horizon (20, 40 and 60 trading days after an HS pattern). They note there is no
+# consensus on the horizon or path-dependent exits; LMW's one-day return is too short for 12 bp of costs to be
+# the right question. One horizon only, so it is not chosen on the data.
+hold_reason = "SWZ 2007: 20 trading days, their shortest horizon"
+overlap = "one position per test: a detection while that test's position is open is skipped and counted; a new entry may fill at the open right after the previous exit"
+no_stop_no_target = "fixed time exit only: measured-move targets and stops are not tested"
+
+[patterns.baseline]
+# Two no-skill twins per trade, both as expected values over their random draw (deterministic, no seed):
+twin_direction = "random direction, same entry and exit: the mean of the long and the short version. On a time exit this is minus the costs (12 bp); funding cancels."
+twin_timing = "same direction and hold, entered at a random timeframe bar of the same period: the mean net of that direction over every timeframe-bar start in the period whose 20-bar exit is inside the period"
+# Why the second twin: a 20-bar hold carries BTC's drift (and funding). A family that is mostly long in a rising
+# period beats the random-direction twin without any timing skill; the timing twin removes the period's drift.
+
+[patterns.scoring]
+unit = "net return per trade in bp of notional, after fees, slippage and funding"
+# Trades are grouped by the UTC day of entry. Moving-block bootstrap over the calendar days of the period, blocks
+# of 30 consecutive days (longer than the day-trade 7 because holds last 3.3 to 20 days), 10,000 reps, seed 0.
+# Each replicate's statistic is sum(net) / number of trades in it.
+bootstrap = "moving block, 30 calendar days, 10,000 reps, seed 0"
+# 8 tests (4 families x 2 timeframes), each scored once: two-sided 5% split over 8 (Bonferroni) = 99.375%.
+interval = 0.99375
+rule_minus_twins = "per trade: rule net - twin expected net, for each twin, same bootstrap"
+per_year = "sum of net per calendar year of entry (2025, and 2026 to 31 Oct), in USDT and % of capital"
+worst_month = "lowest calendar-month sum of net, USDT"
+max_drawdown = "largest fall of equity from its running peak, equity = capital + realized net + open position marked at each 5m perp close (exit cost included at the mark), within the period"
+also_reported = ["trade, detection and skip counts", "pattern types (HS vs IHS, ...)", "hit rate", "mean gross, cost and funding per trade", "long share", "sensitivity costs", "minimum detectable net edge = 2.5 x sd(net) / sqrt(n)", "LMW's one-bar conditional return: the next bar's close-to-close return after every detection, signed by the family direction, gross"]
+
+[patterns.power]
+# Computed before any BTC detection, with the code above on random walks (20 seeds; GBM at a daily volatility of
+# 2.3% for the test length, the 24 h spread in the day-trade test, and 4.2% for the train length). Real BTC has fat
+# tails and volatility clustering, so real counts can differ. MDE = 2.5 x sd / sqrt(trades) per trade.
+test_expected = """
+HS 4h   ~56 trades (10-90%: 50-63), sd ~410 bp, MDE ~140 bp     HS 1d   ~4 trades
+DT 4h   ~67 trades (60-74),        sd ~430 bp, MDE ~130 bp     DT 1d   ~6 trades
+TRI 4h  ~12 trades (9-14)                                       TRI 1d  ~3 trades
+RECT 4h ~9 trades (6-13)                                        RECT 1d ~0 trades"""
+train_expected = "HS 4h ~78, DT 4h ~96, TRI 4h ~30, RECT 4h ~7 trades; every daily test under 10"
+reading = "Only HS 4h and DT 4h are expected to reach the 30-trade floor of the pass bar, and even they can detect only an edge of about 130-140 bp per 80-hour trade (the costs are 12 bp). The other six are expected inconclusive for lack of trades, whatever BTC did. They stay in the 8-way error split, so the split doesn't depend on these synthetic counts."
+
+[patterns.replication]
+# ETHUSDT and SOLUSDT, if the eth-sol-history session's Vision files (data/alt/<SYM>/raw/klines_5m, mark_5m,
+# funding) are complete for the periods before this study's report is written. Same eight tests, unchanged, same
+# periods, scored once per symbol and logged. They are a replication, not extra tries: not in the 8-way split and
+# unable to turn a BTC fail or inconclusive into a pass. A BTC pass is called replicated on a symbol only if that
+# symbol's test mean net per trade is above zero. If the files aren't there, the report lists this as not tested.
+symbols = ["ETHUSDT", "SOLUSDT"]
+status = "conditional on data"
+
+[patterns.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026, before any result existed. It becomes binding only as a CRITERIA.md
+# section, by a dated amendment after the owner's yes; this block then gets an amendment that says so.
+# Like daytrade's five conditions, plus the timing twin (multi-day holds carry drift) and a trade floor (a block
+# bootstrap of a handful of trades can put an interval above zero by luck).
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean net per trade > 0 and its 99.375% interval is above zero",
+  "2. Test: mean (rule - random-direction twin) per trade has its 99.375% interval above zero",
+  "3. Test: mean (rule - random-timing twin) per trade has its 99.375% interval above zero",
+  "4. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "5. Train: mean net per trade > 0 (point estimate)",
+  "6. Test: max drawdown < 20% of capital (2,000 USDT at 1x notional)",
+  "7. Test: at least 30 trades",
+]
+fail_if = "at least 30 test trades and a test mean net per trade <= 0"
+inconclusive = "anything else, including every test with fewer than 30 trades whatever its sign"
+
+[amendments]
+# 1. 28 Nov 2026, about 14:03 UTC: the owner approved the
+# chart-pattern pass bar as written. [patterns.pass_bar] above is binding
+#    unchanged, the 20% drawdown check (6) and the 30-trade floor (7) included; it is CRITERIA.md section 7. Before
+#    the yes, the owner was told the power check: only HS 4h and DT 4h are expected to reach 30 test trades, they
+#    can detect only about 130-140 bp per trade, and the other six tests are expected inconclusive.
+#    At that moment no pattern number on real data existed: no BTC close had been smoothed or searched.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T14:03Z"
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = 0.20

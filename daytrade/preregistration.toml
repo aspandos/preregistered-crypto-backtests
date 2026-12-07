@@ -1,0 +1,166 @@
+# Day-trade backtest, Binance USD-M BTCUSDT perpetual: pre-registration.
+# Written 28 Nov 2026, before any day-trade code existed and before any day-trade number was computed.
+# At that moment, the bars and funding files on disk had been used only by the liquidation-map study
+# (5m klines, mark klines, funding) and the carry study (funding, mark). Nobody had computed intraday
+# returns by time of day, day of week, half-hour or 4-hour move from them.
+#
+# The rules come from the literature (research/daytrade-literature-2026-11-28.md), not from the data.
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason,
+# committed before the data it affects is seen. Every variant ever run is listed in the report.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[daytrade]
+symbol = "BTCUSDT"
+venue = "Binance USD-M perpetual BTCUSDT, taker (market) fills"
+capital_usdt = 10000
+notional_usdt = 10000            # 1x: every trade has the same notional; no compounding, no volatility sizing
+one_position_per_rule = true     # each rule is its own book; rules are scored separately
+flat_by = "end of the UTC day: every position is closed at the close of the 23:55 UTC bar"
+timezone = "UTC for every clock time below"
+
+[daytrade.costs]
+taker_fee = 0.0005               # per side, VIP0 regular, no BNB discount (same as [paper] and carry)
+slippage_bps = 1.0               # per side, adverse, on top of the fee (same as carry hist_slippage_bps)
+round_trip = "2 x (5 bp + 1 bp) = 12 bp of notional"
+# Fills. A decision at time T uses only bars that closed at or before T. Entry fills at the OPEN of the 5m
+# perp kline that starts at T, moved 1 bp against the trade. Exit at time X fills at the CLOSE of the 5m bar
+# that ends at X, moved 1 bp against the trade. The fee is charged on the fill notional on both sides.
+entry_fill = "open of the perp 5m bar starting at the decision time, +-1 bp adverse"
+exit_fill = "close of the perp 5m bar ending at the exit time, +-1 bp adverse"
+# Funding: charged or paid at every Binance settlement time F with entry_time < F < exit_time.
+# Amount = direction x rate x Q x mark price, where the mark price is the open of the mark 5m bar starting at F.
+# A long pays when rate > 0. A position opened at F or closed at F (bar boundaries) doesn't take part in F.
+funding = "applied at each settlement strictly inside the holding interval"
+# Reported next to the scored numbers, never scored: slippage 0 and 2 bp per side; taker fee 0.04%.
+sensitivity = ["slippage_bps = 0", "slippage_bps = 2", "taker_fee = 0.0004"]
+
+[daytrade.data]
+# Already on disk, Binance Vision monthly zips (SHA-256 checked by `lmap download`), read in memory, never
+# extracted: data/raw/carry_perp_5m_early + data/raw/klines_5m (perp 5m klines: OHLC, volume, quote volume),
+# data/raw/carry_mark_5m_early + data/raw/mark_5m (mark 5m klines), data/raw/carry_funding_early +
+# data/raw/funding (settled rates). No new download.
+# Missing bars stay missing. A trade whose signal, entry or exit bar is missing is skipped and counted.
+# A held position with a missing bar in between is marked to market on the bars that exist.
+perp_klines = ["carry_perp_5m_early", "klines_5m"]
+mark_klines = ["carry_mark_5m_early", "mark_5m"]
+funding = ["carry_funding_early", "funding"]
+
+[daytrade.periods]
+# Same split as preregistration.toml [periods]. A trade belongs to the period of its entry date.
+# Warm-up (D2 14 days, D3 30 days) uses bars before the period start; no trade is taken in the warm-up.
+train = ["2020-12-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+# The train run loads no bar or funding after 2024-12-31 23:59:59 UTC (the data is cut before any signal is computed).
+# The test period is scored once, for all rules together. Every scoring run is appended to
+# out/daytrade_test_runs.jsonl and listed in daytrade/report.md.
+train_use = "code checks only: trade counts, the no-skill twin's net equals minus the costs, the no-lookahead test, cost and funding arithmetic. No parameter is chosen on train; any change is an amendment and a new counted variant."
+
+# ---------------------------------------------------------------------------------------------
+# Rules (4, the maximum). Parameters are fixed here. Sources: research/daytrade-literature-2026-11-28.md.
+
+[daytrade.rules.D1_first_last_half_hour]
+source = "L1 Gao et al. 2018; L2 Shen, Urquhart, Wang 2022 (first half-hour predicts last half-hour)"
+note = "Shen et al. define half-hours by trading volume; their exact clock wasn't read, so the UTC day is used: 00:00 is the open (Binance's daily candle and a funding time)."
+signal = "r1 = close of the 00:25 bar (at 00:30) / open of the 00:00 bar - 1"
+decision_time = "23:30"
+direction = "sign(r1); no trade if r1 == 0"
+entry = "open of the 23:30 bar"
+exit = "close of the 23:55 bar (24:00)"
+max_hold = "30 min"
+trades_per_day = 1
+
+[daytrade.rules.D2_noise_area_momentum]
+source = "L7 Zarattini, Aziz, Barbon 2024, 'Beat the Market' (rule text read in the paper), adapted to 24 h BTC"
+open = "open of the 00:00 bar of day t"
+prev_close = "close of the 23:55 bar of day t-1"
+# For each decision time HH:MM: sigma_t(HH:MM) = mean over the 14 previous UTC days i of
+# |close at HH:MM on day t-i / open of day t-i - 1|. If any of the 14 days lacks that bar, no trade at HH:MM.
+sigma_lookback_days = 14
+volatility_multiplier = 1.0      # the paper's base case
+upper = "max(open, prev_close) x (1 + sigma_t(HH:MM))"
+lower = "min(open, prev_close) x (1 - sigma_t(HH:MM))"
+vwap = "sum of quote volume / sum of volume over the day's bars from 00:00 to HH:MM"
+decision_times = "every HH:00 and HH:30 from 00:30 to 23:30"
+price = "close of the bar ending at HH:MM"
+# At each decision time, in this order:
+# 1. Long open and price < max(upper, vwap): exit. Short open and price > min(lower, vwap): exit.
+# 2. If flat: price > upper -> long; price < lower -> short. A position exited in step 1 at this decision
+#    may be replaced only by one in the opposite direction at the same decision (the paper's reversal);
+#    same-direction re-entry is allowed from the next decision on.
+# Fills at the open of the bar starting at HH:MM. Everything still open closes at 24:00.
+sizing = "fixed 1x notional (the paper's 2% volatility target and 4x cap aren't used: one sizing for all rules)"
+max_hold = "until 24:00"
+
+[daytrade.rules.D3_fade_large_4h_move]
+source = "L4 De Nicola 2021 (negative 1-4 h autocorrelation, stronger after larger moves); L5 JRFM 2026 (BTC conditional reversal)"
+boundaries = "00:00, 04:00, 08:00, 12:00, 16:00, 20:00"
+signal = "r = ln(close at T / close at T - 4 h), closes of the bars ending at T and T - 4 h"
+sigma = "sample std (ddof 1) of the 180 most recent 4 h returns on this grid ending at T, r included (30 days)"
+threshold = 2.0                  # |r| >= 2 sigma
+direction = "-sign(r)"
+hold = "from T to T + 4 h"
+# Consecutive 4 h segments with the same direction inside one UTC day are one trade (no exit and re-entry).
+# A trade never crosses 24:00: the 20:00 segment ends at the day's close, and a signal at 00:00 opens a new trade.
+merge_same_direction = true
+max_hold = "until 24:00"
+
+[daytrade.rules.D4_monday_long]
+source = "L14 Caporale and Plastun 2019 (higher BTC Monday returns); L9 Concretum (Sunday evening New York into Monday). Contradicted by Kinateder and Papavassiliou 2021."
+entry = "open of the 00:00 bar on Monday (UTC)"
+exit = "close of the 23:55 bar on Monday"
+direction = "long"
+max_hold = "24 h"
+
+# ---------------------------------------------------------------------------------------------
+[daytrade.baseline]
+# No-skill baseline: random entries with the same exits. Each trade has a twin, and the twin's expected value
+# over its random draw is used (deterministic, no seed needed):
+# D1, D2, D3: a random direction at the same entry time, closed at the same exit time as the rule's trade.
+#   The expectation is the mean of the long and the short version. On time exits this is exactly minus the
+#   costs (12 bp) plus half the funding difference (zero).
+# D4: a long with the same 00:00-24:00 hold on a random other day of the same ISO week (Tue-Sun).
+#   The expectation is the mean over those days that have complete data.
+twin = "expected value over the random draw, per trade"
+
+[daytrade.scoring]
+unit = "net return per trade in bp of notional, after fees, slippage and funding"
+# Inference: trades are grouped by the UTC day they're entered. Moving-block bootstrap over calendar days of
+# the period (blocks of 7 consecutive days, 2000 reps, seed 0). Each replicate's statistic is
+# sum(net) / number of trades in the replicate.
+bootstrap = "moving block, 7 calendar days, 2000 reps, seed 0"
+# Four rules are tested once each, so each interval is 98.75% (two-sided 5% split over 4, Bonferroni).
+interval = 0.9875
+rule_minus_twin = "per trade: rule net - twin expected net, same bootstrap"
+per_year = "sum of net per calendar year (2025, and 2026 to 31 Oct), in USDT and % of capital"
+worst_month = "lowest calendar-month sum of net, USDT"
+max_drawdown = "largest fall of equity from its running peak, equity = capital + realized net + open position marked at each 5m perp close (exit cost included at the mark), within the period"
+also_reported = ["trade count and skipped trades", "hit rate", "mean gross and mean cost per trade", "mean holding time", "long/short split", "sensitivity costs", "minimum detectable net edge = 2.5 x sd(net) / sqrt(n)"]
+
+[daytrade.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026, before any result existed. It becomes binding only as CRITERIA.md
+# section 5, a dated amendment, after the owner's yes; this block then gets an amendment that says so.
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean net per trade > 0 and its 98.75% interval is above zero",
+  "2. Test: mean (rule - twin) per trade has its 98.75% interval above zero",
+  "3. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "4. Train: mean net per trade > 0 (point estimate)",
+  "5. Test: max drawdown < 20% of capital (2,000 USDT at 1x notional)",
+]
+fail_if = "test mean net per trade <= 0"
+inconclusive = "anything else: a positive test mean that misses one of 1-5"
+
+[amendments]
+# 1. 28 Nov 2026, about 11:42 UTC: the owner approved the pass bar as written.
+#    [daytrade.pass_bar] above is binding unchanged, the 20% drawdown check (5) included; it is CRITERIA.md
+#    section 5. Before the yes, the owner was told that D4 (about 95 test Mondays) can detect only an edge of
+#    roughly 60 bp per trade and may breach the 20% limit at 1x even with an edge.
+#    At that moment no day-trade number on real data existed: the only real-data contact was a load-only
+#    check of the train period (bar, missing-bar and funding counts; no return was computed).
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T11:42Z"
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = 0.20

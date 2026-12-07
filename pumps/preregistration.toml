@@ -1,0 +1,174 @@
+# Pump prediction (phase 2): can a model give the chance of a +50% pump in the next 24 h well enough that buying its
+# top picks pays after costs? Pre-registration, written 29 Nov 2026 from about 17:45 UTC, before any model was fitted
+# or any prediction scored on any period. What had been seen is listed in [disclosure].
+#
+# Why. The owner (29 Nov 2026) asked why and when pumps happen and whether they can be predicted. Phase
+# 1 (pumps/anatomy.md, f61df19) described pumps on train. This phase asks the second half: prediction, and whether
+# it pays. The owner's goal is a model that works in the long run, judged on profit after costs, not on win rate.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is read. Every version goes into research/ledger.toml.
+#
+# Paper only. No account, no key, no order. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[user_stories]
+stories = [
+  "1. The owner opens pumps/report.md and in the first screen sees, for the top 10, 20 and 50 picks a day, how often a pick really pumped (+50% within 24 h) against the base rate, and whether buying the top 10 made money after fees, slippage and funding, next to random coins bought at the same time, with one line per version: gate passed or missed, and why.",
+  "2. The owner sees the same numbers for 2025 - Oct 2026, labelled seen, not evidence, so they can tell whether the 2022-24 picture held in the market of the screenshot coins.",
+  "3. The owner sees what entering after a pump is detected costs (buying the first +20% close), with costs.",
+  "4. A reader checks that this file's commit is older than every result file, that each year's model was fitted only on rows whose label window ended before that year, and runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_pumps.py` to see the walk-forward, alert and no-lookahead tests pass with no network and no real data.",
+]
+
+[disclosure]
+seen = [
+  "Phase 1 (pumps/anatomy.md, anatomy.json): every table, on train 2020-11..2024. Pump coins were already volatile, with wide 7-day ranges, rising volume, younger and further above their 30-day low; the quiet, low-volume, negative-funding setup pumped less (0.28x); time of day doesn't change the 24 h odds; first +20%/+30% closes held 24 h lost before costs on the median. All inputs below come from that study and were chosen with these results known.",
+  "The movers study (movers/report.md): daily top gainers and losers, train and test, no pass; the reversal and momentum books.",
+  "The funding-change study (fundchg/report.md, train only): long small coins after sharp negative funding drops, -8.8 bp a trade after costs on train; its base-rate table.",
+  "volbot (volbot/report.md): a GBT on 21 inputs for the 20 most volatile liquid coins, 4 h hold, train and the 2025-26 seen read; it beat a coin flip before costs and lost to costs.",
+  "The all-trades analysis (research/all-trades-2026-11-29.md): every study's 2025-01..2026-10 numbers in aggregate. So 2025 - Oct 2026 is seen, and nothing read on it here is evidence.",
+  "The owner's screenshots of 29 Nov 2026 gainers (FIGHT, EVAA, ICNT, ROBO, TAG and others). No price or funding after 31 Oct 2026 is read for this study.",
+  "Power check before this file (scratch, returns of RANDOM eligible coins at 00:00 UTC, no model, no signal): 10 random coins a day held 24 h, 2022-24: 10,933 trades, mean net -18.5 bp, bootstrap SE 13.3 bp, MDE80 44 bp a trade (20 a day: 43.8; 50 a day: 42.9). Model picks are more volatile, so their MDE will be larger, likely 60-150 bp.",
+]
+
+[data]
+panel = "lmap.movers.data.load: '2024-12-31' for train; '2026-10-31' for the seen read (no bar or settlement after 31 Oct 2026)"
+eligible = "pumps/anatomy_plan.toml [eligible], unchanged: bar h-1, >= 150 of 168 bars, not stable, V7 >= 1,000,000 USDT a day"
+
+[label]
+# Y_X(h) = 1 if the highest close in [h, h + 23] is at least (1 + X) x C[h - 1] (anatomy [controls] all_hours).
+primary = 0.50
+also = [0.30, 1.00]
+
+[inputs]
+# The anatomy features (lmap.pumps.features.FEATURES) without hour and weekday, which didn't change the 24 h odds:
+list = ["log_v7", "v7_rank", "vol_1_7", "vol_7_30", "rv24", "rv7", "rv30", "cmp_24_7", "cmp_7_30", "range7", "r24",
+        "r7d", "dist_lo30", "dist_hi30", "dist_ath", "age_days", "f_last8", "f_mean7", "f_chg24", "f_int", "btc_r24",
+        "btc_r7d", "breadth"]
+rule = "every input at h reads bars < h and funding settled strictly before h (tests/test_pumps.py)"
+
+[model]
+# The house numpy GBT (lmap.trendml.gbt, unchanged) with squared loss on a 0/1 label; the score ranks coins. One
+# fixed setting, no search: nothing is tuned on any score.
+gbt = { max_depth = 3, n_trees = 200, learning_rate = 0.05, subsample = 0.5, min_leaf = 200, n_bins = 32, seed = 0 }
+M50 = "label Y_0.50"
+M30 = "label Y_0.30"
+fit_rows = "eligible coin-hours at every 4th hour (h mod 4 = 0) from 2020-12-01 with a finite label, purged: h + 24 <= the cutoff hour"
+refits = "each 1 Jan 00:00 UTC on every row before it: 2022, 2023, 2024 (train walk-forward); 2025, 2026 (seen read)"
+predict = "the year's 00:00 UTC rows with the model fitted on 1 Jan of that year"
+
+[alerts]
+# Once a day at 00:00 UTC (decision hour h, inputs from bars < h): the eligible coins ranked by score, highest
+# first, ties by symbol name; the top K are that day's alerts.
+K = [10, 20, 50]
+precision = "share of alerts with Y_X = 1, for X = 30%, 50%, 100%"
+base_rate = "share of all eligible coins at the same 00:00 rows with Y_X = 1"
+lift = "precision / base rate; 95% interval from a moving-block bootstrap over days (7-day blocks, 2,000 reps, seed 0)"
+contrast = "the same alert lists from a single input, rv24 (the most volatile coins first): does the model add anything to a volatility screen?"
+
+[trades]
+# A long of 1,000 USDT on each alert at the open of bar h (00:00 UTC). Exits at bar opens only (gaps fill at the
+# open after them). A missing exit bar sells at the last existing close in the hold, flagged "gap"
+# (lmap.movers.engine.trade, unchanged, for H24).
+H24 = "sell at the open of bar h + 24"
+TP = "sell at the open of the bar after the first hourly close >= 1.30 x the entry fill; if none by the close of bar h + 23, sell at the open of bar h + 24"
+book = "the day's top K alerts, one position each; positions don't overlap in time (24 h max hold, daily decisions); capital 1,000 x K USDT"
+
+[costs]
+# lmap.movers.engine.Costs, unchanged: per side a 0.05% taker fee and slippage 0.0002 + sigma24 x sqrt(1000 / V7)
+# (higher for thin and volatile coins), so at least 14 bp a round trip. Funding at every settlement in
+# (entry, exit] at the 1h open of the settlement hour; a long pays positive funding.
+fee = 0.0005
+slippage = "0.0002 + sigma24 x sqrt(1000 / V7) per side"
+funding = "-rate x Q x price at each settlement in (entry, exit]"
+stress = "slippage x 2, reported"
+
+[versions]
+# Four counted versions, a family of 4: 98.75% intervals (Bonferroni over 5%).
+M50_K10_H24 = "PRIMARY. M50 top 10 a day, 24 h hold"
+M50_K10_TP = "M50 top 10 a day, take profit at +30% or 24 h"
+M30_K10_H24 = "M30 top 10 a day, 24 h hold"
+M30_K10_TP = "M30 top 10 a day, take profit at +30% or 24 h"
+reported_not_counted = [
+  "K = 20 and K = 50 for each version",
+  "RV_K10_H24 and RV_K10_TP: the rv24 screen's top 10 with the same exits",
+  "CHASE20: every first close at +20% over 24 h (anatomy [chase], eligible), long at the next open, 24 h hold, with costs: what entering after detection earns",
+]
+
+[twins]
+direction = "the mean of a long and a short with the same entry bar, exit bar and costs"
+random_coin = "for each alert day, 20 eligible coins drawn at random (without replacement where possible, seed 0) traded with the same exit rule on the same day; the twin of each trade is the mean net of that day's 20"
+
+[scoring]
+unit = "net per trade after fees, slippage and funding, in bp of notional"
+bootstrap = "moving blocks of 7 calendar days over entry days (sum of net / trades), 10,000 reps, seed 0"
+interval = 0.9875
+mde = "MDE80 = 3.34 x bootstrap SE, next to every interval"
+also_reported = [
+  "gross, fees, slippage, funding; win rate and break-even win rate; exit reasons (time, take profit, gap)",
+  "per year; by V7 tercile; the top 5 coins' and top 10 trades' share of the net",
+  "the hit alerts: hours from entry to the first close at +50%, and the share already up at least 30% at the first hourly close (too late to enter at that close)",
+  "max drawdown in USDT and % of capital (equity marked hourly), not scored",
+  "the model's input importances per refit",
+]
+
+[gate]
+# Train walk-forward, 2022-01-01 .. 2024-12-31. Per counted version, all four:
+checks = [
+  "G1. Precision of the top 10 at the model's own label above the base rate: the 2022-24 lift's 95% interval above 1.",
+  "G2. Mean net per trade above zero in 2022, in 2023 and in 2024, each on its own.",
+  "G3. The 2022-24 mean of net minus the random-coin twin above zero with its 98.75% interval.",
+  "G4. At least 30 trades in each year.",
+]
+passed = "all four: 'gate passed on train'"
+missed = "otherwise 'gate missed', with the checks that failed"
+note = "train was used to choose the inputs (phase 1), so even a gate pass is not evidence of an edge"
+
+[seen]
+# Run once for all four versions and the reported ones, whatever the gate, logged in out/pumps_seen_runs.jsonl. A
+# rerun needs a reason written there.
+period = ["2025-01-01", "2026-10-31"]
+label = "seen, not evidence (the all-trades analysis read this period in aggregate)"
+
+[after_gate]
+# No pass is possible from this study's backtests: train chose the inputs and 2025 - Oct 2026 is seen. The only
+# evidence would be fresh data after 31 Oct 2026.
+rule = "if a version passes the gate and its seen mean net is above zero, propose to the owner a forward run of that version, unchanged, on data after 31 Oct 2026; never start one"
+forward = "the stop rule is reached (CRITERIA.md section 2, 29 Nov 2026), so a forward run is an unscored demo unless the owner explicitly amends it, recorded as an amendment with their words"
+
+[challenge]
+# Every pass of a forward run goes through these, in this order, before anyone calls it an edge.
+steps = [
+  "1. The identical version (same commit, rule and models) on fresh data after its registration, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free.",
+  "3. The robustness reads in [scoring]: slippage x 2, each year, each V7 tercile, the top-5 coins' share of the net.",
+  "4. No change after a pass: any tweak is a new version, appended to research/ledger.toml.",
+]
+
+[tests]
+# Synthetic, no network, no real data (tests/test_pumps.py).
+list = [
+  "the walk-forward fit for cutoff c holds no row with h + 24 > c, and a year's scores come from the model fitted at its 1 Jan",
+  "daily alerts are the top K eligible coins at 00:00 by score, ties by symbol; precision and base rate on planted labels",
+  "a planted input that marks pumps gives precision near 1; a random input gives precision near the base rate",
+  "H24 equals lmap.movers.engine.trade; TP sells at the open after the first close >= 1.3 x entry; a gap exit sells at the last close",
+  "the direction twin equals minus the round-trip costs plus funding terms on a flat price; the random-coin twin draws only eligible coins of the same day",
+  "on random walks with no planted effect the book's mean net is about minus the costs",
+]
+
+[ledger]
+entries = "the train run appends one train-screen entry per counted version (tries 1 each); the seen read appends one entry with tries 0"
+
+[amendments]
+[amendments.a1]
+utc = "2026-11-29 17:41"
+change = "Correction of the header's time only. This file was written about 17:37-17:38 UTC, after the phase 1 rerun that ended 17:36:44 UTC, and committed as 8d0b532 at 17:38:49 UTC; not 'from about 17:45 UTC'. No rule changes. No model had been fitted and no prediction scored."
+
+[amendments.a2]
+utc = "2026-11-29 17:39"
+change = "a1's own time is wrong: a1 was written at about 17:39 UTC and committed as 5c28f25 at 17:39:07 UTC, not 17:41. From here on every time in this file is read from the clock (date -u) or from the commit, not estimated. No rule changes."
+
+[amendments.a3]
+utc = "2026-11-29 17:43"
+change = "Test wording only, before any model was fitted on real data: the planted-input test uses a continuous input that carries the label and asserts top-1 precision above 0.6 on days with a pump and a lift above 10, not 'precision near 1' from a 0/1 input. Why: the house GBT bins each input at 32 quantiles, so a 0/1 input that is 1 in under 1/32 of the rows can't be split on (found when the 0/1 version of the test failed). The model and every rule are unchanged; the report names this limit: the model can't resolve an input finer than its top 1/32 of values on its own."

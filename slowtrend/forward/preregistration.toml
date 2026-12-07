@@ -1,0 +1,69 @@
+# Slow trend forward run: V1 of slowtrend/preregistration.toml on BTC and ETH spot, from Monday 30 Nov 2026.
+# PROPOSED. Written 29 Nov 2026 from about 19:15 UTC, in the same commit as the backtest's pre-registration, before
+# any backtest return and before any bar of the forward weeks exists (the first forward decision uses Sunday 29 Nov's
+# close). It starts only after the owner's yes, recorded as a dated amendment below. Paper only: no account, no key,
+# no orders, no live process, no VPS. Nothing here is advice to buy or sell anything.
+#
+# Change rule: never edit a line below; a change is a dated amendment, committed before the data it affects.
+
+registered_utc = "2026-11-29"
+status = "proposed"
+
+[forward]
+rule = "V1 exactly as in slowtrend/preregistration.toml (signals, 40% volatility target, 10% band, 01:00 fill, 0.12% a side), on 10,000 USDT starting in cash"
+why_v1 = "V1 is the primary variant, named before any data. It runs forward whatever the train ranking, so the forward test can't select on train; V2-V4 and HOLD are shown beside it, not scored"
+first_decision = "2026-11-30"    # Monday 00:00 UTC, the first Monday after registration; fill at 01:00
+history = "signals read daily closes back to 2017 from the backtest's files, then the forward files; no return before 30 Nov 2026 enters the forward score"
+scored_on = "the PC, after the fact; each Monday's decision follows entirely from public data up to that Monday"
+
+[forward.data]
+bars = "Binance Vision spot 1h klines for BTCUSDT and ETHUSDT: monthly files where published, daily files (data/spot/daily/klines/<SYM>/1h/) for the newest month; Binance public REST /api/v3/klines only for gaps in Vision's daily archive (flagged)"
+folder = "data/raw/slowtrend_fwd_1h (Vision) and data/slowtrend_fwd (REST); never another study's folders"
+downloads = "each batch sized and asked of the owner before it runs (about 2 x 1 file a day, tens of KB each)"
+reproduction_check = "before any forward week is scored, the forward loader rebuilds the backtest's 94 seen weeks of V1 (if the seen read was run) or its last 52 train weeks, and must match the committed result within 1e-9 of NAV; otherwise nothing is scored"
+
+[forward.schedule]
+demo = "on or after 27 Jan 2027: the 8 weeks with decisions 30 Nov 2026 .. 18 Jan 2027 (last exit fill 25 Jan 01:00), next to the backtest, marked 'not a verdict'; the interval is shown and labelled not a verdict"
+verdict = "once, after 29 Nov 2027: the first 52 weeks, decisions 30 Nov 2026 .. 22 Nov 2027 (last exit fill 29 Nov 2027 01:00)"
+status = "an interim status may be run any week; it decides nothing and is never a reason to change the rule"
+stop_rule = "the verdict is one scored test from new research under a new registration (CRITERIA.md, 29 Nov 15:45 UTC); it counts toward section 2's stop rule, finished on its verdict day. The demo and interim statuses count for nothing"
+
+[forward.pass_bar]
+# Proposed; the backtest bar with one variant, so 95% intervals, and 4-week blocks (52 weeks hold 13 blocks).
+status = "proposed"
+pass_if_all = [
+  "1. CAGR over the 52 weeks > 0, and the 95% interval of the mean weekly log return is above zero",
+  "2. max drawdown at most half of HOLD's over the same 52 weeks (hourly marks)",
+  "3. CAGR / max drawdown at least HOLD's",
+  "4. mean of V1 - TWIN_TIME has its 95% interval above zero (TWIN_TIME as in the backtest, over the 52 weeks)",
+]
+fail_if_any = ["CAGR <= 0", "check 2 missed", "check 3 missed"]
+inconclusive = "CAGR > 0 and checks 2 and 3 met, but an interval of check 1 or 4 includes zero"
+bootstrap = "moving blocks of 4 weeks, 10,000 reps, seed 0"
+power = "Pre-data: 52 weeks detect an annualized Sharpe of about 2.8 with 80% probability (check 1). A true Sharpe of 1 passes check 1 about 17% of the time; check 4 almost never passes in one year. So even a real edge most likely ends inconclusive, and a fail mostly means the drawdown or return-per-drawdown check missed in that year's market. One year is one market path."
+also_reported = "the weekly positions and NAV, V2-V4, HOLD, HOLD_BTC, HOLD_ETH, cash, costs x 2, cash at 4%"
+
+[amendments]
+# 1. 29 Nov 2026, about 19:29 UTC, before any backtest return and before any forward bar existed: the owner agreed to
+#    register the forward run: V1 from Monday 30 Nov 2026, scored on the PC
+#    after the fact, no live process; an 8-week demo on 27 Jan marked 'not a verdict', the verdict after 52 weeks
+#    (late Nov 2027); it counts as one test toward the stop rule. The question didn't list the forward checks one by
+#    one; they are the backtest bar the owner agreed to at the same time, at 95% with one variant. So the run is
+#    registered as written above. Each forward data download is still asked first.
+registered = true
+registered_utc = "2026-11-29T19:29Z"
+owner_answer = "yes"
+
+# 2. 29 Nov 2026, about 20:32 UTC, before any forward week existed (the first ends 7 Dec 2026 01:00), about downloads
+#    only; no rule, check or date above changes. The first batch (56 Vision daily zips, 1-28 Nov 2026, 87,224 bytes)
+#    was asked on its own: yes, 87 KB. Then the owner gave a standing yes for
+#    the forward batches through 26 Jan 2027 (about 120 small files, under 0.5 MB). So the batches that `plan`
+#    lists with data through 26 Jan 2027 at most (Vision zips and REST gap days) download without a new ask while
+#    their total stays under 500,000 bytes. src/lmap/slowtrend/forward.py enforces both limits, and
+#    data/slowtrend_fwd/downloads.jsonl records every batch with its basis. Anything past 26 Jan 2027 or over the
+#    total is asked of the owner again with its size, as [forward.data] says.
+standing_download_yes = true
+standing_download_through = "2027-01-26"
+standing_download_max_bytes = 500000
+standing_download_utc = "2026-11-29T20:32Z"
+standing_download_owner_answer = "yes"

@@ -1,0 +1,259 @@
+# Pre-registration. Frozen before any historical data was downloaded (see the git log).
+# Changing anything here after results exist must be a new, dated commit that says why,
+# and the report must show the result under the original definitions too.
+# Assumptions about traders (leverage mix, long/short split) live in config.toml,
+# because the sensitivity check varies them. Everything that decides "did it work" lives here.
+
+registered_utc = "2026-11-27T21:20:00Z"
+
+[periods]
+# Map warm-up only: no samples are scored.
+burn_in = ["2020-09-01", "2020-11-30"]
+# Coefficients are fitted here. Development and debugging look only at this period.
+train = ["2020-12-01", "2024-12-31"]
+# Held out. Scored once, by `lmap all`, after the code is frozen.
+test = ["2025-01-01", "2026-10-31"]
+# In the test period, models are refitted every quarter on all data before that quarter (expanding window).
+refit_every = "quarter"
+
+[h1]
+# "Magnet": price reaches the larger nearby liquidation cluster before the smaller one.
+sample_every_hours = 4            # 00, 04, ... 20 UTC; map state uses bars that closed at or before t
+band_width_log = 0.0025           # clusters are 0.25% bands on a fixed log-price grid
+search_min = 0.003                # look for clusters 0.3% .. 8% away from price
+search_max = 0.08
+notable_ratio = 3.0               # notable = band mass >= 3x the mean band mass (both sides) within +-15%
+notable_window = 0.15
+touch_price = "last"              # outcome uses traded-price highs and lows (5m klines)
+max_horizon_days = 7              # neither level touched in 7 days: excluded and counted
+ties = "exclude"                  # both touched inside one 5m bar: excluded and counted
+# Baselines
+baseline_theory = "b/(a+b)"       # driftless random walk, a and b are log distances to the up and down clusters
+baseline_empirical = "logit(P) = c0 + c1*logit(b/(a+b))"   # fitted on train, refitted per quarter
+map_model = "logit(P) = c0 + c1*logit(b/(a+b)) + c2*ln(mass_up/mass_down)"
+# Primary statistic: on test samples, mean of 1{larger cluster touched first} - P0(larger side),
+# with a 95% moving-block bootstrap interval (block = 7 days). The map beats distance alone
+# only if the whole interval is above zero.
+primary = "excess_hit_rate"
+secondary = ["brier_skill_map_vs_empirical", "calibration_curve"]
+bootstrap_block_days = 7
+bootstrap_reps = 2000
+
+[h2]
+# Volatility: a dense cluster near price is followed by a bigger next-24h range than controls predict.
+sample_time_utc = "00:00"         # one sample per day, non-overlapping targets
+target = "ln(high_24h / low_24h)" # next 24h, traded price
+map_feature = "ln(fraction of model liquidation mass within +-2% of price)"
+map_feature_alt = "ln(fraction within +-1%)"   # reported, not the primary
+controls = [
+  "ln(range past 24h)",
+  "ln(realized vol past 7d, 5m log returns)",
+  "abs(last settled funding rate)",
+  "sign(last settled funding rate)",
+  "ln(OI now / OI 24h ago)",
+  "weekend dummy",
+]
+model = "OLS"
+# Primary statistic: % reduction in test-period MSE from adding the map feature to the controls,
+# 95% moving-block bootstrap interval (block = 14 days). Helps only if the interval is above zero.
+primary = "oos_mse_reduction"
+bootstrap_block_days = 14
+bootstrap_reps = 2000
+
+[robustness]
+# A verdict counts only if it is the same in all six assumption sets of config.toml [[sensitivity]].
+require_same_verdict_in_all_sets = true
+# The pipeline must find nothing on a shuffled random-walk price path and must detect a planted magnet effect.
+synthetic_null = true
+synthetic_planted = true
+
+# ---------------------------------------------------------------------------------------------
+# Paper scalper (forward test with simulated money). Rules are fixed here before the first trade
+# and are never tuned while running. New rules get a new section and a new commit before they start.
+[paper]
+notional_usdt = 1000              # per trade, one open position per rule
+taker_fee = 0.0005                # Binance USD-M VIP0 taker, per side (maker 0.0002 is not used)
+latency_ms = 250                  # fill at the first best bid/ask seen >= 250 ms after the decision
+fills = "taker"                   # buy at best ask, sell at best bid; stops fill at the next quote after 250 ms
+funding = "applied if held over a funding time"
+twin = "every signal also opens a random-direction twin with the same exits (seeded RNG, logged)"
+min_trades_before_any_claim = 100
+
+[paper.rules.S1_flow_momentum]
+description = "Taker flow burst with book agreement: follow it"
+signal = "z-score of 60 s taker net volume (buy - sell, BTC) vs the trailing 30 min of 60 s windows, checked every second"
+enter_if = "abs(z) >= 3 and sign(book imbalance of top 10 levels) == sign(z)"
+direction = "sign(z)"
+take_profit = 0.0030
+stop_loss = 0.0020
+time_stop_min = 10
+cooldown_s = 60
+
+[paper.rules.S2_liquidation_fade]
+description = "Burst of forced liquidations on one side: fade it"
+signal = "sum of forceOrder notional per side over the trailing 60 s (Binance sends at most one per second, so this is a lower bound)"
+enter_if = "one side >= 1,000,000 USDT in 60 s"
+direction = "long after long liquidations (SELL orders), short after short liquidations (BUY orders)"
+take_profit = 0.0040
+stop_loss = 0.0030
+time_stop_min = 15
+cooldown_s = 300
+
+# ---------------------------------------------------------------------------------------------
+# Added 2026-11-27 ~21:55 UTC, before the first paper trade (run R1 registered 21:57 UTC with zero trades;
+# nothing above this block changed). The owner wants to keep paper trading
+# until a rule is profitable. Trying versions until one looks good is the same overfitting as in a
+# backtest, so these rules fix how long each test runs and what counts as a pass, before it starts.
+# Plain-words version: docs/paper-loop.md. Runs are registered in paper_runs.toml.
+[paper.loop]
+# A version is one rule's parameters above plus the [paper] fill settings plus the paper.py source.
+# Any change is a new version, and every version that made at least one trade counts as tried.
+min_edge_bps = 5                  # each test is sized to detect a net edge of 0.05% per trade
+alpha = 0.05                      # two-sided
+power = 0.80
+outcome_sd = "sqrt(take_profit * stop_loss)"   # spread of a TP/SL bracket on a random walk
+planned_trades = "max(min_trades_before_any_claim, ceil(((z(1 - alpha/2) + z(power)) * outcome_sd / min_edge)^2))"
+max_days = 60                     # planned count not reached by then: inconclusive
+# Scored on exactly the first planned_trades real trades of the test and their twins; later trades are ignored.
+pass_if = "95% interval of mean net return per trade > 0 AND 95% interval of mean (rule - twin) > 0"
+bootstrap = "moving block, 10 consecutive trades, 2000 reps, seed 0"
+confirmation = "a pass is 'confirmed' only when a new run of the identical version passes as well"
+# Stop rule: after this many finished tests in a row without a pass, go back to research
+# instead of trying another version. Proposed by Claude; the owner agreed on
+# 27 Nov 2026, before any paper trade.
+stop_after_not_passed_in_a_row = 5
+stop_rule_agreed = true
+
+# ---------------------------------------------------------------------------------------------
+# Added 2026-11-28 ~12:50 UTC, before any ETH or SOL paper trade; nothing above this block changed.
+# The owner asked to add ETH and SOL (28 Nov 2026). At that time R1 (BTCUSDT) had 23 S1
+# trades and 1 S2 trade, net per S1 trade about -10.5 bp (interim). Plain words: docs/paper-loop.md.
+[paper_alt]
+symbols = ["ETHUSDT", "SOLUSDT"]
+rules = ["S1_flow_momentum"]
+# S1 runs unchanged: the same [paper.rules.S1_flow_momentum] parameters, the same [paper] fills and fees, and
+# the same paper.py. Its signal is a z-score of taker flow and the sign of the book imbalance, so it needs no
+# per-symbol units. S2 is not run on ETH or SOL: its 1,000,000 USDT trigger was set for BTC, and choosing
+# another one would be tuning on live data.
+version = "the symbol is part of the version: each symbol is its own test and its own version tried"
+tests = "each symbol: planned trades from [paper.loop] (189 for S1), the 60-day deadline, the same pass bar, and the 200 USDT drawdown fail (CRITERIA.md section 2); it counts toward the stop rule"
+confirmation = "a pass on ETH or SOL needs its own confirmation run on the same symbol; a run on another symbol never confirms"
+reading = "if S1 passes on BTC, its ETH and SOL results are reported next to it as a cross-check; they don't replace the confirmation rule"
+
+# ---------------------------------------------------------------------------------------------
+# Added 2026-11-28 ~16:00 UTC, before any S2 paper trade on a pair other than BTCUSDT; nothing above this block changed.
+# The owner asked which pairs to add and agreed to plan S2 on more pairs (28 Nov 2026). S2 is the one live rule that
+# history can't test (no public liquidation history at this detail), and on BTC alone it can't reach its 377 planned
+# trades by 27 Jan 2027: at this time R1's S2 had 2 trades in 18 hours (interim, not a result).
+# The selection rule and the trigger rule below were written before any volume or open-interest number was fetched; only
+# contract metadata (exchangeInfo) had been read. No S2 outcome exists on any other pair: the recorder records BTC only,
+# and the ETH and SOL paper processes (R2, R3) run S1 only. Plain words: docs/paper-loop.md.
+# STATUS: proposed. It binds only after the owner's yes, recorded as a dated amendment below and in CRITERIA.md.
+[paper_s2pool]
+rule = "S2_liquidation_fade"
+as_of_utc = "2026-11-28T00:00:00Z"
+window = ["2026-10-29", "2026-11-27"]   # the 30 complete UTC days before as_of_utc
+n_pairs = 9                             # with R1's BTC, 10 coins; about 10x BTC's S2 rate if each fires about as often
+universe = "Binance USD-M /fapi/v1/exchangeInfo on the selection day: contractType PERPETUAL, quoteAsset USDT, status TRADING, underlyingType COIN, onboardDate before the window start. This leaves out every TRADIFI_PERPETUAL contract (stocks, commodities, FX, pre-market) and the INDEX contracts."
+exclude_symbols = ["BTCUSDT"]           # R1 tests S2 there
+# Stablecoins, fiat and tokenized gold, by base asset; also left out: any base whose 30 daily closes in the window all lie
+# within 2% of 1 USDT (catches a stablecoin missing from this list).
+exclude_base_assets = ["USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "USDE", "USD1", "PYUSD", "RLUSD", "USDS", "FRAX",
+                       "GUSD", "LUSD", "BFUSD", "XUSD", "U", "EUR", "EURI", "AEUR", "EURC", "PAXG", "XAUT"]
+rank_by = "sum of the 30 daily quote volumes (USDT, field 7) of /fapi/v1/klines interval 1d in the window; the top n_pairs are taken"
+trigger = "round(1,000,000 * OI_pair / OI_BTC, -3) USDT. OI = mean of sumOpenInterestValue over the 1d rows of /futures/data/openInterestHist whose timestamps fall in the window and exist for both the pair and BTCUSDT (at least 20). Fixed at registration, not rolling."
+trigger_reason = "Forced liquidations close open leveraged positions, so the size of a liquidation burst scales with open interest. Volume also counts high-frequency and hedging flow that never becomes a liquidatable position, and it swings with listings and memes. A 30-day mean smooths single days; a fixed number keeps the version from drifting during the test. Chosen from this reasoning, with no S2 outcome on any pair seen."
+trigger_caveat = "Binance's forceOrder stream sends at most one liquidation per symbol per second, so every 60 s sum is a lower bound. Busy symbols (BTC above all) lose more to that cap than quieter ones, so a scaled trigger may be relatively easier to reach on small pairs. Reported, not corrected."
+# Filled in by `python -m lmap.s2pool select` (fetched 2026-11-28T16:13:54Z; 514 candidates, none dropped by the price
+# test or for missing days; the full output is in data/paper/s2pool/selection.json). 30-day quote volume, mean open
+# interest over 30 daily rows (BTCUSDT: 6,732 M USDT), ratio to BTC, trigger:
+#   ETHUSDT       257.7 bn   4,669.0 M   0.6935   694,000      HYPEUSDT    22.3 bn   354.8 M   0.0527   53,000
+#   ZECUSDT        54.1 bn     461.8 M   0.0686    69,000      XRPUSDT     21.4 bn   318.8 M   0.0474   47,000
+#   SOLUSDT        48.7 bn     727.6 M   0.1081   108,000      NEARUSDT    12.3 bn   171.5 M   0.0255   25,000
+#   BNBUSDT        11.8 bn     348.5 M   0.0518    52,000      1000PEPEUSDT 11.3 bn   90.5 M   0.0134   13,000
+#   DOGEUSDT        9.2 bn     160.4 M   0.0238    24,000      (next by volume: EVAAUSDT, AKEUSDT, JCTUSDT)
+# Disclosure: seeing these triggers (13,000 to 694,000 USDT, so the small pairs may fire often) led to one change before
+# the owner's yes and before any S2 outcome on these pairs: a pool that reaches 377 trades inside 10 days now waits and
+# is scored on every trade of those 10 days, instead of ending inconclusive (scored_on, bootstrap).
+pairs = ["ETHUSDT", "ZECUSDT", "SOLUSDT", "HYPEUSDT", "XRPUSDT", "NEARUSDT", "BNBUSDT", "1000PEPEUSDT", "DOGEUSDT"]
+trigger_usdt = { ETHUSDT = 694000, ZECUSDT = 69000, SOLUSDT = 108000, HYPEUSDT = 53000, XRPUSDT = 47000, NEARUSDT = 25000, BNBUSDT = 52000, 1000PEPEUSDT = 13000, DOGEUSDT = 24000 }
+# The pooled test.
+unchanged = "S2's take-profit 0.40%, stop 0.30%, 15 min time stop and 300 s cooldown; the [paper] fills, fees, funding, twin and 1,000 USDT per trade; paper.py itself (the trigger is set on the Paper instance after construction by the pool launcher, so paper.py's source and hash don't change). Each pair runs in its own process and folder (data/paper/s2pool/<symbol>/) with its own one-position limit and cooldown, so up to n_pairs positions can be open at once."
+planned_trades = "377, from the [paper.loop] power formula for S2's bracket, counted over the pool"
+scored_on = "the first 377 real trades of the pool in signal-time order (ties by symbol) and their twins; later trades are ignored. If the 377th trade comes within the first 10 UTC days (counted from the first trade's day), the test waits until those 10 days end and is scored on every trade they hold instead."
+pass_if = "at the planned count, 95% interval of mean net return per trade > 0 AND 95% interval of mean (rule - twin) > 0"
+bootstrap = "time blocks: the UTC calendar days from the first to the last scored trade, or the 10 days when scored on them (days without trades included), moving blocks of 2 consecutive days drawn until the drawn days number the span, 2000 reps, seed 0; statistic = sum over the drawn days / number of trades on the drawn days. Interim intervals are shown only once the trades span 10 UTC days: with under 5 separate blocks the interval comes out too narrow (seen on synthetic data, 28 Nov), which is why scored_on keeps at least 10 days."
+bootstrap_reason = "liquidation waves hit many coins within minutes, so pooled trades cluster in time and the per-trade blocks of [paper.loop] would treat one wave as several independent trades; whole days keep a wave together, and 2-day blocks keep one that crosses midnight together"
+drawdown_fail_usdt = 200
+drawdown = "fail at once when the loss from the running peak of cumulative net USDT over the scored pooled trades, in signal-time order, reaches 200 USDT: the CRITERIA.md section 2 limit, unchanged for this one test"
+deadline = "the earlier of registration + 60 days and 2027-01-27T00:00:00Z; planned count not reached by then: inconclusive"
+void = "a process of any pair started inside the run's window with a different paper.py hash, S2 hash or trigger: the whole pooled test is void"
+per_pair = "descriptive only: trades, share of the pool, net and twin per pair; no per-pair verdict"
+counting = "one test and one version tried (version = pair list + triggers + S2 parameters + [paper] settings + paper.py); it counts toward the stop rule"
+confirmation = "a pass needs a new run of the identical version (same pairs and triggers); R1 can't confirm the pool and the pool can't confirm R1"
+relation_to_r1 = "R1's S2 on BTCUSDT stays its own test (377 trades, 1,000,000 USDT trigger), scored exactly as before; BTC isn't in the pool. Both are reported side by side and neither changes the other's verdict. [paper_alt] is unchanged: R2 and R3 run S1 only."
+# Amendment 1, 2026-11-28 ~16:19 UTC; nothing above this line changed. The owner agreed to start the
+# pooled S2 paper test as committed (119eef3). The question listed the pair
+# rule and the 9 pairs, the open-interest trigger with its values, the 377-trade / 10-day pass bar with 2-day time blocks,
+# the 200 USDT drawdown fail, the 27 Jan 2027 deadline and the stop-rule count. The 9 S2 processes run on the
+# PC now and on the server later. At that moment no S2 paper trade on any of the 9 pairs existed (one 70 s
+# connection check ran with the trigger out of reach and made none).
+owner_agreed = true
+
+# ---------------------------------------------------------------------------------------------
+# Added 2026-11-28 ~16:25 UTC; nothing above this block changed. A rolling list to replace [paper_s2pool] (R4), before R4
+# made any trade: R4 was registered at 16:19:46 UTC and paused at 16:23 UTC with zero S2 signals. The owner asked for more liquid coins, agreed
+# to about 15-20 of them, and chose the 7-day
+# volume list over the 24h volume list for a rolling top 20. Disclosure: the main session had pulled
+# today's 24h and 7-day Binance volume rankings and shared the top 20 with this session before this block was written.
+# No S2 outcome exists on any pair other than BTC. Plain words: docs/paper-loop.md.
+# STATUS: proposed. It binds only after the owner's yes, recorded as a dated amendment below and in CRITERIA.md.
+[paper_s2roll]
+rule = "S2_liquidation_fade"
+rerank = "once a day: the supervisor ranks at 00:05 UTC on day D from the 7 complete UTC days D-7..D-1, and the decision takes effect when it is appended to data/paper/s2roll/membership.jsonl with its time. The first decision is made at registration, from the 7 days before that day."
+universe = "Binance USD-M /fapi/v1/exchangeInfo at the re-rank: contractType PERPETUAL, quoteAsset USDT, status TRADING, underlyingType COIN, onboardDate at least 90 days before D. This leaves out every TRADIFI_PERPETUAL contract (stocks, commodities, FX, pre-market) and the INDEX contracts."
+listed_min_days = 90
+exclude_symbols = ["BTCUSDT"]           # R1 tests S2 there
+# Stablecoins, fiat and tokenized gold, by base asset; also left out: any base whose 7 daily closes all lie within 2% of 1 USDT.
+exclude_base_assets = ["USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "USDE", "USD1", "PYUSD", "RLUSD", "USDS", "FRAX",
+                       "GUSD", "LUSD", "BFUSD", "XUSD", "U", "EUR", "EURI", "AEUR", "EURC", "PAXG", "XAUT"]
+rank_by = "sum of the 7 daily quote volumes (USDT, field 7 of /fapi/v1/klines interval 1d) of D-7..D-1; a symbol needs all 7 days"
+enter_rank = 20                         # a non-member joins when its rank is 20 or better
+leave_rank = 25                         # a member stays while its rank is 25 or better and it is in the universe
+trigger = "round(1,000,000 * OI_pair / OI_BTC, -3) USDT, at least 1,000. OI = mean of sumOpenInterestValue over the 1d rows of /futures/data/openInterestHist whose timestamps fall in D-7..D-1 and exist for both the pair and BTCUSDT (at least 5). Recomputed for every member at each re-rank."
+trigger_reason = "as [paper_s2pool]: liquidation bursts scale with open positions; the 7-day window matches the ranking"
+leaving = "from the decision on, a coin that left takes no new S2 signal (its process sets the trigger out of reach and logs it), finishes any open position by S2's exits, then stops"
+per_coin_cap = 76                       # ceil(377 / 5): a coin's trades after its 76th in signal-time order don't count
+in_version = "a trade counts only if, at its signal, the coin was a member of the latest decision and its process was running that decision's trigger (its events.log shows each trigger it applied). Trades in the seconds between a decision and the process applying it are skipped and their number is reported."
+# The pooled test: as [paper_s2pool], applied to the counted trades.
+unchanged = "S2's take-profit 0.40%, stop 0.30%, 15 min time stop and 300 s cooldown; the [paper] fills, fees, funding, twin and 1,000 USDT per trade; paper.py itself (each coin's process runs the unchanged Paper class; the launcher sets the trigger on the instance and changes it only when a decision changes it). One process per coin, folders data/paper/s2roll/<symbol>/, each with its own one-position limit and cooldown, so up to 25 positions can be open at once. ETH and SOL run here in their own processes, apart from R2 and R3 (S1), which stay unchanged."
+planned_trades = "377, from the [paper.loop] power formula for S2's bracket, counted over the pool"
+scored_on = "the counted trades in signal-time order (ties by symbol), after the per-coin cap: the first 377 and their twins, later ones ignored. If the 377th comes within the first 10 UTC days (counted from the first counted trade's day), the test waits until those 10 days end and is scored on every counted trade they hold instead."
+pass_if = "at the planned count, 95% interval of mean net return per trade > 0 AND 95% interval of mean (rule - twin) > 0"
+bootstrap = "time blocks: the UTC calendar days from the first to the last scored trade, or the 10 days when scored on them (days without trades included), moving blocks of 2 consecutive days drawn until the drawn days number the span, 2000 reps, seed 0; statistic = sum over the drawn days / number of trades on the drawn days. Interim intervals are shown only once the trades span 10 UTC days."
+drawdown_fail_usdt = 200
+drawdown = "fail at once when the loss from the running peak of cumulative net USDT over the scored pooled trades, in signal-time order, reaches 200 USDT"
+deadline = "the earlier of registration + 60 days and 2027-01-27T00:00:00Z; planned count not reached by then: inconclusive"
+void = "a coin's process started inside the run's window with a different paper.py hash, S2 hash or rolling-rule hash, or a process applied a trigger that its decision doesn't give: the whole test is void"
+per_pair = "descriptive only: trades, share of the pool, net and twin per coin, days as a member; no per-coin verdict"
+counting = "one test and one version tried (version = this rolling rule + S2 parameters + [paper] settings + paper.py); it counts toward the stop rule. R4 counts for nothing if it stays at zero trades."
+confirmation = "a pass needs a new run of the identical rolling rule; R1 can't confirm the pool and the pool can't confirm R1"
+relation_to_r1 = "R1's S2 on BTCUSDT stays its own test, scored exactly as before; BTC isn't in the pool. [paper_alt] is unchanged."
+not_in_this_test = "volatility-scaled exits for fast-pumping coins: a separate rule, later, with its own pre-registration"
+# Amendment 1, 2026-11-28, relayed to this session about 16:57 UTC; nothing above this line changed. The owner chose option
+# B as written: the same, but
+# only coins whose open interest is at least 0.5% of BTC's (trigger at least 5,000 USDT; a member leaves below 0.4%).
+# It listed today's 20 (ETH ZEC SOL XRP HYPE EVAA NEAR BNB DOGE 1000PEPE PIEVERSE UNI ENA SUI ADA LINK WLD AAVE PUMP TAO,
+# volume ranks 1-32). Option A, the block above with no floor, was turned down. What this adds:
+# - eligibility: walking down the 7-day volume ranking, a coin is eligible if it has the 5 common open-interest days the
+#   trigger needs and its 7-day mean open interest is at least oi_enter_share of BTC's (oi_leave_share for a coin that is
+#   already a member). enter_rank and leave_rank count eligible coins only. A coin without the 5 days is not eligible.
+# - trigger: as above, with a minimum of trigger_min_usdt instead of 1,000 for every member, so a member staying between
+#   0.4% and 0.5% gets 5,000, not 4,000 (this session's reading of "trigger at least 5,000 USDT").
+# - a re-rank with fewer than 5 BTC open-interest days, or no eligible coin, fails and keeps the previous list (retry 5 min).
+# Everything else is as in 193a43b. At this moment no S2 paper trade on any coin other than BTC existed; R4 stays at zero
+# trades and becomes "empty" when this run is registered.
+oi_enter_share = 0.005
+oi_leave_share = 0.004
+trigger_min_usdt = 5000
+owner_agreed = true

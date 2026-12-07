@@ -1,0 +1,61 @@
+{
+ "symbol": "ETHUSDT",
+ "items": 2598,
+ "bytes": 109118639,
+ "counts": {
+  "ok": 2598
+ },
+ "failures": [],
+ "datasets": {
+  "metrics": {
+   "zips": 1796,
+   "bytes": 21299080,
+   "range": [
+    "2021-12-01",
+    "2026-10-31"
+   ]
+  },
+  "klines_5m": {
+   "zips": 82,
+   "bytes": 33007762,
+   "range": [
+    "2020-01",
+    "2026-10"
+   ]
+  },
+  "mark_5m": {
+   "zips": 82,
+   "bytes": 18151166,
+   "range": [
+    "2020-01",
+    "2026-10"
+   ]
+  },
+  "funding": {
+   "zips": 82,
+   "bytes": 73045,
+   "range": [
+    "2020-01",
+    "2026-10"
+   ]
+  },
+  "carry_spot_5m": {
+   "zips": 82,
+   "bytes": 35835338,
+   "range": [
+    "2020-01",
+    "2026-10"
+   ]
+  },
+  "liq_binance_cm": {
+   "zips": 474,
+   "bytes": 752248,
+   "range": [
+    "2023-06-25",
+    "2024-10-14"
+   ]
+  }
+ },
+ "sha256": "every zip checked against Binance's .CHECKSUM file (lmap.download.fetch_one)",
+ "finished_utc": "2026-11-28T14:22:19Z"
+}

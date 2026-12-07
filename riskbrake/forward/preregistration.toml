@@ -1,0 +1,77 @@
+# Risk brake forward run: VOL, ALL and EARNED of riskbrake/preregistration.toml on BTC and ETH spot.
+# PROPOSED. Written 3 Dec 2026 at about 18:10 UTC, in the same commit as the study's pre-registration, before any
+# reading, level or return of these rules was computed and before any bar of the forward weeks exists. It starts
+# only after the owner's yes, recorded as a dated amendment below. Paper only: no account, no key, no orders, no live
+# process, no VPS. Nothing here is advice to buy, sell or hold anything.
+#
+# Change rule: never edit a line below; a change is a dated amendment, committed before the data it affects.
+
+registered_utc = "2026-12-03"
+status = "proposed"
+
+[forward]
+rule = "the three versions exactly as in riskbrake/preregistration.toml (readings, ranks, thresholds, the 7-day rule, the earning refits, the stop, the band, the costs), each on 10,000 USDT starting in cash"
+why_all_three = "the forward weeks are the only evidence, and the question has two parts: does a brake work, and does the extra data add anything beyond volatility. All three run whatever train and seen show, so nothing can be selected on history"
+first_decision = "the first Monday 00:00 UTC after the commit of this file: 2026-12-07 if it is committed before then, else the next Monday (the dates below move with it by whole weeks)"
+decisions = "daily at 00:00 UTC, fills at 01:00; weeks run Monday 01:00 to Monday 01:00"
+history = "readings, ranks and thresholds read the backtest's files back to 2020, then the forward files; no return before the first forward fill enters the forward score"
+earning = "decisions in Dec 2026 use EARNED's 1 Jan 2026 refit; decisions in 2027 use the 1 Jan 2027 refit, computed from data through 31 Dec 2026"
+scored_on = "the PC, after the fact; each day's decision follows entirely from public data stamped before it"
+
+[forward.data]
+files = "Binance Vision for BTCUSDT and ETHUSDT only: USD-M 1m klines, metrics, bookDepth, premium-index, mark-price and index-price 1h klines, and spot 1h klines; monthly files where published, daily files for the newest month. Binance public REST only for days Vision's daily archive skips, flagged in every report"
+folders = "data/raw/riskbrake_fwd (Vision zips) and data/riskbrake_fwd (plan, download log, REST days, status). Files another study already holds verified (the weekly cost top-up's bookDepth and 1m klines, slow trend's spot files) are hard-linked, not fetched twice, and never changed"
+depth_tables = "the forward bookDepth files go through lmap.costs.book build for BTCUSDT and ETHUSDT, unchanged code, so the thin reading and the costs read the same tables as the backtest"
+downloads = "none without the owner's yes: `plan` sizes each batch and downloads nothing. Estimate from the file sizes on disk: about 1.1 MB a day for both coins (bookDepth 0.97 MB, 1m klines 0.13 MB, the rest 0.04 MB), so about 60 MB through 26 Jan 2027 and about 430 MB through the verdict. A standing yes is asked once, with these sizes, before the first batch"
+reproduction_check = "before any forward week is scored, the forward loader rebuilds the last 52 seen weeks of all three versions (decisions to Oct 2026) and must match the committed seen result within 1e-9 of NAV, with equal levels and fills; otherwise nothing is scored"
+
+[forward.schedule]
+demo = "on or after 27 Jan 2027: the 7 weeks with Monday decisions 7 Dec 2026 .. 18 Jan 2027 (last exit fill 25 Jan 01:00, data through 26 Jan), next to the backtest and to slow trend's demo, marked 'demo, not a verdict'; intervals are shown and labelled not a verdict"
+verdict = "once, on or after 7 Dec 2027: the first 52 weeks, Monday decisions 7 Dec 2026 .. 29 Nov 2027 (last exit fill 6 Dec 2027 01:00)"
+status = "an interim status may be run any week; it decides nothing and is never a reason to change a rule"
+stop_rule = "the verdict is one scored test (three versions together) from new research under a new registration (CRITERIA.md, 29 Nov 15:45 UTC); it counts toward section 2's stop rule as one test, finished on its verdict day. The demo and the interim statuses count for nothing"
+
+[forward.pass_bar]
+# Proposed; the bar of riskbrake/preregistration.toml on the 52 forward weeks, each version with its own verdict.
+status = "proposed"
+pass_if_all = [
+  "1. CAGR over the 52 weeks > 0, and the 98.33% interval of the mean weekly log return is above zero",
+  "2. max drawdown at most three quarters of HOLD's over the same 52 weeks (hourly marks)",
+  "3. CAGR / max drawdown at least HOLD's",
+  "4. mean of version - TWIN has its 98.33% interval above zero (TWIN as in the backtest, over the forward days)",
+]
+fail_if_any = ["CAGR <= 0", "check 2 missed", "check 3 missed"]
+inconclusive = "CAGR > 0 and checks 2 and 3 met, but an interval of check 1 or 4 includes zero"
+bootstrap = "moving blocks of 4 weeks, 10,000 reps, seed 0"
+extra_data = "ALL and EARNED each get the judgement of [riskbrake.extra_data] against VOL on the same 52 weeks: helped, no sign, or can't tell. A pass of ALL or EARNED is credited to the extra data only with 'helped'"
+power = "Pre-data: 52 weeks detect an annualized Sharpe of about 3.2 with 80% probability (check 1 at 98.33%). A true Sharpe of 1 passes check 1 about 8 times in 100, and check 4 almost never passes in one year. So even a real effect most likely ends inconclusive, and in a year when BTC and ETH fall every version fails on check 1 whatever its timing. One year is one market path."
+also_reported = "the daily levels and which families were high, the weekly NAV, HOLD, HOLD_BTC, HOLD_ETH, ALWAYS_IN, slow trend V1 over the shared weeks, cash, costs x 2, cash at 4%, the brake episodes and every stop"
+
+[amendments]
+# 1. 3 Dec 2026, about 18:12 UTC, in the same commit as the file itself, before any reading, level or return was
+#    computed and before any bar of the forward weeks existed: the owner agreed to register
+# the risk-brake rules as written. The message stated that the verdict comes from 52
+#    forward weeks only, with the first decision on Monday 7 Dec 2026 and the verdict in Dec 2027; that 27 Jan 2027
+#    shows a 7-week demo; the four checks with the fail and inconclusive rules; that ALL and EARNED are judged
+#    against VOL on the same weeks; and that the forward data needs its own yes later (about 60 MB through
+#    26 Jan 2027, about 430 MB through the verdict, BTC and ETH only). The message didn't spell out the 4-week
+#    bootstrap blocks, the reproduction check or the stop-rule count; they stand as written above. So the run is
+#    registered as written. No forward file is downloaded before the owner's yes to its size.
+registered = true
+registered_utc = "2026-12-03T18:12Z"
+owner_answer = "yes, as written"
+# 2. 3 Dec 2026, about 19:20 UTC, before any forward file was downloaded: the standing download yes. The forward-build
+#    session asked the owner for a standing download yes for BTC and ETH data through 7 Dec 2027, capped at 600 MB,
+#    showing the sizes `plan` measured at 19:12 UTC from Vision's listing (nothing downloaded). Those sizes were: a first
+#    batch for 1 Nov to 2 Dec 2026 of 30 files and 226,591 bytes, plus 68 hard links to files other studies hold; then
+#    about 5.7 MB through 26 Jan 2027 (the demo) and about 464 MB through 7 Dec 2027 (the verdict's data end, one day
+#    after the 6 Dec 2027 exit fill); and about 1.3 MB a day for both coins, mostly bookDepth. The owner agreed,
+# through Dec 2027. It covers BTCUSDT and ETHUSDT only, the datasets of [forward.data] only, Vision files and REST days
+#    for data days through 2027-12-07, while the total fetched under it (Vision bytes plus the REST estimate, as
+#    data/riskbrake_fwd/downloads.jsonl records it) stays at most 600,000 bytes x 1,000. Hard links fetch nothing and
+#    count nothing. Anything past that date or that total needs the owner's words for the batch. No rule changes.
+standing_download_yes = true
+standing_download_through = "2027-12-07"
+standing_download_max_bytes = 600_000_000
+standing_download_owner_answer = "yes, through Dec 2027"
+standing_download_utc = "2026-12-03T19:20Z"

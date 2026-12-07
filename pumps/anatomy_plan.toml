@@ -1,0 +1,126 @@
+# Pump anatomy (phase 1): when and around what do small-coin pumps happen? Descriptive, train period only.
+# Written 29 Nov 2026 before any pump was counted or any number below was computed. Committed before the code that
+# counts them. Phase 2 (can it be predicted profitably?) gets its own pre-registration after this report.
+#
+# Why. The owner (29 Nov 2026) asked why and when pumps happen and whether they can be predicted, with
+# screenshots of that day's Binance USD-M gainers (FIGHT +226%, EVAA +133%, ICNT, ROBO, TAG and others) and a daily
+# chart of the typical shape: a listing spike and crash, weeks of flat and quiet trading, then one +234% candle.
+# Those screenshots are after every period here; no 29 Nov 2026 price or funding is read for this study.
+#
+# Paper research on public Binance Vision data. No account, no key, no order. Nothing here is advice to buy or trade.
+
+written_utc = "2026-11-29"
+
+[user_stories]
+stories = [
+  "1. The owner opens pumps/anatomy.md and in the first screen reads, in plain words, how often a +50% day happened on train, what the week before it looked like next to ordinary days on the same coins, and how often the gain was given back, each with a number.",
+  "2. The owner sees the base rate for the setup they described (quiet, low volume, negative funding): of all such coin-hours, the share that pumped within 24 h, next to the share for any coin-hour, so they can judge whether the setup is worth trading.",
+  "3. The owner sees what price data can't tell (the cause: listings, news, squeezes, market-maker games) and which signatures stand in for it, labelled signatures, not causes.",
+  "4. A reader checks that the definitions came first: this file's commit is older than the code and the results, only train bars (2020-11 .. 2024) are loaded, and synthetic tests show no feature reads a bar at or after its decision hour.",
+]
+
+[data]
+# The movers panel, unchanged: Binance Vision monthly 1h klines and fundingRate files for the 676 symbols of
+# movers/universe.json (delisted coins included), checksummed, read in memory, never extracted.
+# lmap.movers.data.load("2024-12-31") holds no bar or settlement after 31 Dec 2024. No new download.
+panel = "lmap.movers.data.load('2024-12-31')"
+period = ["2020-11-01", "2024-12-31"]
+not_on_disk = "open interest and long/short ratios for alts (Vision metrics); asked of the data-collection session, not downloaded here"
+
+[eligible]
+# A coin-hour (coin j, decision hour h = the start of 1h bar h) reads only bars < h and funding settled before h.
+# Eligible: bar h - 1 exists; at least 150 of the 168 bars in [h - 168, h) exist; not stable (every close in
+# 0.98-1.02, the movers rule); V7 = the quote volume of [h - 168, h) x 168 / bars present / 7 (USDT a day) at least
+# the floor.
+v7_floor_usdt = 1000000
+v7_floor_also = [250000, 5000000]
+min_bars_7d = 150
+
+[pump]
+# Thresholds X: +30%, +50% (primary), +100%.
+thresholds = [0.30, 0.50, 1.00]
+primary = 0.50
+# Event: on coin j, the first 1h close t with C[t] / C[t - 24] - 1 >= X (the 24 h change on Binance's gainers list,
+# measured at an hourly close), where C[t - 24] exists and the coin is eligible at h_e = t - 23. A later close of the
+# same coin within 168 h after an event (t' in (t, t + 168]) is a repeat of that event, counted but not a new event.
+event = "first close t with C[t]/C[t-24] - 1 >= X; eligible at h_e = t - 23; repeats within 168 h merged"
+decision_hour = "h_e = t - 23: the last known close is C[t - 24]; every 'before' feature reads bars < h_e"
+excluded_counted = "crossings on coin-hours that fail eligibility (too new, thin or gappy) are counted, not studied"
+
+[features]
+# All read bars < h and funding settled before the time of h. Names as in the code (src/lmap/pumps/features.py).
+list = [
+  "log_v7: log10 of V7 (USDT a day); v7_rank: rank of V7 among eligible coins at h (1 = largest)",
+  "vol_1_7: quote volume of the last 24 h / V7 (volume today against the 7-day daily mean)",
+  "vol_7_30: V7 / V30, V30 = mean daily quote volume over [h - 720, h) with at least 600 bars",
+  "rv24: daily volatility from the last 24 squared 1h log returns; rv7: daily volatility over 168 h; rv30: over 720 h",
+  "cmp_24_7 = rv24 / rv7 and cmp_7_30 = rv7 / rv30 (below 1 = quieter than before)",
+  "range7: max high / min low over [h - 168, h) - 1",
+  "r24 = C[h-1] / C[h-25] - 1; r7d = C[h-1] / C[h-169] - 1",
+  "dist_lo30 = C[h-1] / min low over [h - 720, h) - 1; dist_hi30 = C[h-1] / max high over the same - 1",
+  "dist_ath = C[h-1] / the highest high since the coin's first bar in the panel - 1 (left-censored for coins listed before Nov 2020)",
+  "age_days: days since the coin's first bar in the panel; censored when that bar is in the first 7 days of the panel",
+  "f_last8: the last settled funding rate scaled to 8 h (lmap.crowd.signals.stats rate8); f_mean7: mean rate8 over settlements in the last 7 days; f_chg24: f_last8 minus the rate8 last settled before h - 24; f_int: hours between the last two settlements (1, 4 or 8)",
+  "btc_r24, btc_r7d: the same returns of BTCUSDT; breadth: share of eligible coins with r24 > 0 at h",
+  "hour (UTC) and weekday of h",
+]
+
+[controls]
+same_coin_random = "for each primary event, 20 random eligible hours of the same coin in the period (seed 0), each more than 168 h from every +30% event decision hour of that coin; features compared by median and by quantile"
+all_hours = "every eligible coin-hour: label Y_X(h) = 1 if max over k in [h, h + 23] of C[k] / C[h-1] - 1 >= X; base rate P(Y_X), and P(Y_X | decile of each feature) with lift = P(Y_X | bin) / P(Y_X)"
+# Look-alike setups, fixed here; base rate P(Y_X | setup) against P(Y_X), and recall (the share of events whose
+# decision hour had the setup).
+quiet = "cmp_7_30 <= 0.75 and |r7d| <= 0.10"
+quiet_lowvol = "quiet and vol_7_30 <= 0.8"
+quiet_lowvol_negfund = "quiet_lowvol and f_mean7 < 0"
+negfund = "f_mean7 < 0 (alone, for contrast)"
+interval = "95%, moving-block bootstrap over calendar days (7-day blocks, 2,000 reps, seed 0) on the daily sums of hits and coin-hours"
+
+[after]
+# From the detection close C[t] (the first hourly close at +X over 24 h):
+returns = "C[t + k] / C[t] - 1 for k = 1, 4, 24, 72, 168 h (missing bars: NaN, counted)"
+continuation = "max close in (t, t + 24] / C[t] - 1"
+give_back = "the share with C[t + 168] < C[t]; half give-back: first k with C[t + k] <= C[t-24] + 0.5 x (C[t] - C[t-24]); full round trip: first k with C[t + k] <= C[t - 24]; shares within 24 h, 72 h, 7 d and 30 d, median hours"
+peak = "the highest close in [t - 23, t + 72] and its hours after t"
+
+[signatures]
+# Per event, from bars up to t (and t + 72 for the round trip). Signatures, not causes: price and funding can't
+# show why a coin pumped.
+one_candle = "the largest 1h log return in [h_e, t] is at least half of log(C[t] / C[t-24])"
+squeeze_possible = "f_last8 < 0 at h_e (shorts were paying)"
+volume_led = "vol_1_7 >= 2 at h_e (volume had doubled in the 24 h before the window)"
+young = "age_days <= 30"
+market_wide = "BTC's close-to-close return over the window >= +5%, or at least 5 other coins with an event at the same X whose t is within 24 h"
+round_trip_72h = "C back to C[t - 24] or lower within 72 h after t"
+burst_hour = "UTC hour and weekday of the bar with the largest 1h return in [h_e, t], against the spread of all eligible coin-hours"
+
+[catch_it]
+# Can a pump be caught after it starts? For each primary event and detection levels D = +10% and +20%: the first
+# close k in [h_e, t] with C[k] / C[t-24] - 1 >= D; the share of events where that close exists before t; the
+# return from that close to the highest close in (k, t + 24]; and the share whose next bar opens above the +X level
+# already (gap through). Bar highs aren't used as fills.
+levels = [0.10, 0.20]
+
+[outputs]
+report = "pumps/anatomy.md (first screen readable in a minute) and pumps/anatomy.json"
+license = "derived figures: CC BY-NC-SA 4.0, credit Binance Vision"
+
+[amendments]
+[amendments.a1]
+utc = "2026-11-29 17:40"
+seen_before = "the first full run (17:30 UTC): every table above"
+reason = "[catch_it] only looks at coins that went on to +50%, so its 'what was left after +10%' is hindsight. The fair question is how often a first +10/20/30% close goes on to +50% at all."
+added = [
+  "chase: every first close at +D over 24 h (D = 10%, 20%, 30%; eligible at t - 23; repeats within 168 h merged), pump or not: the share that went on to a close at +50% over the same C[t - 24] within the next 24 h, the share with a further +20% close over C[t], and the gross 24 h hold O[t + 25] / O[t + 1] - 1",
+  "signature 'rebound': r7d <= -20% at h_e (the coin had fallen at least 20% in the week before)",
+  "burst hours and weekdays again without the market-wide events, which cluster on a few days",
+]
+no_change = "no definition above changes"
+
+[amendments.a2]
+utc = "2026-11-29 17:41"
+change = "Correction of a1's time only: a1 was written after the first full run, which ended 17:30:14 UTC, and committed as 5a99e8a at 17:32:25 UTC; not 17:40. The plan itself was committed as 6cb27ff before any count. No definition changes."
+
+[amendments.a3]
+utc = "2026-11-29 17:39"
+change = "a2's own time is wrong: a2 was written at about 17:39 UTC and committed as 5c28f25 at 17:39:07 UTC, not 17:41. No definition changes."

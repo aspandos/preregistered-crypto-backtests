@@ -1,0 +1,127 @@
+# S1 at per-second resolution on Binance trade data, 1-26 Nov 2026: pre-registration.
+# Written 28 Nov 2026, about 14:40 UTC, before any aggTrades file was downloaded. The owner agreed to
+# pre-register S1 at per-second resolution on 1-26 Nov 2026 trade data (about 600 MB).
+#
+# Why: the 1m history test (s1hist/report.md) found no gross edge in six S1 versions, but 1m bars can't show the
+# live signal's timing. Live S1 checks a sliding 60 s window every second and fills 250 ms later. If S1's edge sat in
+# the first seconds after a burst, the 1m test couldn't see it. Binance Vision's aggTrades files hold every perp
+# trade with its taker side, so the live signal can be rebuilt second by second. Everything live does is copied,
+# except the order-book condition (no book history exists for these days).
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments], committed before the data it
+# affects is seen. Paper only. No account, no key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[s1sec]
+symbol = "BTCUSDT"
+venue = "Binance USD-M perpetual BTCUSDT, taker fills"
+rule = "live S1 (preregistration.toml [paper.rules.S1_flow_momentum] and src/lmap/paper.py) without the book-imbalance condition"
+tests = 1                        # one rule, one period, so 95% intervals (no split)
+capital_usdt = 1000              # as live [paper]: 1,000 USDT notional per trade, one position at a time
+notional_usdt = 1000
+
+[s1sec.data]
+# Binance Vision daily aggTrades zips, each checked against its .CHECKSUM, read in memory, never extracted, folder
+# data/raw/s1sec_aggtrades (new). Listed at about 14:37 UTC on 28 Nov 2026 (names and sizes only):
+#   scored:      2026-11-01 .. 2026-11-26   26 files   595.5 MB
+#   code checks: 2024-12-30 .. 2024-12-31    2 files    42.7 MB   (train period of s1hist; no claim is made from them)
+# Columns used: price, quantity, transact_time (ms), is_buyer_maker.
+# Funding: the settled rates for these days come from Binance's public REST endpoint /fapi/v1/fundingRate (no key), one
+# request, saved under data/raw/s1sec_funding. If it can't be fetched, funding is left out and the report says so.
+download_mb = 638.2
+needs_owner_yes = "over the ~300 MB line"
+why_these_days = "no study in this project has scored any day after 31 Oct 2026; R1's first trade was after 27 Nov 21:57 UTC, so 1-26 Nov holds no live trade and no live-chart replay"
+
+[s1sec.signal]
+# Exactly paper.py's tick(), on exchange trade times instead of local receive times.
+# net per second k = sum of quantity over trades with transact_time in [k s, k s + 1 s); a taker buy (is_buyer_maker
+# false) counts +, a taker sell -. Seconds without a trade count 0.
+# At each whole second S from 2026-11-01 00:00:00: net60(S) = sum of net over the seconds S-60 .. S-1 (seconds before
+# the period start don't exist, as after a live start). z(S) = (net60(S) - mean(H)) / std(H, ddof 1), with H the
+# previous 1800 values of net60 (S-1800 .. S-1); no z until 1800 values exist (about 31 min of warm-up on 1 Nov).
+# net60(S) then joins H.
+z_min = 3.0
+enter_if = "abs(z) >= 3, no open position (the rule's trade or its twin), and S >= the last exit fill + 60 s"
+direction = "sign(z)"
+dropped = "the live condition sign(top-10 book imbalance) == sign(z): no book history exists for these days"
+
+[s1sec.fills]
+latency_ms = 250                 # as live [paper] latency_ms
+# Entry: the first trade at or after S + 250 ms, its price moved 1 bp against the trade: pe = price x (1 + s x 0.0001).
+# Exit triggers, checked on every later trade (live checks every later quote), in live's order:
+#   target: s x (price / pe - 1) >= 0.0030; stop: s x (price / pe - 1) <= -0.0020;
+#   time: the first trade at or after entry fill time + 10 min.
+# Exit fill: the first trade at or after the trigger time + 250 ms, its price moved 1 bp against the trade.
+# Trades stand in for live's bid and ask. The 1 bp per side covers the BTC spread (about 0.01 bp) many times over.
+take_profit = 0.0030
+stop_loss = 0.0020
+time_stop_min = 10
+slippage_bps = 1.0
+taker_fee = 0.0005               # per side, on both fill notionals: fee x (1 + exit / entry), as paper.py
+# Funding: each settlement F with entry fill time < F < exit trigger time (live charges positions whose exit hasn't
+# triggered yet): s x rate x (last trade price before F) / pe.
+funding = "settlements strictly between the entry fill and the exit trigger"
+round_trip = "2 x (5 bp + 1 bp) = 12 bp of notional"
+
+[s1sec.baseline]
+# Scored twin: live's twin (a random direction with its own target, stop and time stop, from the same entry moment),
+# as its expected value: the mean of the long and the short version. Its realized version (one direction drawn with
+# numpy default_rng(0), one draw per opened signal, in order) is used only for live's blocking rule (no new signal while
+# the twin is open) and is reported. Also reported: the same-exit twin used by the other studies (random direction,
+# same entry and exit fills), about minus the costs.
+twin = "expected value of live's twin (own exits), per trade"
+
+[s1sec.scoring]
+unit = "net return per trade in bp of notional, after fees, slippage and funding"
+# All trades of the period are scored (live scores its first 189; history has no reason to stop early).
+# Inference as live S1 is scored (paper_loop._block_ci): moving blocks of 10 consecutive trades, 2000 reps,
+# numpy default_rng(0), 95% percentile interval, for net and for net minus twin.
+bootstrap = "moving block, 10 consecutive trades, 2000 reps, seed 0, 95%"
+also_reported = ["the same intervals from moving blocks of whole UTC days (2- and 3-day blocks), not scored",
+                 "trades, signals blocked by a position or the cooldown, trades per day",
+                 "exit shares: target, stop, time stop", "gross, cost and funding per trade", "hit rate", "long share",
+                 "mean hold", "entry and exit fill delays", "net per half (1-13 and 14-26 Nov)",
+                 "power: MDE80 = (1.96 + 0.84) x bootstrap SE of mean net per trade",
+                 "sensitivity: slippage 0 and 2 bp, fee 0.04%, latency 0 and 1000 ms",
+                 "data: trades per day, seconds without a trade, gaps over 60 s"]
+
+[s1sec.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026, before any result existed: the bar live S1 itself faces (CRITERIA.md section 2),
+# on all trades of the period, with the 30-trade floor of s1hist. Binding only after the owner's yes, as an amendment.
+status = "proposed"
+pass_if_all = [
+  "1. mean net per trade > 0 and its 95% interval is above zero",
+  "2. mean (rule - twin) per trade has its 95% interval above zero",
+  "3. the realized loss from the running peak stays under 20% of capital (200 USDT at 1,000)",
+]
+min_trades = 30
+fail_if = "at least 30 trades and mean net per trade <= 0, or check 3 breached"
+inconclusive = "anything else: fewer than 30 trades, or a positive mean that misses 1 or 2"
+
+[s1sec.going_live]
+note = "a pass changes nothing live by itself: it would support keeping R1 running or a new registered paper run, decided by the owner; the book condition stays untested"
+
+[s1sec.disclosure]
+seen = """Before this file: the s1hist result (all six 1m versions fail, gross -0.8 to -0.1 bp, test period 2025 to Oct
+2026); the live R1 interim (S1: 28 trades, -34.49 USDT net, -6.56 gross, 21 of 28 time stops, twins +3.7 gross);
+the Vision file sizes per day for 1-26 Nov (the smallest day is 3.6 MB against a 23 MB mean, so one day may be partial;
+the data check reports it). No Nov 2026 trade, price series or S1 number had been computed by this session. The live
+chart shows Binance 1m candles to whoever opens it, so the owner may have seen November's price path."""
+
+[amendments]
+# 1. 28 Nov 2026, about 14:50 UTC, before any aggTrades file was downloaded: details the code needed, none chosen on
+#    data. (a) No signal in the last 11 min of the period (10 min time stop plus margin), so every trade can finish
+#    inside the downloaded days; an exit that still finds no later trade fills at the last trade and is counted as
+#    "period_end". (b) MDE80 uses the bootstrap SE taken as the 95% interval width / 3.92. (c) The 2- and 3-day block
+#    intervals use the s1hist block bootstrap (moving blocks of UTC days, 2000 reps, seed 0) at 95%; reported only.
+#    (d) The code checks on 2024-12-30..31 fetch that window's funding from the same REST endpoint.
+# 2. 28 Nov 2026, about 14:51 UTC: the owner approved the 638 MB download
+# and the per-second pass bar as written. The question listed the three
+#    checks, the 95% intervals from live's 10-trade blocks, the 30-trade floor and the 638 MB. [s1sec.pass_bar] is
+#    binding unchanged. At that moment no aggTrades file had been downloaded and no number on real data existed.
+#    Correction, nothing changed: amendment 1 says "about 14:50 UTC"; its commit (bb0eb24) was at 14:41:58 UTC.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T14:51Z"
+pass_bar_owner_answer = "yes, as written"
+download_agreed_mb = 638.2

@@ -1,0 +1,7379 @@
+{
+ "data_qa": {
+  "panel": {
+   "grid": [
+    "2020-11-01",
+    "2026-10-31"
+   ],
+   "hours": 52584,
+   "symbols_requested": 676,
+   "symbols_with_files": 676,
+   "bars": 13992225,
+   "zero_trade_rows": 1422709,
+   "off_grid_rows": 0,
+   "duplicate_rows": 0,
+   "funding_rows": 2697116,
+   "symbols_without_funding": [
+    "LENDUSDT"
+   ],
+   "hourly_abs_log_return_over_1": 29,
+   "last_bar_ms": 1793487600000
+  },
+  "spot": {
+   "symbols": 278,
+   "without_files": [
+    "BIGTIMEUSDT"
+   ],
+   "files": 6737,
+   "rows": 4910020,
+   "off_grid_rows": 0,
+   "duplicate_rows": 0,
+   "zero_trade_rows": 185,
+   "bars": 4909835
+  },
+  "pairs": 278,
+  "pairs_not_in_panel": [],
+  "load_seconds": 114.2
+ },
+ "period": [
+  "2025-01-06 01:00",
+  "2026-10-31 23:00"
+ ],
+ "first_decision": "2025-01-06 00:00",
+ "grid_last_instant": "2026-10-31 23:00",
+ "settlements_off_the_hour": 0,
+ "settlements_after_last_day": 0,
+ "books": {
+  "B1_1x": {
+   "start": "2025-01-06 01:00",
+   "end": "2026-10-31 23:00",
+   "days": 663.92,
+   "nav_end": 8481.34839243431,
+   "total_return": -0.15186516075656886,
+   "cagr": -0.08663288521296209,
+   "years": {
+    "2025": -0.11578974608273784,
+    "2026": -0.04079958868833333
+   },
+   "worst_month": {
+    "month": "2025-07",
+    "return": -0.04835017200574876
+   },
+   "max_drawdown": 0.15210928050633876,
+   "max_drawdown_at": "2026-10-28 11:00",
+   "drawdown_of_capital": {
+    "usdt": 1520.0979318991413,
+    "of_capital": 0.15200979318991412,
+    "at": "2026-10-28 11:00"
+   },
+   "liquidations": 1,
+   "topups": 19,
+   "resizes": 3,
+   "growth_scaled_down": 0,
+   "funding_usdt": 294.14867888094795,
+   "fees_usdt": 785.8826357915458,
+   "slippage_usdt": 447.33419320466254,
+   "price_basis_rest_usdt": -579.5834574504215,
+   "net_usdt": -1518.6516075656891,
+   "net_identity_error": 7.275957614183426e-12,
+   "turnover_per_year": 63.206687144366654,
+   "coins_ever_held": 85,
+   "top5_coins": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ACTUSDT",
+    "ZENUSDT",
+    "FTMUSDT",
+    "FORMUSDT"
+   ],
+   "top5_net_usdt": 8.967856991724148,
+   "top5_share_of_net": -0.005905144370866669,
+   "picks_per_week": {
+    "5": 95
+   },
+   "weeks_all_usdt": 0,
+   "decisions": 95,
+   "by_coin": {
+    "\u5e01\u5b89\u4eba\u751fUSDT": {
+     "net": 5.452185166451045,
+     "funding": 23.01416540588239,
+     "fees": 8.761222495784763,
+     "slippage": 9.278227964722527,
+     "price_basis_rest": 0.4774702210759436,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 11677.911733665012,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ACTUSDT": {
+     "net": 4.5973513501910475,
+     "funding": 8.535260898076064,
+     "fees": 2.9423162052042064,
+     "slippage": 1.2829911395299465,
+     "price_basis_rest": 0.28739779684913613,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3921.685784751951,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ZENUSDT": {
+     "net": 0.6323300054557421,
+     "funding": 3.8694873343931206,
+     "fees": 2.5308660257094027,
+     "slippage": 1.3646968544861164,
+     "price_basis_rest": 0.6584055512581406,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3373.089300962823,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "FTMUSDT": {
+     "net": -0.5028336382190446,
+     "funding": 0.42944003932982344,
+     "fees": 2.5945120854667785,
+     "slippage": 1.173027528500142,
+     "price_basis_rest": 2.835265936418052,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3457.9339555315973,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "FORMUSDT": {
+     "net": -1.2111758921546425,
+     "funding": 2.3894622111628196,
+     "fees": 2.0992079060436186,
+     "slippage": 1.4170632590013463,
+     "price_basis_rest": -0.0843669382724972,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2797.393897539897,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ZROUSDT": {
+     "net": -1.2599562113412048,
+     "funding": 2.6961356459781345,
+     "fees": 2.507562420625276,
+     "slippage": 1.8898877779513286,
+     "price_basis_rest": 0.44135834125726525,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 1767.8804175150253,
+     "open_at_end": true,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "PROMUSDT": {
+     "net": -1.89773679635573,
+     "funding": 4.80325999749153,
+     "fees": 2.798983484211884,
+     "slippage": 2.53032409400866,
+     "price_basis_rest": -1.3716892156267155,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3731.1843013080497,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "MEMEUSDT": {
+     "net": -1.992570591212825,
+     "funding": 1.6336391345396388,
+     "fees": 2.4118755788721513,
+     "slippage": 1.522820355668153,
+     "price_basis_rest": 0.3084862087878406,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3214.7347817830596,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "1MBABYDOGEUSDT": {
+     "net": -2.00181496563755,
+     "funding": 1.4528549457123567,
+     "fees": 2.4620320121497925,
+     "slippage": 1.2079001239197757,
+     "price_basis_rest": 0.2152622247196616,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3281.40353807235,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "PENDLEUSDT": {
+     "net": -2.004301995047058,
+     "funding": 1.332695376141203,
+     "fees": 2.503946724012468,
+     "slippage": 1.2472564311383545,
+     "price_basis_rest": 0.4142057839625619,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3337.18696709198,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DOTUSDT": {
+     "net": -2.144083641270754,
+     "funding": 1.4192840931787005,
+     "fees": 2.43750963728592,
+     "slippage": 1.1258580971633436,
+     "price_basis_rest": -1.9095836023552692e-13,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3248.9253302664956,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WLFIUSDT": {
+     "net": -2.309907105801585,
+     "funding": 7.8748041566473095,
+     "fees": 6.782298637811185,
+     "slippage": 3.7791701487870055,
+     "price_basis_rest": 0.376757524149296,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9039.205633186128,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "ASTERUSDT": {
+     "net": -2.3292282870049803,
+     "funding": 26.66767135469354,
+     "fees": 19.7994256303788,
+     "slippage": 9.480356102983698,
+     "price_basis_rest": 0.2828820916639785,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 24885.014343527368,
+     "open_at_end": true,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "SAHARAUSDT": {
+     "net": -2.4278444572222497,
+     "funding": 3.115715762986068,
+     "fees": 2.488715792330477,
+     "slippage": 2.3596640001325575,
+     "price_basis_rest": -0.6951804277452833,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3318.5596352481452,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "TRBUSDT": {
+     "net": -3.018842057527422,
+     "funding": 0.9456664438099712,
+     "fees": 2.4640404483931917,
+     "slippage": 1.6743699372675342,
+     "price_basis_rest": 0.17390188432333265,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3283.832757157249,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SYNUSDT": {
+     "net": -3.021381758350344,
+     "funding": 1.802880803329318,
+     "fees": 2.1447726990502476,
+     "slippage": 3.038835781553032,
+     "price_basis_rest": 0.35934591892361745,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2857.62317176643,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "STRKUSDT": {
+     "net": -3.0607313889399848,
+     "funding": 0.45618349244188655,
+     "fees": 1.9864977533098447,
+     "slippage": 1.156555682726221,
+     "price_basis_rest": -0.3738614453458058,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2647.312894491367,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BCHUSDT": {
+     "net": -3.131912336885989,
+     "funding": 6.515809961466032,
+     "fees": 7.236515913499771,
+     "slippage": 3.124419319953769,
+     "price_basis_rest": 0.7132129351015175,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9645.141494666037,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ICPUSDT": {
+     "net": -3.215215140142618,
+     "funding": 0.1850677080972788,
+     "fees": 2.2500099162359346,
+     "slippage": 1.3808681778816312,
+     "price_basis_rest": 0.230595245877669,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2998.429982150254,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "APTUSDT": {
+     "net": -3.2163936639889243,
+     "funding": 2.810851131888904,
+     "fees": 5.10696972914102,
+     "slippage": 2.41520222315846,
+     "price_basis_rest": 1.4949271564216517,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6806.046932884694,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "EOSUSDT": {
+     "net": -3.324496721237665,
+     "funding": 3.4597006073586525,
+     "fees": 5.316330970975145,
+     "slippage": 3.085779048173509,
+     "price_basis_rest": 1.617912690552337,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 7085.842952210979,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TIAUSDT": {
+     "net": -3.4202543922593804,
+     "funding": 0.6270035705199526,
+     "fees": 2.256249380006774,
+     "slippage": 2.077940545733803,
+     "price_basis_rest": 0.2869319629612441,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3007.3339037982487,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SNXUSDT": {
+     "net": -4.001714487131494,
+     "funding": 1.090064911845854,
+     "fees": 2.1425946527249646,
+     "slippage": 2.047577928917989,
+     "price_basis_rest": -0.9016068173343941,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2855.3887904985068,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BNBUSDT": {
+     "net": -4.3877356507010745,
+     "funding": 1.204933923941093,
+     "fees": 4.5821512602100185,
+     "slippage": 1.4357555668400592,
+     "price_basis_rest": 0.4252372524079102,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6108.078619664103,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ETHFIUSDT": {
+     "net": -4.46871691035426,
+     "funding": 2.6227418397855407,
+     "fees": 4.946407222344347,
+     "slippage": 2.8547931276844016,
+     "price_basis_rest": 0.7097415998889485,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6592.540509355353,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ALLOUSDT": {
+     "net": -4.6198283093756345,
+     "funding": 3.481660897539914,
+     "fees": 4.358987606830591,
+     "slippage": 4.733729309621397,
+     "price_basis_rest": 0.9912277095364397,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 5809.469173528539,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "CAKEUSDT": {
+     "net": -4.64544388571835,
+     "funding": -0.2112963030851067,
+     "fees": 2.3586374029050043,
+     "slippage": 1.8063651045494693,
+     "price_basis_rest": -0.2691450751787705,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3143.0761879452148,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BERAUSDT": {
+     "net": -4.690112438519918,
+     "funding": -0.3453873992185672,
+     "fees": 2.080319876983057,
+     "slippage": 2.2644051623182557,
+     "price_basis_rest": -3.8191672047105385e-14,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2771.7403484866754,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SANDUSDT": {
+     "net": -4.920167188791879,
+     "funding": 0.09623059753147588,
+     "fees": 2.634241593837375,
+     "slippage": 2.0846743359722013,
+     "price_basis_rest": -0.2974818565137789,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3510.5376222744135,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "JTOUSDT": {
+     "net": -4.934503513670052,
+     "funding": -0.44243490707073196,
+     "fees": 2.1208017311032794,
+     "slippage": 1.9817049000550728,
+     "price_basis_rest": -0.3895619754409676,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2826.272131823172,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WUSDT": {
+     "net": -5.09897604644857,
+     "funding": -0.8447563477737426,
+     "fees": 2.0088576758911665,
+     "slippage": 1.7000315326342208,
+     "price_basis_rest": -0.54533049014944,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2677.3000413869095,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "ORDIUSDT": {
+     "net": -6.169679692184559,
+     "funding": 6.33627391876634,
+     "fees": 5.934540720001926,
+     "slippage": 5.187254459040249,
+     "price_basis_rest": -1.3841584319087241,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 7908.535454685924,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "HEMIUSDT": {
+     "net": -6.468431422896401,
+     "funding": -5.098169921499815,
+     "fees": 2.0050082537025284,
+     "slippage": 2.8007357409391647,
+     "price_basis_rest": 3.4354824932451065,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2671.8011617855036,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DASHUSDT": {
+     "net": -6.676982994138825,
+     "funding": 1.3484147904989074,
+     "fees": 4.620901609763644,
+     "slippage": 3.4674784827309777,
+     "price_basis_rest": 0.06298230785688919,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6157.918078875704,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "VIRTUALUSDT": {
+     "net": -6.867338221051568,
+     "funding": 1.1350738980416817,
+     "fees": 4.939859175253915,
+     "slippage": 2.5709991534485868,
+     "price_basis_rest": -0.491553790390749,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6583.611549593154,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "1000SATSUSDT": {
+     "net": -6.891837427792325,
+     "funding": 4.550420350366722,
+     "fees": 5.167603437203137,
+     "slippage": 4.126322706234881,
+     "price_basis_rest": -2.1483316347210275,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6884.979526500924,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "MKRUSDT": {
+     "net": -6.908496072556545,
+     "funding": 2.2024949032344514,
+     "fees": 5.011455242895062,
+     "slippage": 3.2424813465655093,
+     "price_basis_rest": -0.8570543863304261,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6678.868119457323,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "OPUSDT": {
+     "net": -7.738146898217565,
+     "funding": -0.11739371098367145,
+     "fees": 4.890724156700607,
+     "slippage": 2.8044514870069883,
+     "price_basis_rest": 0.07442245647370216,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6518.383429763435,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "NEIROUSDT": {
+     "net": -7.7851226492825845,
+     "funding": 7.868714534932131,
+     "fees": 8.531166623887785,
+     "slippage": 6.117300575567541,
+     "price_basis_rest": -1.0053699847593895,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 11369.340813024006,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "INJUSDT": {
+     "net": -7.982694530143704,
+     "funding": -0.423434402368037,
+     "fees": 4.7157968692573915,
+     "slippage": 2.7101147634604086,
+     "price_basis_rest": -0.1333484950578665,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6285.095566771224,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TONUSDT": {
+     "net": -8.112557665201962,
+     "funding": 3.642595672856776,
+     "fees": 7.784619127019098,
+     "slippage": 3.7288098774464618,
+     "price_basis_rest": -0.2417243335931789,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 10375.648276811282,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "GIGGLEUSDT": {
+     "net": -8.569626153759828,
+     "funding": 5.213484358691152,
+     "fees": 7.037030147814024,
+     "slippage": 8.156984907406848,
+     "price_basis_rest": 1.4109045427698934,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9377.983393663777,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "XLMUSDT": {
+     "net": -8.795096768499434,
+     "funding": 2.0969994538406405,
+     "fees": 7.0239408871825555,
+     "slippage": 3.624146240171873,
+     "price_basis_rest": -0.24400909498564527,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9361.31430747891,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000SHIBUSDT": {
+     "net": -8.91772139795944,
+     "funding": 1.524988882592371,
+     "fees": 6.793989675946963,
+     "slippage": 3.2863652344000798,
+     "price_basis_rest": -0.36235537020476816,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9055.139136919664,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "LDOUSDT": {
+     "net": -8.993324186791142,
+     "funding": 7.269660369070598,
+     "fees": 10.031725942758031,
+     "slippage": 6.108939825948277,
+     "price_basis_rest": -0.1223187871554332,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 13369.925078834662,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "WIFUSDT": {
+     "net": -9.273190428551402,
+     "funding": 1.5075042321502192,
+     "fees": 7.437876584503185,
+     "slippage": 3.67806121592726,
+     "price_basis_rest": 0.3352431397288229,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9912.945927324772,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "RENDERUSDT": {
+     "net": -9.613939723326894,
+     "funding": 1.9178748787795346,
+     "fees": 7.718458613794159,
+     "slippage": 5.007837026196144,
+     "price_basis_rest": 1.1944810378838753,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 10286.658959512211,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "PENGUUSDT": {
+     "net": -10.091122754723983,
+     "funding": 4.016340288143177,
+     "fees": 9.027407588630677,
+     "slippage": 5.347950958159249,
+     "price_basis_rest": 0.26789550392276595,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12030.806478937164,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "TRUMPUSDT": {
+     "net": -10.165478194801267,
+     "funding": 0.8534853666409994,
+     "fees": 7.17049776279325,
+     "slippage": 2.6579932865604197,
+     "price_basis_rest": -1.1904725120885966,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9556.794830967654,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "DOGEUSDT": {
+     "net": -10.309149428988576,
+     "funding": 3.1332509055669484,
+     "fees": 9.652945837433887,
+     "slippage": 3.3155516574298174,
+     "price_basis_rest": -0.4739028396918199,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 12865.952694510015,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "OMUSDT": {
+     "net": -10.373070347291787,
+     "funding": 2.260287687671206,
+     "fees": 7.763956433917129,
+     "slippage": 4.317575027237486,
+     "price_basis_rest": -0.551826573808377,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 10347.623428213026,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "WLDUSDT": {
+     "net": -10.993567294480158,
+     "funding": 13.552251877005999,
+     "fees": 15.882980759803084,
+     "slippage": 8.077796262810514,
+     "price_basis_rest": -0.5850421488725601,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 21168.829228559156,
+     "open_at_end": false,
+     "weeks_held": 12,
+     "mean_weight": 0.02526315789473684
+    },
+    "ETHUSDT": {
+     "net": -11.026840172578659,
+     "funding": 4.150796894758866,
+     "fees": 11.706003705933309,
+     "slippage": 3.385045329914793,
+     "price_basis_rest": -0.08658803148942251,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 15601.278889702593,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "KITEUSDT": {
+     "net": -11.264445264932306,
+     "funding": -4.991387180426284,
+     "fees": 5.009044071999538,
+     "slippage": 4.629278350157201,
+     "price_basis_rest": 3.365264337650718,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 6675.632524020668,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ONDOUSDT": {
+     "net": -12.346750260854606,
+     "funding": 4.018227265724226,
+     "fees": 11.302411402244555,
+     "slippage": 5.546257196168653,
+     "price_basis_rest": 0.4836910718343743,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 15063.370191115162,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "TRXUSDT": {
+     "net": -12.650717186655356,
+     "funding": 2.423115753168731,
+     "fees": 10.080644005043649,
+     "slippage": 3.3082950596565204,
+     "price_basis_rest": -1.6848938751239175,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 13434.885700115983,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "GALAUSDT": {
+     "net": -12.76235176411626,
+     "funding": 5.849720329062465,
+     "fees": 12.250805121425302,
+     "slippage": 7.736439486216364,
+     "price_basis_rest": 1.3751725144629408,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 16327.049436858611,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "LTCUSDT": {
+     "net": -13.505121048053525,
+     "funding": 3.6466632860200554,
+     "fees": 12.138689693122485,
+     "slippage": 4.616120907643105,
+     "price_basis_rest": -0.3969737333079886,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 16177.491081791752,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "XRPUSDT": {
+     "net": -13.649042396993877,
+     "funding": 5.671118874889477,
+     "fees": 14.94835621024511,
+     "slippage": 4.587142248244741,
+     "price_basis_rest": 0.21533718660649814,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 19923.300053914034,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "ARBUSDT": {
+     "net": -14.02084800962507,
+     "funding": 2.4214258783863856,
+     "fees": 9.05222995480724,
+     "slippage": 6.059481804526937,
+     "price_basis_rest": -1.330562128677279,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12063.423702474076,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "SUIUSDT": {
+     "net": -14.117278774568831,
+     "funding": 2.06654343089769,
+     "fees": 11.713701777129677,
+     "slippage": 4.609074421976058,
+     "price_basis_rest": 0.13895399363921523,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 15611.88496714551,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ETCUSDT": {
+     "net": -14.1963483082842,
+     "funding": 5.23403941135032,
+     "fees": 12.612336009381591,
+     "slippage": 6.649895585912185,
+     "price_basis_rest": -0.16815612434074367,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 16809.515522984122,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "XPLUSDT": {
+     "net": -14.340205237135251,
+     "funding": 28.30179008566479,
+     "fees": 25.414164985953438,
+     "slippage": 18.098177121039626,
+     "price_basis_rest": 0.8703467841930213,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 33868.258420638056,
+     "open_at_end": false,
+     "weeks_held": 29,
+     "mean_weight": 0.06105263157894738
+    },
+    "ADAUSDT": {
+     "net": -14.34998951554303,
+     "funding": 6.580366834161432,
+     "fees": 14.807801868649568,
+     "slippage": 5.854203284953148,
+     "price_basis_rest": -0.2683511961017446,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 19735.435331191937,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "NEARUSDT": {
+     "net": -14.570588498894608,
+     "funding": 2.9085569797196453,
+     "fees": 11.879836122448802,
+     "slippage": 5.688291521132566,
+     "price_basis_rest": 0.0889821649671152,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 15832.215154699521,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "1000BONKUSDT": {
+     "net": -14.863556018119084,
+     "funding": 8.4674847614956,
+     "fees": 14.408993885234644,
+     "slippage": 9.01304022459944,
+     "price_basis_rest": 0.09099333021940126,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 19204.435749858643,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "FETUSDT": {
+     "net": -15.721547224199298,
+     "funding": -2.048454116567308,
+     "fees": 9.399729883279225,
+     "slippage": 4.990305460929634,
+     "price_basis_rest": 0.7169422365768687,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12527.138173983647,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000PEPEUSDT": {
+     "net": -16.43579092056825,
+     "funding": 8.485514414166497,
+     "fees": 21.879492836561774,
+     "slippage": 9.817133092134101,
+     "price_basis_rest": 6.775320593961128,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 27405.04355965064,
+     "open_at_end": true,
+     "weeks_held": 13,
+     "mean_weight": 0.027368421052631584
+    },
+    "EIGENUSDT": {
+     "net": -16.9084462032921,
+     "funding": 0.36200313751923024,
+     "fees": 9.502057930330334,
+     "slippage": 7.381405944428144,
+     "price_basis_rest": -0.3869854660528542,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12663.037447407312,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "EPICUSDT": {
+     "net": -18.048988248209184,
+     "funding": -8.176285636234725,
+     "fees": 1.9536291490560183,
+     "slippage": 7.192918738850689,
+     "price_basis_rest": -0.7261547240677517,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2599.198219327562,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BTCUSDT": {
+     "net": -18.428581015897635,
+     "funding": 9.197968672716666,
+     "fees": 21.48354036830289,
+     "slippage": 5.935603956645106,
+     "price_basis_rest": -0.2074053636663047,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 27173.10144231886,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "FILUSDT": {
+     "net": -19.35870359344551,
+     "funding": 3.246164520706883,
+     "fees": 14.026848153692463,
+     "slippage": 8.337165631089011,
+     "price_basis_rest": -0.24085432937092222,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 18692.559214490808,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "PNUTUSDT": {
+     "net": -20.09176262024846,
+     "funding": 2.620048279162272,
+     "fees": 15.123981937181652,
+     "slippage": 9.044330671339997,
+     "price_basis_rest": 1.456501709110917,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 20155.5919990463,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "AAVEUSDT": {
+     "net": -20.904046446388293,
+     "funding": 8.614143249285467,
+     "fees": 20.408188272891906,
+     "slippage": 9.654233521764118,
+     "price_basis_rest": 0.5442320989822615,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 27198.88437353055,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ZECUSDT": {
+     "net": -21.25887727652207,
+     "funding": -1.1081220234745937,
+     "fees": 15.540750767768001,
+     "slippage": 6.257481812548615,
+     "price_basis_rest": 1.6474773272691383,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 20712.12942997824,
+     "open_at_end": false,
+     "weeks_held": 11,
+     "mean_weight": 0.023157894736842106
+    },
+    "TAOUSDT": {
+     "net": -25.099249900367113,
+     "funding": 16.98175773082486,
+     "fees": 27.286644370885067,
+     "slippage": 13.488733601473687,
+     "price_basis_rest": -1.3056296588332188,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 36367.72288146576,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "CRVUSDT": {
+     "net": -25.105633906191997,
+     "funding": 20.699632003429958,
+     "fees": 29.568062039080946,
+     "slippage": 18.02470168556504,
+     "price_basis_rest": 1.787497815024036,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 39401.98919180645,
+     "open_at_end": false,
+     "weeks_held": 23,
+     "mean_weight": 0.048421052631578955
+    },
+    "ENAUSDT": {
+     "net": -31.655552632537137,
+     "funding": 8.517851362618597,
+     "fees": 25.854161358244184,
+     "slippage": 14.397112049881908,
+     "price_basis_rest": 0.07786941297035455,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 33087.42727423265,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "UNIUSDT": {
+     "net": -31.96867850511171,
+     "funding": 26.887201539621838,
+     "fees": 40.01441502498893,
+     "slippage": 19.89403899550456,
+     "price_basis_rest": 1.052573975759934,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 53329.07806135553,
+     "open_at_end": false,
+     "weeks_held": 28,
+     "mean_weight": 0.05894736842105264
+    },
+    "TUTUSDT": {
+     "net": -33.13198123322991,
+     "funding": -36.23436629456174,
+     "fees": 1.7939135069321193,
+     "slippage": 2.5235105734718446,
+     "price_basis_rest": 7.419809141735794,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 2387.941908782019,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "PUMPUSDT": {
+     "net": -38.57952864370213,
+     "funding": 20.315991230404006,
+     "fees": 37.06218380128167,
+     "slippage": 25.01569445222839,
+     "price_basis_rest": 3.1823583794039187,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 49393.206642969446,
+     "open_at_end": false,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "LINKUSDT": {
+     "net": -50.2365017555652,
+     "funding": 7.596449765275865,
+     "fees": 38.33621318751589,
+     "slippage": 16.477893737492266,
+     "price_basis_rest": -3.0188445958329098,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 51091.8534336961,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "MASKUSDT": {
+     "net": -63.111411749233866,
+     "funding": -59.24917332885291,
+     "fees": 2.084363972616221,
+     "slippage": 1.9662376811625117,
+     "price_basis_rest": 0.18836323339777827,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 2776.6624235185077,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BNXUSDT": {
+     "net": -173.67948736459084,
+     "funding": 31.721238156608578,
+     "fees": 3.745502027151464,
+     "slippage": 3.7001848855106454,
+     "price_basis_rest": -197.9550386085373,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 5059.687490715827,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "BANANAS31USDT": {
+     "net": -436.99016866817317,
+     "funding": -18.50926200919362,
+     "fees": 5.2365924705756255,
+     "slippage": 4.59736237277822,
+     "price_basis_rest": -408.64695181562575,
+     "liquidations": 1,
+     "topups": 2,
+     "traded": 7091.271456763389,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    }
+   },
+   "events": [
+    {
+     "t": 1736157600000,
+     "coin": "FTMUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 0.7718,
+     "perp_px": 0.7702,
+     "utc": "2025-01-06 10:00"
+    },
+    {
+     "t": 1742205600000,
+     "coin": "BNXUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 1.687,
+     "perp_px": 2.0,
+     "utc": "2025-03-17 10:00"
+    },
+    {
+     "t": 1745654400000,
+     "coin": "WLDUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-04-26 08:00"
+    },
+    {
+     "t": 1752177600000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-07-10 20:00"
+    },
+    {
+     "t": 1752199200000,
+     "coin": "BANANAS31USDT",
+     "event": "liquidation",
+     "liq_px": 0.057379714971176464,
+     "lost": 33.05839774193919,
+     "utc": "2025-07-11 02:00"
+    },
+    {
+     "t": 1752206400000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2025-07-11 04:00"
+    }
+   ]
+  },
+  "B1_2x": {
+   "start": "2025-01-06 01:00",
+   "end": "2026-10-31 23:00",
+   "days": 663.92,
+   "nav_end": 7557.625823996804,
+   "total_return": -0.24423741760031958,
+   "cagr": -0.14277582961154855,
+   "years": {
+    "2025": -0.13826392434275625,
+    "2026": -0.12297673992206681
+   },
+   "worst_month": {
+    "month": "2026-09",
+    "return": -0.07898949333784089
+   },
+   "max_drawdown": 0.24451760000130762,
+   "max_drawdown_at": "2026-10-28 11:00",
+   "drawdown_of_capital": {
+    "usdt": 2443.1204529289535,
+    "of_capital": 0.24431204529289535,
+    "at": "2026-10-28 11:00"
+   },
+   "liquidations": 2,
+   "topups": 142,
+   "resizes": 11,
+   "growth_scaled_down": 0,
+   "funding_usdt": 363.28511489617915,
+   "fees_usdt": 988.4308931656668,
+   "slippage_usdt": 564.2185771256607,
+   "price_basis_rest_usdt": -1253.009820608046,
+   "net_usdt": -2442.374176003196,
+   "net_identity_error": 1.8189894035458565e-12,
+   "turnover_per_year": 81.81245397451136,
+   "coins_ever_held": 85,
+   "top5_coins": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ACTUSDT",
+    "ZENUSDT",
+    "FTMUSDT",
+    "ZROUSDT"
+   ],
+   "top5_net_usdt": 10.404645343564994,
+   "top5_share_of_net": -0.004260053781190724,
+   "picks_per_week": {
+    "5": 95
+   },
+   "weeks_all_usdt": 0,
+   "decisions": 95,
+   "by_coin": {
+    "\u5e01\u5b89\u4eba\u751fUSDT": {
+     "net": 6.801579791310473,
+     "funding": 28.738967716478385,
+     "fees": 10.944336178899158,
+     "slippage": 11.589115158517876,
+     "price_basis_rest": 0.5960634122491228,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 14587.79739287711,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ACTUSDT": {
+     "net": 4.87934614468702,
+     "funding": 10.778552693178595,
+     "fees": 4.235984394853984,
+     "slippage": 2.00597715115883,
+     "price_basis_rest": 0.34275499752123917,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 5646.060459710143,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ZENUSDT": {
+     "net": 0.8135432441961257,
+     "funding": 4.972921867050798,
+     "fees": 3.2519456795509227,
+     "slippage": 1.7533205978520205,
+     "price_basis_rest": 0.8458876545482712,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 4334.130402159581,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "FTMUSDT": {
+     "net": -0.6464130871937641,
+     "funding": 0.5520626316309896,
+     "fees": 3.335350778973639,
+     "slippage": 1.5079745832968747,
+     "price_basis_rest": 3.64484964344576,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4445.314699756633,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "ZROUSDT": {
+     "net": -1.443410749434861,
+     "funding": 3.090321345757116,
+     "fees": 2.8737048782887626,
+     "slippage": 2.16589009635161,
+     "price_basis_rest": 0.505862879448395,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 2026.0620238364734,
+     "open_at_end": true,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "FORMUSDT": {
+     "net": -1.5215941916314932,
+     "funding": 3.0041200596137676,
+     "fees": 2.6386542267510587,
+     "slippage": 1.7808778735733082,
+     "price_basis_rest": -0.106182150920894,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3516.257478133034,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "PROMUSDT": {
+     "net": -2.257614422493532,
+     "funding": 5.425356806118366,
+     "fees": 3.18907992031843,
+     "slippage": 2.899353867474101,
+     "price_basis_rest": -1.5945374408193667,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4251.19614114025,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "MEMEUSDT": {
+     "net": -2.551188415614206,
+     "funding": 2.0236338123375734,
+     "fees": 3.039386379881046,
+     "slippage": 1.9159546347781709,
+     "price_basis_rest": 0.38051878670743755,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4051.1309968849846,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "1MBABYDOGEUSDT": {
+     "net": -2.572884624706944,
+     "funding": 1.8673195154995308,
+     "fees": 3.164390524766194,
+     "slippage": 1.552484975066644,
+     "price_basis_rest": 0.2766713596263628,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4217.509038293796,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "PENDLEUSDT": {
+     "net": -2.636628953883985,
+     "funding": 1.594756203575431,
+     "fees": 3.1535181670220176,
+     "slippage": 1.5609679282237812,
+     "price_basis_rest": 0.4831009377863831,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4202.922132437889,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DOTUSDT": {
+     "net": -2.6989007398525473,
+     "funding": 1.7865473227856887,
+     "fees": 3.0682555646800838,
+     "slippage": 1.4171924979578474,
+     "price_basis_rest": -3.0464519795714295e-13,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4089.638486484042,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WLFIUSDT": {
+     "net": -2.887784228732812,
+     "funding": 9.829498858690847,
+     "fees": 8.469212268127151,
+     "slippage": 4.718579575598941,
+     "price_basis_rest": 0.47050875630243283,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 11287.46366476044,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "SAHARAUSDT": {
+     "net": -3.0283128546111016,
+     "funding": 3.8863124317112936,
+     "fees": 3.1042392369773437,
+     "slippage": 2.9432696163490712,
+     "price_basis_rest": -0.8671164329959802,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4139.324812312102,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "ASTERUSDT": {
+     "net": -3.248242079945612,
+     "funding": 32.65405799630353,
+     "fees": 24.522550856238837,
+     "slippage": 11.708514252366493,
+     "price_basis_rest": 0.3287650323561895,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 30960.534645015054,
+     "open_at_end": true,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "STRKUSDT": {
+     "net": -3.5081957436569837,
+     "funding": 0.5228753468188466,
+     "fees": 2.276914265697731,
+     "slippage": 1.3256386163465088,
+     "price_basis_rest": -0.4285182084315904,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3034.3374339033408,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SYNUSDT": {
+     "net": -3.763687653484453,
+     "funding": 2.246002205357774,
+     "fees": 2.6718032269254453,
+     "slippage": 3.785580442403387,
+     "price_basis_rest": 0.44769381048660506,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3559.8209322729513,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TRBUSDT": {
+     "net": -3.823640745428861,
+     "funding": 1.197773410212454,
+     "fees": 3.1209335491303576,
+     "slippage": 2.120743315833621,
+     "price_basis_rest": 0.22026270932266367,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4159.2758058125455,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BCHUSDT": {
+     "net": -3.9216766573747464,
+     "funding": 8.192459302102955,
+     "fees": 9.084662511957449,
+     "slippage": 3.918153008413163,
+     "price_basis_rest": 0.8886795608929097,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12108.430568030159,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ICPUSDT": {
+     "net": -4.0326848112866855,
+     "funding": 0.23212124320565442,
+     "fees": 2.822075792429479,
+     "slippage": 1.7319544368298363,
+     "price_basis_rest": 0.2892241747669755,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3760.781944497745,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "APTUSDT": {
+     "net": -4.133573730668218,
+     "funding": 3.6120147599830412,
+     "fees": 6.562913378781316,
+     "slippage": 3.10367530846705,
+     "price_basis_rest": 1.9210001965971069,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 8746.379791667048,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "EOSUSDT": {
+     "net": -4.272136282533097,
+     "funding": 4.444659614544086,
+     "fees": 6.829230500363007,
+     "slippage": 3.9640172708095127,
+     "price_basis_rest": 2.076451874095336,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 9102.303739897781,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TIAUSDT": {
+     "net": -4.285160734081842,
+     "funding": 0.7855588422317759,
+     "fees": 2.8268047170361044,
+     "slippage": 2.6034055403854586,
+     "price_basis_rest": 0.35949068110794524,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3767.8218286907495,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SNXUSDT": {
+     "net": -5.027828994798369,
+     "funding": 1.3695779615500514,
+     "fees": 2.6919960316290377,
+     "slippage": 2.5726152410994523,
+     "price_basis_rest": -1.132795683619931,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3587.563930024765,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BNBUSDT": {
+     "net": -5.458457955293454,
+     "funding": 1.5002314502945147,
+     "fees": 5.701334925332456,
+     "slippage": 1.7863429731872946,
+     "price_basis_rest": 0.5289884929317816,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 7599.967729932279,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ETHFIUSDT": {
+     "net": -5.623014734245544,
+     "funding": 3.30222309687425,
+     "fees": 6.22559236548676,
+     "slippage": 3.5926923693952553,
+     "price_basis_rest": 0.8930469037622206,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 8297.430879895293,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ALLOUSDT": {
+     "net": -5.75882351642349,
+     "funding": 4.3378128344186,
+     "fees": 5.432334051751305,
+     "slippage": 5.89911483159638,
+     "price_basis_rest": 1.234812532505595,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 7239.978447448154,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "BERAUSDT": {
+     "net": -5.863640653216976,
+     "funding": -0.4318078983637474,
+     "fees": 2.600843447203828,
+     "slippage": 2.830989307649595,
+     "price_basis_rest": 1.9406698470447736e-13,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3465.2664729457556,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "CAKEUSDT": {
+     "net": -5.959028916222792,
+     "funding": -0.2710442340819238,
+     "fees": 3.025585677615321,
+     "slippage": 2.3171481899412134,
+     "price_basis_rest": -0.3452508145843338,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4031.839012723317,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "JTOUSDT": {
+     "net": -6.145328960022198,
+     "funding": -0.5509993132671313,
+     "fees": 2.6412027594080243,
+     "slippage": 2.467974433251238,
+     "price_basis_rest": -0.4851524540958043,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3519.7810544628596,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SANDUSDT": {
+     "net": -6.320080726171568,
+     "funding": 0.12361066634323312,
+     "fees": 3.383750772375617,
+     "slippage": 2.6778175589512925,
+     "price_basis_rest": -0.3821230611878921,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4509.375456911126,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WUSDT": {
+     "net": -6.416591834120709,
+     "funding": -1.0630480774120061,
+     "fees": 2.52796240688614,
+     "slippage": 2.1393331427094937,
+     "price_basis_rest": -0.6862482071130693,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3369.1355728216804,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DASHUSDT": {
+     "net": -7.986119995441186,
+     "funding": 1.6221731743426815,
+     "fees": 5.527315539505658,
+     "slippage": 4.172884647218025,
+     "price_basis_rest": 0.09190701693981573,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 7365.796844013471,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ORDIUSDT": {
+     "net": -8.33664632545117,
+     "funding": 8.11087460915652,
+     "fees": 7.560947669091889,
+     "slippage": 6.607515758254731,
+     "price_basis_rest": -2.2790575072610686,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 10076.05609361514,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "VIRTUALUSDT": {
+     "net": -8.675920624030482,
+     "funding": 1.4303716757974785,
+     "fees": 6.238939506862329,
+     "slippage": 3.2462902605618718,
+     "price_basis_rest": -0.6210625324037586,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 8314.966218132653,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "1000SATSUSDT": {
+     "net": -8.79234409059211,
+     "funding": 5.831628607371308,
+     "fees": 6.612253082507566,
+     "slippage": 5.273445283917171,
+     "price_basis_rest": -2.7382743315386797,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 8809.745955066732,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "MKRUSDT": {
+     "net": -8.806227053969337,
+     "funding": 2.801262454789207,
+     "fees": 6.387132643667651,
+     "slippage": 4.131769647279679,
+     "price_basis_rest": -1.088587217811214,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 8512.262403514207,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "NEIROUSDT": {
+     "net": -9.966793642653215,
+     "funding": 10.071311026539469,
+     "fees": 10.926172652976668,
+     "slippage": 7.828929697024273,
+     "price_basis_rest": -1.283002319191743,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 14561.123178361113,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "INJUSDT": {
+     "net": -10.128798912481784,
+     "funding": -0.5395237796295731,
+     "fees": 5.976951263937544,
+     "slippage": 3.4375036070682365,
+     "price_basis_rest": -0.17482026184643074,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 7965.928445658351,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "OPUSDT": {
+     "net": -10.268591205242615,
+     "funding": -0.11470203370879598,
+     "fees": 6.522644210428477,
+     "slippage": 3.7449250162586134,
+     "price_basis_rest": 0.11368005515327084,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 8693.47457866,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TONUSDT": {
+     "net": -10.321714892781074,
+     "funding": 4.617432859234321,
+     "fees": 9.875831010268493,
+     "slippage": 4.73758880669368,
+     "price_basis_rest": -0.3257279350532203,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 13162.906265968992,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "GIGGLEUSDT": {
+     "net": -10.683158025263765,
+     "funding": 6.5136484687760765,
+     "fees": 8.78338438306609,
+     "slippage": 10.178051978527247,
+     "price_basis_rest": 1.7646298675534968,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 11705.28258854977,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "XLMUSDT": {
+     "net": -10.740326025628292,
+     "funding": 2.4901524023933934,
+     "fees": 8.551359790979182,
+     "slippage": 4.408731525512668,
+     "price_basis_rest": -0.2703871115298355,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 11396.989632981145,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000SHIBUSDT": {
+     "net": -10.876571108278483,
+     "funding": 1.8559489059642702,
+     "fees": 8.28642280352743,
+     "slippage": 3.979438779269146,
+     "price_basis_rest": -0.46665843144617813,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 11044.304394398036,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "LDOUSDT": {
+     "net": -11.456796407232446,
+     "funding": 9.269651064138737,
+     "fees": 12.788466025860666,
+     "slippage": 7.7893856780590145,
+     "price_basis_rest": -0.14859576745149994,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 17044.001236371543,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "WIFUSDT": {
+     "net": -11.787661652819338,
+     "funding": 1.9338663272998524,
+     "fees": 9.465834586272262,
+     "slippage": 4.681645608955629,
+     "price_basis_rest": 0.4259522151086994,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 12615.745622428187,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "RENDERUSDT": {
+     "net": -12.256667287814821,
+     "funding": 2.46923443560726,
+     "fees": 9.837888951492417,
+     "slippage": 6.3809021486868565,
+     "price_basis_rest": 1.4928893767571916,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 13111.301235412107,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "PENGUUSDT": {
+     "net": -12.71173256566874,
+     "funding": 4.581235117192808,
+     "fees": 11.043682225585709,
+     "slippage": 6.568699864046233,
+     "price_basis_rest": 0.31941440677039434,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 14717.934234759688,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "TRUMPUSDT": {
+     "net": -12.846759003632428,
+     "funding": 1.06791714115306,
+     "fees": 9.053729926443133,
+     "slippage": 3.3560325473468113,
+     "price_basis_rest": -1.5049136709955446,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12066.755272597584,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "DOGEUSDT": {
+     "net": -13.018935948637363,
+     "funding": 3.724548511896413,
+     "fees": 12.048883072456706,
+     "slippage": 4.104746980491301,
+     "price_basis_rest": -0.5898544075857686,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 16059.352924456973,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "OMUSDT": {
+     "net": -13.227528905519307,
+     "funding": 2.8789208494149743,
+     "fees": 9.901283648538053,
+     "slippage": 5.502408933850853,
+     "price_basis_rest": -0.7027571725453763,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 13196.205947008582,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ETHUSDT": {
+     "net": -13.886015009395464,
+     "funding": 5.223936827905876,
+     "fees": 14.738135561145702,
+     "slippage": 4.261532655111617,
+     "price_basis_rest": -0.11028362104402234,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 19642.380176295854,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "KITEUSDT": {
+     "net": -14.085790554641903,
+     "funding": -6.2495510995146955,
+     "fees": 6.262242511189238,
+     "slippage": 5.787294874226818,
+     "price_basis_rest": 4.2132979302888485,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 8345.786974303122,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ONDOUSDT": {
+     "net": -15.02241358529568,
+     "funding": 4.928172677280967,
+     "fees": 13.790186605500399,
+     "slippage": 6.751408279349347,
+     "price_basis_rest": 0.5910086222730957,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 18379.006172532172,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "WLDUSDT": {
+     "net": -15.723279500584567,
+     "funding": 16.22946616449496,
+     "fees": 20.059274335745002,
+     "slippage": 10.43076873562686,
+     "price_basis_rest": -1.4627025937076645,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 26735.543797760904,
+     "open_at_end": false,
+     "weeks_held": 12,
+     "mean_weight": 0.02526315789473684
+    },
+    "TRXUSDT": {
+     "net": -15.966070481161069,
+     "funding": 3.076727935963642,
+     "fees": 12.728611022206154,
+     "slippage": 4.179310259839955,
+     "price_basis_rest": -2.134877135078602,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 16963.93752317442,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "GALAUSDT": {
+     "net": -16.243166765269166,
+     "funding": 7.388326673787824,
+     "fees": 15.525301745486573,
+     "slippage": 9.801529737858184,
+     "price_basis_rest": 1.6953380442877677,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 20691.118878136436,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "LTCUSDT": {
+     "net": -17.045212776103085,
+     "funding": 4.612812829281172,
+     "fees": 15.331512748890384,
+     "slippage": 5.82780965157409,
+     "price_basis_rest": -0.4987032049197824,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 20432.63417941777,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "ARBUSDT": {
+     "net": -17.19820331940855,
+     "funding": 2.990502845518109,
+     "fees": 11.133122288763094,
+     "slippage": 7.442259760286619,
+     "price_basis_rest": -1.613324115876944,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 14836.531888038597,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "XRPUSDT": {
+     "net": -17.252270649404977,
+     "funding": 7.175561275270259,
+     "fees": 18.898322931312343,
+     "slippage": 5.799267584553399,
+     "price_basis_rest": 0.2697585911905067,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 25187.851280754898,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "SUIUSDT": {
+     "net": -17.763452844397307,
+     "funding": 2.599941676221882,
+     "fees": 14.741354105222065,
+     "slippage": 5.800087226501061,
+     "price_basis_rest": 0.17804681110393794,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 19647.107369301317,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ETCUSDT": {
+     "net": -18.06470466192843,
+     "funding": 6.653923599427306,
+     "fees": 16.055364950274523,
+     "slippage": 8.462765050775898,
+     "price_basis_rest": -0.2004982603053147,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 21398.321629490358,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ADAUSDT": {
+     "net": -18.087851924128586,
+     "funding": 8.316419199892026,
+     "fees": 18.70785053768485,
+     "slippage": 7.402266067460676,
+     "price_basis_rest": -0.2941545188750858,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 24933.312413540334,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "NEARUSDT": {
+     "net": -18.261438742436326,
+     "funding": 3.4969715964779717,
+     "fees": 14.824764954255556,
+     "slippage": 7.051486216745547,
+     "price_basis_rest": 0.11784083208680496,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 19756.86713914344,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "XPLUSDT": {
+     "net": -18.571194939285988,
+     "funding": 34.965176811322735,
+     "fees": 31.892621341265748,
+     "slippage": 22.914595456658233,
+     "price_basis_rest": 1.2708450473152588,
+     "liquidations": 0,
+     "topups": 16,
+     "traded": 42501.90922640203,
+     "open_at_end": false,
+     "weeks_held": 29,
+     "mean_weight": 0.06105263157894738
+    },
+    "1000BONKUSDT": {
+     "net": -19.380157890752344,
+     "funding": 10.584896398078907,
+     "fees": 18.433204565304166,
+     "slippage": 11.53828396340954,
+     "price_basis_rest": 0.006434239882455728,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 24568.055897626844,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "FETUSDT": {
+     "net": -19.49780435563389,
+     "funding": -2.6656986464915633,
+     "fees": 11.658830804068478,
+     "slippage": 6.163698906362157,
+     "price_basis_rest": 0.990424001288309,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 15537.809350010233,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000PEPEUSDT": {
+     "net": -21.117625789149997,
+     "funding": 10.449925586985165,
+     "fees": 27.072172267335638,
+     "slippage": 12.180893196391692,
+     "price_basis_rest": 7.685514087592166,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 34069.63465003356,
+     "open_at_end": true,
+     "weeks_held": 13,
+     "mean_weight": 0.027368421052631584
+    },
+    "EIGENUSDT": {
+     "net": -22.241862522831184,
+     "funding": 0.526891747779315,
+     "fees": 12.490861712504783,
+     "slippage": 9.678632566093693,
+     "price_basis_rest": -0.5992599920120245,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 16646.16705032973,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "EPICUSDT": {
+     "net": -22.458386583839456,
+     "funding": -10.173766036812427,
+     "fees": 2.4309040522153165,
+     "slippage": 8.950160944300205,
+     "price_basis_rest": -0.9035555505115074,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3234.1867375019547,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BTCUSDT": {
+     "net": -22.985412892850718,
+     "funding": 11.278353223654962,
+     "fees": 26.68755713545519,
+     "slippage": 7.371153441724323,
+     "price_basis_rest": -0.20505553932616483,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 33895.806987252014,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "FILUSDT": {
+     "net": -24.017528495751264,
+     "funding": 4.079031007005792,
+     "fees": 17.487561638861408,
+     "slippage": 10.324810233241147,
+     "price_basis_rest": -0.28418763065450214,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 23304.46514049746,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "PNUTUSDT": {
+     "net": -26.23114755350855,
+     "funding": 3.2163157824817703,
+     "fees": 19.399180538390613,
+     "slippage": 11.702805499721862,
+     "price_basis_rest": 1.6545227021221542,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 25853.377582365356,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "AAVEUSDT": {
+     "net": -26.524173854075457,
+     "funding": 10.89659331954316,
+     "fees": 25.87361203905808,
+     "slippage": 12.238826901067466,
+     "price_basis_rest": 0.6916717665069321,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 34482.89965211992,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ZECUSDT": {
+     "net": -26.585042142609552,
+     "funding": -1.7079172036662416,
+     "fees": 19.177511192379992,
+     "slippage": 7.7400595529828635,
+     "price_basis_rest": 2.0404458064195445,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 25559.059507141217,
+     "open_at_end": false,
+     "weeks_held": 11,
+     "mean_weight": 0.023157894736842106
+    },
+    "TAOUSDT": {
+     "net": -30.91518348902963,
+     "funding": 21.02379997143227,
+     "fees": 33.85605103798195,
+     "slippage": 16.625375748750507,
+     "price_basis_rest": -1.4575566737294423,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 45123.311521765325,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "CRVUSDT": {
+     "net": -32.14178664831525,
+     "funding": 25.92248570612866,
+     "fees": 37.44296395178937,
+     "slippage": 22.797047360554178,
+     "price_basis_rest": 2.175738957899643,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 49896.00780738697,
+     "open_at_end": false,
+     "weeks_held": 23,
+     "mean_weight": 0.048421052631578955
+    },
+    "ENAUSDT": {
+     "net": -39.56899504480634,
+     "funding": 10.135726545593137,
+     "fees": 31.7935538544167,
+     "slippage": 17.740547700733423,
+     "price_basis_rest": -0.17062003524935676,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 40803.24127335549,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "UNIUSDT": {
+     "net": -40.81620882558963,
+     "funding": 33.449699946569154,
+     "fees": 50.30756737424535,
+     "slippage": 25.22179547982441,
+     "price_basis_rest": 1.2634540819109823,
+     "liquidations": 0,
+     "topups": 9,
+     "traded": 67047.39834229833,
+     "open_at_end": false,
+     "weeks_held": 28,
+     "mean_weight": 0.05894736842105264
+    },
+    "TUTUSDT": {
+     "net": -41.17649910724572,
+     "funding": -45.0321500811197,
+     "fees": 2.2294796497886997,
+     "slippage": 3.13622448788161,
+     "price_basis_rest": 9.221355111544295,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 2967.7394533986003,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "PUMPUSDT": {
+     "net": -48.21440248419435,
+     "funding": 25.177550310584877,
+     "fees": 46.157972271171175,
+     "slippage": 31.185421701120212,
+     "price_basis_rest": 3.9514411775121587,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 61515.28716694698,
+     "open_at_end": false,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "LINKUSDT": {
+     "net": -63.31775453589694,
+     "funding": 9.361452582058222,
+     "fees": 48.20572213367157,
+     "slippage": 20.706163926721203,
+     "price_basis_rest": -3.767321057562384,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 64245.24542462462,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "MASKUSDT": {
+     "net": -80.20486954228886,
+     "funding": -75.2965602514307,
+     "fees": 2.6489051008173328,
+     "slippage": 2.4987848050900867,
+     "price_basis_rest": 0.23938061504926322,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3528.709646460694,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BNXUSDT": {
+     "net": -223.5781382622397,
+     "funding": 40.60804785331204,
+     "fees": 5.230837834151207,
+     "slippage": 5.139040138949171,
+     "price_basis_rest": -253.81630814245133,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 7058.377362559576,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "BANANAS31USDT": {
+     "net": -458.33950673116533,
+     "funding": -23.352618889120844,
+     "fees": 7.1020109981374375,
+     "slippage": 6.2841386772624395,
+     "price_basis_rest": -421.60073816664465,
+     "liquidations": 1,
+     "topups": 5,
+     "traded": 9605.758675141793,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "HEMIUSDT": {
+     "net": -619.689272007904,
+     "funding": -6.975735278990605,
+     "fees": 3.2500949461748347,
+     "slippage": 4.594764772052779,
+     "price_basis_rest": -604.8686770106858,
+     "liquidations": 1,
+     "topups": 2,
+     "traded": 4600.995543577206,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    }
+   },
+   "events": [
+    {
+     "t": 1736157600000,
+     "coin": "FTMUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 0.7718,
+     "perp_px": 0.7702,
+     "utc": "2025-01-06 10:00"
+    },
+    {
+     "t": 1740772800000,
+     "coin": "PNUTUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-02-28 20:00"
+    },
+    {
+     "t": 1742205600000,
+     "coin": "BNXUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 1.687,
+     "perp_px": 2.0,
+     "utc": "2025-03-17 10:00"
+    },
+    {
+     "t": 1745625600000,
+     "coin": "1000BONKUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-04-26 00:00"
+    },
+    {
+     "t": 1752177600000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-07-10 20:00"
+    },
+    {
+     "t": 1752199200000,
+     "coin": "BANANAS31USDT",
+     "event": "liquidation",
+     "liq_px": 0.054805882352941176,
+     "lost": 39.9601937704233,
+     "utc": "2025-07-11 02:00"
+    },
+    {
+     "t": 1752206400000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2025-07-11 04:00"
+    },
+    {
+     "t": 1753027200000,
+     "coin": "1000PEPEUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-07-20 16:00"
+    },
+    {
+     "t": 1757404800000,
+     "coin": "WLDUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-09-09 08:00"
+    },
+    {
+     "t": 1781712000000,
+     "coin": "XPLUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-06-17 16:00"
+    },
+    {
+     "t": 1787356800000,
+     "coin": "DOGEUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-08-22 00:00"
+    },
+    {
+     "t": 1788318000000,
+     "coin": "HEMIUSDT",
+     "event": "liquidation",
+     "liq_px": 0.0211877777505,
+     "lost": 27.795854937973274,
+     "utc": "2026-09-02 03:00"
+    },
+    {
+     "t": 1788321600000,
+     "coin": "HEMIUSDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2026-09-02 04:00"
+    },
+    {
+     "t": 1788724800000,
+     "coin": "TAOUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-09-06 20:00"
+    },
+    {
+     "t": 1790352000000,
+     "coin": "ENAUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-09-25 16:00"
+    }
+   ]
+  },
+  "B1_3x": {
+   "start": "2025-01-06 01:00",
+   "end": "2026-10-31 23:00",
+   "days": 663.92,
+   "nav_end": 7434.345423458333,
+   "total_return": -0.2565654576541667,
+   "cagr": -0.1504969954312193,
+   "years": {
+    "2025": -0.1397661031261247,
+    "2026": -0.13577627544380144
+   },
+   "worst_month": {
+    "month": "2026-09",
+    "return": -0.0819753578251271
+   },
+   "max_drawdown": 0.256870338137245,
+   "max_drawdown_at": "2026-10-28 11:00",
+   "drawdown_of_capital": {
+    "usdt": 2566.3170483550575,
+    "of_capital": 0.25663170483550574,
+    "at": "2026-10-28 11:00"
+   },
+   "liquidations": 4,
+   "topups": 304,
+   "resizes": 13,
+   "growth_scaled_down": 0,
+   "funding_usdt": 410.66831845937725,
+   "fees_usdt": 1090.7164366838153,
+   "slippage_usdt": 623.1688249269351,
+   "price_basis_rest_usdt": -1262.4376333902983,
+   "net_usdt": -2565.6545765416668,
+   "net_identity_error": 5.002220859751105e-12,
+   "turnover_per_year": 90.52599570546255,
+   "coins_ever_held": 85,
+   "top5_coins": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ACTUSDT",
+    "ZENUSDT",
+    "FTMUSDT",
+    "ZROUSDT"
+   ],
+   "top5_net_usdt": 11.492485157366161,
+   "top5_share_of_net": -0.004479357923878153,
+   "picks_per_week": {
+    "5": 95
+   },
+   "weeks_all_usdt": 0,
+   "decisions": 95,
+   "by_coin": {
+    "\u5e01\u5b89\u4eba\u751fUSDT": {
+     "net": 7.488701600777972,
+     "funding": 31.657379175201836,
+     "fees": 12.057679083721805,
+     "slippage": 12.76749929350657,
+     "price_basis_rest": 0.6565008028045103,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 16071.778308464473,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ACTUSDT": {
+     "net": 5.388001634574607,
+     "funding": 11.902821642476331,
+     "fees": 4.677872187126331,
+     "slippage": 2.21542430053066,
+     "price_basis_rest": 0.3784764797552671,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 6235.044291356302,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ZENUSDT": {
+     "net": 0.8994659381100973,
+     "funding": 5.495270933862872,
+     "fees": 3.593196039174566,
+     "slippage": 1.9372057417105237,
+     "price_basis_rest": 0.9345967851323151,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 4788.942334245776,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "FTMUSDT": {
+     "net": -0.7144108710975274,
+     "funding": 0.6101354588536637,
+     "fees": 3.686204537979404,
+     "slippage": 1.6666021418643937,
+     "price_basis_rest": 4.028260349892607,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4912.928295965288,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "ZROUSDT": {
+     "net": -1.5692731449989878,
+     "funding": 3.3606243567901575,
+     "fees": 3.1248173716994687,
+     "slippage": 2.3551773725895107,
+     "price_basis_rest": 0.5500972424998336,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 2203.1277536849234,
+     "open_at_end": true,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "FORMUSDT": {
+     "net": -1.6808979952937761,
+     "funding": 3.319816345150788,
+     "fees": 2.915657992966727,
+     "slippage": 1.9676566439184815,
+     "price_basis_rest": -0.11739970355935503,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3885.391383476923,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "PROMUSDT": {
+     "net": -2.4069382675202178,
+     "funding": 5.910418398402672,
+     "fees": 3.4712132324863934,
+     "slippage": 3.152518972341043,
+     "price_basis_rest": -1.693624461095454,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 4627.278442508903,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "1MBABYDOGEUSDT": {
+     "net": -2.8432554182491003,
+     "funding": 2.0635462154274014,
+     "fees": 3.496919534827864,
+     "slippage": 1.7156273836455191,
+     "price_basis_rest": 0.3057452847968818,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4660.704685118582,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "MEMEUSDT": {
+     "net": -2.8889267365096885,
+     "funding": 2.2445609093813026,
+     "fees": 3.4081414915421284,
+     "slippage": 2.1462568286122865,
+     "price_basis_rest": 0.4209106742634239,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4542.63736017611,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "PENDLEUSDT": {
+     "net": -2.979994644182227,
+     "funding": 1.7700933510466856,
+     "fees": 3.5355272025100852,
+     "slippage": 1.7479582332428383,
+     "price_basis_rest": 0.5333974405240103,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 4712.054390105133,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DOTUSDT": {
+     "net": -2.98424075322788,
+     "funding": 1.9754291995628268,
+     "fees": 3.3926454434687536,
+     "slippage": 1.5670245093211812,
+     "price_basis_rest": -7.718270467194088e-13,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4522.01359506088,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WLFIUSDT": {
+     "net": -3.1827465015516623,
+     "funding": 10.825491616576683,
+     "fees": 9.329146531867393,
+     "slippage": 5.197397000981813,
+     "price_basis_rest": 0.518305414720861,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12433.553203583706,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "SAHARAUSDT": {
+     "net": -3.3340276096952266,
+     "funding": 4.2786441062386045,
+     "fees": 3.417618925146269,
+     "slippage": 3.2403990719598,
+     "price_basis_rest": -0.9546537188277622,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4557.198635779184,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "ASTERUSDT": {
+     "net": -3.505043768903306,
+     "funding": 35.89900322501248,
+     "fees": 26.91233310273929,
+     "slippage": 12.846017375300509,
+     "price_basis_rest": 0.3543034841240136,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 33995.08865006491,
+     "open_at_end": true,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "STRKUSDT": {
+     "net": -3.815035453193559,
+     "funding": 0.5686079487786428,
+     "fees": 2.4760615661838865,
+     "slippage": 1.4415838479447267,
+     "price_basis_rest": -0.46599798784358915,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3299.731751919424,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SYNUSDT": {
+     "net": -4.141551910981661,
+     "funding": 2.4715897480323394,
+     "fees": 2.940094015667339,
+     "slippage": 4.1657211833598495,
+     "price_basis_rest": 0.4926735400131874,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3917.2825579687146,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TRBUSDT": {
+     "net": -4.196794361756133,
+     "funding": 1.3146655319671035,
+     "fees": 3.4255091402251763,
+     "slippage": 2.3277091607681912,
+     "price_basis_rest": 0.24175840727013131,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4565.1844440899395,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BCHUSDT": {
+     "net": -4.422026185836046,
+     "funding": 9.205265899677979,
+     "fees": 10.222093908122655,
+     "slippage": 4.4125052801809295,
+     "price_basis_rest": 1.00730710278956,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 13624.450698900564,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ICPUSDT": {
+     "net": -4.451452076189753,
+     "funding": 0.2562254771569579,
+     "fees": 3.115129431939598,
+     "slippage": 1.9118062865003003,
+     "price_basis_rest": 0.31925816509318716,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4151.313920710269,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "APTUSDT": {
+     "net": -4.567750264591496,
+     "funding": 3.991213319410842,
+     "fees": 7.252076687933913,
+     "slippage": 3.4295486684886622,
+     "price_basis_rest": 2.122661772420237,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 9664.826209717668,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "EOSUSDT": {
+     "net": -4.7206753744628145,
+     "funding": 4.910673951172769,
+     "fees": 7.544931642374001,
+     "slippage": 4.379497305550089,
+     "price_basis_rest": 2.2930796222885075,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 10056.222660339256,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TIAUSDT": {
+     "net": -4.727693072528837,
+     "funding": 0.8666841985516466,
+     "fees": 3.118731339954296,
+     "slippage": 2.872261532775374,
+     "price_basis_rest": 0.3966156016491871,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4156.928120886415,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SNXUSDT": {
+     "net": -5.554479314808987,
+     "funding": 1.5130372304464719,
+     "fees": 2.9739747093032065,
+     "slippage": 2.842089131597966,
+     "price_basis_rest": -1.2514527043542856,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3963.350714690921,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BNBUSDT": {
+     "net": -6.003359294076688,
+     "funding": 1.6499661779967976,
+     "fees": 6.270413606427275,
+     "slippage": 1.9645952469641321,
+     "price_basis_rest": 0.5816833813179214,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 8358.558424726269,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ETHFIUSDT": {
+     "net": -6.216428824347872,
+     "funding": 3.6517701290545435,
+     "fees": 6.883382621973863,
+     "slippage": 3.972096020904563,
+     "price_basis_rest": 0.9872796894760096,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 9174.129882116278,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ALLOUSDT": {
+     "net": -6.338682682161675,
+     "funding": 4.773666533038202,
+     "fees": 5.9787635758067506,
+     "slippage": 6.492412126896658,
+     "price_basis_rest": 1.3588264875035314,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 7968.235870859355,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "BERAUSDT": {
+     "net": -6.462663310982293,
+     "funding": -0.47592088724203896,
+     "fees": 2.866542565944895,
+     "slippage": 3.120199857794996,
+     "price_basis_rest": -3.632649736573512e-13,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3819.2740350135605,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "CAKEUSDT": {
+     "net": -6.579622961595646,
+     "funding": -0.29927172551863346,
+     "fees": 3.340680717711633,
+     "slippage": 2.558464080355556,
+     "price_basis_rest": -0.3812064380098237,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 4451.7287830825,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "JTOUSDT": {
+     "net": -6.761519731644057,
+     "funding": -0.6062478921819805,
+     "fees": 2.9060355742041595,
+     "slippage": 2.715437682210327,
+     "price_basis_rest": -0.5337985830475902,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 3872.7087200118813,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "SANDUSDT": {
+     "net": -6.98229267950569,
+     "funding": 0.1365624725556458,
+     "fees": 3.738296909625765,
+     "slippage": 2.9583966960253427,
+     "price_basis_rest": -0.4221615464102282,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 4981.863461261403,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WUSDT": {
+     "net": -7.094025245036619,
+     "funding": -1.1752796644703327,
+     "fees": 2.7948527187893695,
+     "slippage": 2.365193815386961,
+     "price_basis_rest": -0.7586990463899554,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3724.832968251795,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "DASHUSDT": {
+     "net": -8.741389143596905,
+     "funding": 1.777220001121778,
+     "fees": 6.050333018762158,
+     "slippage": 4.571476458138741,
+     "price_basis_rest": 0.10320033218221614,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 8062.7744926515425,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "ORDIUSDT": {
+     "net": -9.183396652171382,
+     "funding": 8.950050606529626,
+     "fees": 8.337333469620212,
+     "slippage": 7.285332603169902,
+     "price_basis_rest": -2.5107811859108935,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 11110.699760723237,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "VIRTUALUSDT": {
+     "net": -9.53165915945533,
+     "funding": 1.5979801104915465,
+     "fees": 6.86870078229777,
+     "slippage": 3.5771663340902697,
+     "price_basis_rest": -0.6837721535588366,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9154.279643126689,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "1000SATSUSDT": {
+     "net": -9.683186198310295,
+     "funding": 6.435840469587025,
+     "fees": 7.292145071180009,
+     "slippage": 5.812426850600342,
+     "price_basis_rest": -3.014454746116969,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 9715.595394468583,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "MKRUSDT": {
+     "net": -9.694726053785018,
+     "funding": 3.080668732101017,
+     "fees": 7.031070395392248,
+     "slippage": 4.547916223700723,
+     "price_basis_rest": -1.1964081667930646,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 9370.451987880306,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "NEIROUSDT": {
+     "net": -10.994779812298702,
+     "funding": 11.10847044635147,
+     "fees": 12.055090158377029,
+     "slippage": 8.634958629992296,
+     "price_basis_rest": -1.4132014702808462,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 16065.611480374706,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "INJUSDT": {
+     "net": -11.171962406411865,
+     "funding": -0.5942135406092534,
+     "fees": 6.595108017315949,
+     "slippage": 3.7920026041816124,
+     "price_basis_rest": -0.19063824430504983,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 8789.792807375055,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "OPUSDT": {
+     "net": -11.344405860620782,
+     "funding": -0.12769471767673776,
+     "fees": 7.205353232449624,
+     "slippage": 4.136857568404479,
+     "price_basis_rest": 0.12549965791005846,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 9603.398500178959,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "TONUSDT": {
+     "net": -11.385825338181064,
+     "funding": 5.031224047523829,
+     "fees": 10.886795469650691,
+     "slippage": 5.1872952411678,
+     "price_basis_rest": -0.3429586748864013,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 14510.340913637856,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "GIGGLEUSDT": {
+     "net": -11.77010628330595,
+     "funding": 7.1804766991520665,
+     "fees": 9.679353108400015,
+     "slippage": 11.215582043455473,
+     "price_basis_rest": 1.9443521693974724,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 12899.30571017353,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "XLMUSDT": {
+     "net": -11.807027618134214,
+     "funding": 2.7239957966136457,
+     "fees": 9.395302806151175,
+     "slippage": 4.843077191162503,
+     "price_basis_rest": -0.2926434174341823,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 12521.76612429577,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000SHIBUSDT": {
+     "net": -11.952212904033331,
+     "funding": 2.0386520588333195,
+     "fees": 9.106295604694528,
+     "slippage": 4.367872350450669,
+     "price_basis_rest": -0.5166970077214534,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 12137.05051303669,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "LDOUSDT": {
+     "net": -12.689431327858188,
+     "funding": 10.238265167323222,
+     "fees": 14.152380231607982,
+     "slippage": 8.615507457950446,
+     "price_basis_rest": -0.15980880562297983,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 18861.769136140458,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "WIFUSDT": {
+     "net": -13.00114464916237,
+     "funding": 2.1412706104146544,
+     "fees": 10.444935144243699,
+     "slippage": 5.1643708619776065,
+     "price_basis_rest": 0.4668907466442809,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 13920.65830787265,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "RENDERUSDT": {
+     "net": -13.755732239315876,
+     "funding": 2.623809519430239,
+     "fees": 10.839131373402907,
+     "slippage": 7.009819726672066,
+     "price_basis_rest": 1.4694093413288583,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 14445.750905226596,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "PENGUUSDT": {
+     "net": -14.166790813148964,
+     "funding": 4.959183805537822,
+     "fees": 12.17146493870562,
+     "slippage": 7.229775020528632,
+     "price_basis_rest": 0.2752653405474659,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 16220.979498415963,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "TRUMPUSDT": {
+     "net": -14.190909918239868,
+     "funding": 1.2298513287056692,
+     "fees": 10.034887326741325,
+     "slippage": 3.719235301739462,
+     "price_basis_rest": -1.6666386184647495,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 13374.44236153888,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "DOGEUSDT": {
+     "net": -14.258224055598532,
+     "funding": 4.1340417343433815,
+     "fees": 13.245590664629644,
+     "slippage": 4.523378914919543,
+     "price_basis_rest": -0.6232962103927262,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 17654.365241238695,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "OMUSDT": {
+     "net": -14.564408330208835,
+     "funding": 3.168189301055614,
+     "fees": 10.902410964979868,
+     "slippage": 6.056857866754645,
+     "price_basis_rest": -0.773328799529934,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 14530.486570747747,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ETHUSDT": {
+     "net": -15.288638159040033,
+     "funding": 5.751393321875884,
+     "fees": 16.22667482763991,
+     "slippage": 4.6919880502117035,
+     "price_basis_rest": -0.12136860306430286,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 21626.24404367924,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "KITEUSDT": {
+     "net": -15.526260144557455,
+     "funding": -6.8928295494339,
+     "fees": 6.901919222730438,
+     "slippage": 6.378368152653055,
+     "price_basis_rest": 4.646856780259938,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 9198.292408325133,
+     "open_at_end": false,
+     "weeks_held": 3,
+     "mean_weight": 0.006315789473684211
+    },
+    "ONDOUSDT": {
+     "net": -16.52857431872735,
+     "funding": 5.439200052519209,
+     "fees": 15.189184999333492,
+     "slippage": 7.433402737859823,
+     "price_basis_rest": 0.6548133659467554,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 20243.549182891868,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "TRXUSDT": {
+     "net": -17.583021587005135,
+     "funding": 3.386948467438473,
+     "fees": 14.017696126012924,
+     "slippage": 4.602364755086397,
+     "price_basis_rest": -2.3499091733442867,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 18681.95423416141,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "GALAUSDT": {
+     "net": -18.054019094384614,
+     "funding": 8.10521913216475,
+     "fees": 17.237983306378435,
+     "slippage": 10.869679861758682,
+     "price_basis_rest": 1.9484249415877546,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 22973.64722317286,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "LTCUSDT": {
+     "net": -18.87068701671916,
+     "funding": 5.121558432022045,
+     "fees": 16.9852889400839,
+     "slippage": 6.456047727499546,
+     "price_basis_rest": -0.5509087811577578,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 22636.66045760684,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "ARBUSDT": {
+     "net": -18.912012090386952,
+     "funding": 3.2921327554929043,
+     "fees": 12.247370638896786,
+     "slippage": 8.185333077770037,
+     "price_basis_rest": -1.7714411292130325,
+     "liquidations": 0,
+     "topups": 4,
+     "traded": 16321.434889180575,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "XRPUSDT": {
+     "net": -19.109447184406122,
+     "funding": 7.922462957313887,
+     "fees": 20.879852555359083,
+     "slippage": 6.403303863312576,
+     "price_basis_rest": 0.251246276951651,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 27828.87680717678,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "SUIUSDT": {
+     "net": -19.607387831079677,
+     "funding": 2.882109252546583,
+     "fees": 16.299444957695435,
+     "slippage": 6.41052128925836,
+     "price_basis_rest": 0.2204691633275333,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 21723.71543414283,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ETCUSDT": {
+     "net": -20.058074815976227,
+     "funding": 7.406359739254589,
+     "fees": 17.831128742853366,
+     "slippage": 9.395595430653744,
+     "price_basis_rest": -0.23771038172370673,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 23765.03897985491,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "ADAUSDT": {
+     "net": -20.310775317300397,
+     "funding": 9.10222483173911,
+     "fees": 20.686174108719438,
+     "slippage": 8.181601833919606,
+     "price_basis_rest": -0.5452242064004604,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 27570.044786741844,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "XPLUSDT": {
+     "net": -20.318189469160075,
+     "funding": 38.48247559170351,
+     "fees": 35.04743109299393,
+     "slippage": 25.18555961672328,
+     "price_basis_rest": 1.4323256488536238,
+     "liquidations": 0,
+     "topups": 34,
+     "traded": 46706.17838930375,
+     "open_at_end": false,
+     "weeks_held": 29,
+     "mean_weight": 0.06105263157894738
+    },
+    "NEARUSDT": {
+     "net": -20.31987125090427,
+     "funding": 3.8496585598068553,
+     "fees": 16.32414801115647,
+     "slippage": 7.773042589999017,
+     "price_basis_rest": -0.0723392095556381,
+     "liquidations": 0,
+     "topups": 3,
+     "traded": 21755.149952850144,
+     "open_at_end": false,
+     "weeks_held": 5,
+     "mean_weight": 0.010526315789473684
+    },
+    "1000BONKUSDT": {
+     "net": -21.38115171837171,
+     "funding": 11.760349385186377,
+     "fees": 20.424581510679236,
+     "slippage": 12.76065475955049,
+     "price_basis_rest": 0.04373516667164168,
+     "liquidations": 0,
+     "topups": 7,
+     "traded": 27222.194373243656,
+     "open_at_end": false,
+     "weeks_held": 8,
+     "mean_weight": 0.016842105263157894
+    },
+    "FETUSDT": {
+     "net": -21.4705151265087,
+     "funding": -2.948287123192301,
+     "fees": 12.866132993715999,
+     "slippage": 6.792592038675569,
+     "price_basis_rest": 1.1364970290751684,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 17146.78531226335,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "1000PEPEUSDT": {
+     "net": -23.45742111300933,
+     "funding": 11.476779563602108,
+     "fees": 29.753973652018338,
+     "slippage": 13.389245556460311,
+     "price_basis_rest": 8.20901853186721,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 37468.1599208249,
+     "open_at_end": true,
+     "weeks_held": 13,
+     "mean_weight": 0.027368421052631584
+    },
+    "EIGENUSDT": {
+     "net": -24.570085668570982,
+     "funding": 0.5820581467858377,
+     "fees": 13.798381752372107,
+     "slippage": 10.691935430452254,
+     "price_basis_rest": -0.661826632532458,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 18388.65645322508,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "EPICUSDT": {
+     "net": -24.700149853809194,
+     "funding": -11.189296468325782,
+     "fees": 2.6735533358907295,
+     "slippage": 9.84355290682335,
+     "price_basis_rest": -0.9937471427693314,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 3557.018522825689,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "BTCUSDT": {
+     "net": -25.39685383113715,
+     "funding": 12.395481718162456,
+     "fees": 29.364340467200982,
+     "slippage": 8.110743334109662,
+     "price_basis_rest": -0.31725174798896383,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 37317.2428354792,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "FILUSDT": {
+     "net": -26.445419270109085,
+     "funding": 4.55073847417995,
+     "fees": 19.305863384979247,
+     "slippage": 11.386051874866817,
+     "price_basis_rest": -0.3042424844429714,
+     "liquidations": 0,
+     "topups": 1,
+     "traded": 25727.6093523938,
+     "open_at_end": false,
+     "weeks_held": 7,
+     "mean_weight": 0.01473684210526316
+    },
+    "PNUTUSDT": {
+     "net": -28.91001947011904,
+     "funding": 3.545445357995156,
+     "fees": 21.383258281469296,
+     "slippage": 12.897616715350921,
+     "price_basis_rest": 1.8254101687060214,
+     "liquidations": 0,
+     "topups": 7,
+     "traded": 28497.57080496348,
+     "open_at_end": false,
+     "weeks_held": 6,
+     "mean_weight": 0.012631578947368423
+    },
+    "AAVEUSDT": {
+     "net": -29.205174464002937,
+     "funding": 11.928582755981706,
+     "fees": 28.495900913060794,
+     "slippage": 13.487200711302528,
+     "price_basis_rest": 0.8493444043786766,
+     "liquidations": 0,
+     "topups": 5,
+     "traded": 37977.72912033726,
+     "open_at_end": false,
+     "weeks_held": 10,
+     "mean_weight": 0.021052631578947368
+    },
+    "ZECUSDT": {
+     "net": -29.323766222579195,
+     "funding": -1.9510465089198028,
+     "fees": 21.100324171913112,
+     "slippage": 8.519950903261314,
+     "price_basis_rest": 2.247555361515033,
+     "liquidations": 0,
+     "topups": 9,
+     "traded": 28121.71070615396,
+     "open_at_end": false,
+     "weeks_held": 11,
+     "mean_weight": 0.023157894736842106
+    },
+    "TAOUSDT": {
+     "net": -34.029323220148854,
+     "funding": 23.13105390689004,
+     "fees": 37.30538210472057,
+     "slippage": 18.30296215332764,
+     "price_basis_rest": -1.552032868990679,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 49720.56350043133,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "CRVUSDT": {
+     "net": -35.35472684280592,
+     "funding": 28.648159445571725,
+     "fees": 41.42162240709027,
+     "slippage": 25.152385399660915,
+     "price_basis_rest": 2.5711215183735447,
+     "liquidations": 0,
+     "topups": 13,
+     "traded": 55197.81816042139,
+     "open_at_end": false,
+     "weeks_held": 23,
+     "mean_weight": 0.048421052631578955
+    },
+    "ENAUSDT": {
+     "net": -43.33694975730509,
+     "funding": 11.153164779807112,
+     "fees": 34.95888999862731,
+     "slippage": 19.467480179107657,
+     "price_basis_rest": -0.06374435937723533,
+     "liquidations": 0,
+     "topups": 11,
+     "traded": 44884.64206307064,
+     "open_at_end": true,
+     "weeks_held": 12,
+     "mean_weight": 0.025263157894736845
+    },
+    "UNIUSDT": {
+     "net": -45.282748877353356,
+     "funding": 36.858857216101015,
+     "fees": 55.4843921559865,
+     "slippage": 27.799623995901527,
+     "price_basis_rest": 1.1424100584336543,
+     "liquidations": 0,
+     "topups": 18,
+     "traded": 73946.89676187499,
+     "open_at_end": false,
+     "weeks_held": 28,
+     "mean_weight": 0.05894736842105264
+    },
+    "PUMPUSDT": {
+     "net": -53.10588593646503,
+     "funding": 27.727797271580748,
+     "fees": 50.84374779527443,
+     "slippage": 34.34972432262642,
+     "price_basis_rest": 4.3597889098550695,
+     "liquidations": 0,
+     "topups": 19,
+     "traded": 67760.08110202296,
+     "open_at_end": false,
+     "weeks_held": 25,
+     "mean_weight": 0.05263157894736843
+    },
+    "LINKUSDT": {
+     "net": -69.55022558348276,
+     "funding": 10.311332644534971,
+     "fees": 53.10513960433009,
+     "slippage": 22.81252667844204,
+     "price_basis_rest": -3.9438919452455963,
+     "liquidations": 0,
+     "topups": 8,
+     "traded": 70774.76759530787,
+     "open_at_end": false,
+     "weeks_held": 17,
+     "mean_weight": 0.03578947368421053
+    },
+    "MASKUSDT": {
+     "net": -88.1722224079399,
+     "funding": -82.7763338426923,
+     "fees": 2.912040765350893,
+     "slippage": 2.747007891681924,
+     "price_basis_rest": 0.26316009178521416,
+     "liquidations": 0,
+     "topups": 2,
+     "traded": 3879.242913009547,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "TUTUSDT": {
+     "net": -96.81474013319041,
+     "funding": -38.32978760093616,
+     "fees": 3.068251277862622,
+     "slippage": 4.776019186912192,
+     "price_basis_rest": -50.64068206747944,
+     "liquidations": 1,
+     "topups": 0,
+     "traded": 4332.06683261982,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    },
+    "WLDUSDT": {
+     "net": -137.9949824146803,
+     "funding": 17.807114044040816,
+     "fees": 22.34387157687528,
+     "slippage": 11.628986469138034,
+     "price_basis_rest": -121.82923841270781,
+     "liquidations": 1,
+     "topups": 10,
+     "traded": 29832.93396712071,
+     "open_at_end": false,
+     "weeks_held": 12,
+     "mean_weight": 0.02526315789473684
+    },
+    "BNXUSDT": {
+     "net": -246.86353408292769,
+     "funding": 44.833890017276694,
+     "fees": 5.776226332167403,
+     "slippage": 5.674448212347778,
+     "price_basis_rest": -280.2467495556892,
+     "liquidations": 0,
+     "topups": 6,
+     "traded": 7794.301146547612,
+     "open_at_end": false,
+     "weeks_held": 4,
+     "mean_weight": 0.008421052631578947
+    },
+    "BANANAS31USDT": {
+     "net": -255.75372284658897,
+     "funding": -26.870937768730375,
+     "fees": 7.756774331263916,
+     "slippage": 6.864212201244724,
+     "price_basis_rest": -214.26179854534993,
+     "liquidations": 1,
+     "topups": 7,
+     "traded": 10509.240228983079,
+     "open_at_end": false,
+     "weeks_held": 2,
+     "mean_weight": 0.004210526315789474
+    },
+    "HEMIUSDT": {
+     "net": -632.8110413756144,
+     "funding": -7.589436059207839,
+     "fees": 3.5392651530659474,
+     "slippage": 5.003902976698297,
+     "price_basis_rest": -616.6784371866423,
+     "liquidations": 1,
+     "topups": 4,
+     "traded": 5011.062565673657,
+     "open_at_end": false,
+     "weeks_held": 1,
+     "mean_weight": 0.002105263157894737
+    }
+   },
+   "events": [
+    {
+     "t": 1736157600000,
+     "coin": "FTMUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 0.7718,
+     "perp_px": 0.7702,
+     "utc": "2025-01-06 10:00"
+    },
+    {
+     "t": 1740772800000,
+     "coin": "PNUTUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-02-28 20:00"
+    },
+    {
+     "t": 1742205600000,
+     "coin": "BNXUSDT",
+     "event": "close",
+     "why": "perp stopped",
+     "spot_px": 1.687,
+     "perp_px": 2.0,
+     "utc": "2025-03-17 10:00"
+    },
+    {
+     "t": 1745625600000,
+     "coin": "1000BONKUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-04-26 00:00"
+    },
+    {
+     "t": 1746921600000,
+     "coin": "TONUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-05-11 00:00"
+    },
+    {
+     "t": 1752177600000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-07-10 20:00"
+    },
+    {
+     "t": 1752199200000,
+     "coin": "BANANAS31USDT",
+     "event": "liquidation",
+     "liq_px": 0.04871633986928105,
+     "lost": 38.97132996911023,
+     "utc": "2025-07-11 02:00"
+    },
+    {
+     "t": 1752206400000,
+     "coin": "BANANAS31USDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2025-07-11 04:00"
+    },
+    {
+     "t": 1752825600000,
+     "coin": "UNIUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2025-07-18 08:00"
+    },
+    {
+     "t": 1757401200000,
+     "coin": "WLDUSDT",
+     "event": "liquidation",
+     "liq_px": 1.9749250751633984,
+     "lost": 42.98221011868168,
+     "utc": "2025-09-09 07:00"
+    },
+    {
+     "t": 1757404800000,
+     "coin": "WLDUSDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2025-09-09 08:00"
+    },
+    {
+     "t": 1781712000000,
+     "coin": "XPLUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-06-17 16:00"
+    },
+    {
+     "t": 1787328000000,
+     "coin": "TAOUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-08-21 16:00"
+    },
+    {
+     "t": 1787558400000,
+     "coin": "TUTUSDT",
+     "event": "liquidation",
+     "liq_px": 0.0808436772875817,
+     "lost": 27.314996818071734,
+     "utc": "2026-08-24 08:00"
+    },
+    {
+     "t": 1787558400000,
+     "coin": "TUTUSDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2026-08-24 08:00"
+    },
+    {
+     "t": 1788318000000,
+     "coin": "HEMIUSDT",
+     "event": "liquidation",
+     "liq_px": 0.020590945251660126,
+     "lost": 29.48651543431913,
+     "utc": "2026-09-02 03:00"
+    },
+    {
+     "t": 1788321600000,
+     "coin": "HEMIUSDT",
+     "event": "resize",
+     "why": "after liquidation",
+     "utc": "2026-09-02 04:00"
+    },
+    {
+     "t": 1788724800000,
+     "coin": "TAOUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-09-06 20:00"
+    },
+    {
+     "t": 1790337600000,
+     "coin": "ENAUSDT",
+     "event": "resize",
+     "why": "pool too small",
+     "utc": "2026-09-25 12:00"
+    }
+   ]
+  },
+  "BTC_2x": {
+   "start": "2025-01-06 01:00",
+   "end": "2026-10-31 23:00",
+   "days": 663.92,
+   "nav_end": 10383.499736933527,
+   "total_return": 0.0383499736933528,
+   "cagr": 0.020919325975178538,
+   "years": {
+    "2025": 0.024466975713409944,
+    "2026": 0.013551435340582785
+   },
+   "worst_month": {
+    "month": "2026-04",
+    "return": -0.0011248571773838645
+   },
+   "max_drawdown": 0.0029346528461937638,
+   "max_drawdown_at": "2026-05-08 16:00",
+   "drawdown_of_capital": {
+    "usdt": 30.144726734313736,
+    "of_capital": 0.0030144726734313734,
+    "at": "2026-05-08 16:00"
+   },
+   "liquidations": 0,
+   "topups": 0,
+   "resizes": 0,
+   "growth_scaled_down": 20,
+   "funding_usdt": 439.057579484333,
+   "fees_usdt": 44.06812306463006,
+   "slippage_usdt": 12.183413545704434,
+   "price_basis_rest_usdt": 0.6936940595375152,
+   "net_usdt": 383.49973693352695,
+   "net_identity_error": 9.094947017729282e-12,
+   "turnover_per_year": 2.551390427654207,
+   "coins_ever_held": 1,
+   "top5_coins": [
+    "BTCUSDT"
+   ],
+   "top5_net_usdt": 383.49973693353604,
+   "top5_share_of_net": 1.0000000000000238,
+   "picks_per_week": {
+    "1": 95
+   },
+   "weeks_all_usdt": 0,
+   "decisions": 95,
+   "by_coin": {
+    "BTCUSDT": {
+     "net": 383.49973693353604,
+     "funding": 439.057579484333,
+     "fees": 44.06812306463006,
+     "slippage": 12.183413545704434,
+     "price_basis_rest": 0.6936940595375152,
+     "liquidations": 0,
+     "topups": 0,
+     "traded": 47263.512358423184,
+     "open_at_end": true,
+     "weeks_held": 95,
+     "mean_weight": 1.0
+    }
+   },
+   "events": []
+  }
+ },
+ "random": {
+  "seeds": 100,
+  "years_mean": {
+   "2025": -0.15227251231017871,
+   "2026": -0.18057830279534642
+  },
+  "years_p5_p95": {
+   "2025": [
+    -0.1986113261211994,
+    -0.1218229313564235
+   ],
+   "2026": [
+    -0.23897282103652326,
+    -0.13044042883661872
+   ]
+  },
+  "cagr_mean": -0.18187839755913393,
+  "cagr_median": -0.17947163326658705,
+  "cagr_p5_p95": [
+   -0.22388027813034259,
+   -0.1462984694427009
+  ],
+  "seeds_cagr_at_least_5pct": 0,
+  "b1_cagr_rank_share": 0.97,
+  "liquidations_mean": 1.25,
+  "seeds_with_liquidation": 76,
+  "max_drawdown_of_capital_mean": 0.30434421650405463,
+  "skipped_picks_seed0": 0,
+  "per_seed": [
+   {
+    "seed": 0,
+    "cagr": -0.14987626824443834,
+    "years": {
+     "2025": -0.14388941196913907,
+     "2026": -0.13046016746785805
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2549765244318195
+   },
+   {
+    "seed": 1,
+    "cagr": -0.15350036347375728,
+    "years": {
+     "2025": -0.13945081929690373,
+     "2026": -0.14163668151553954
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.26076800682444756
+   },
+   {
+    "seed": 2,
+    "cagr": -0.1997489112647446,
+    "years": {
+     "2025": -0.16734403265298536,
+     "2026": -0.19900770707636684
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3320494424668867
+   },
+   {
+    "seed": 3,
+    "cagr": -0.1565278973337927,
+    "years": {
+     "2025": -0.13283321053066188,
+     "2026": -0.1537167135979477
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.26513373591463324
+   },
+   {
+    "seed": 4,
+    "cagr": -0.2137095096093079,
+    "years": {
+     "2025": -0.1556724510681735,
+     "2026": -0.23495002792400055
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3533292466292259
+   },
+   {
+    "seed": 5,
+    "cagr": -0.21712237224653486,
+    "years": {
+     "2025": -0.14589442070876757,
+     "2026": -0.24966482824317893
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.3580719326361348
+   },
+   {
+    "seed": 6,
+    "cagr": -0.1710904500316035,
+    "years": {
+     "2025": -0.13633368326508621,
+     "2026": -0.17676455059643814
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.28777528122108453
+   },
+   {
+    "seed": 7,
+    "cagr": -0.21683129376474464,
+    "years": {
+     "2025": -0.15023085119429902,
+     "2026": -0.24532604946830006
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.35798900643028125
+   },
+   {
+    "seed": 8,
+    "cagr": -0.1735106577490627,
+    "years": {
+     "2025": -0.1504285321269233,
+     "2026": -0.16754292257239856
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2916451698794249
+   },
+   {
+    "seed": 9,
+    "cagr": -0.18448340129059793,
+    "years": {
+     "2025": -0.14245878288654146,
+     "2026": -0.19507394790527377
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.3084486192923432
+   },
+   {
+    "seed": 10,
+    "cagr": -0.15731840703669653,
+    "years": {
+     "2025": -0.1378764481691147,
+     "2026": -0.15021571836748593
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2667895786991159
+   },
+   {
+    "seed": 11,
+    "cagr": -0.1629040473514527,
+    "years": {
+     "2025": -0.14079256183410094,
+     "2026": -0.1575771051884315
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2754741183336801
+   },
+   {
+    "seed": 12,
+    "cagr": -0.20683607055199726,
+    "years": {
+     "2025": -0.15797186315098666,
+     "2026": -0.22062771004929027
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.34274061633711483
+   },
+   {
+    "seed": 13,
+    "cagr": -0.21547672090527092,
+    "years": {
+     "2025": -0.1703776874861922,
+     "2026": -0.224567320570773
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.355586338758286
+   },
+   {
+    "seed": 14,
+    "cagr": -0.1758009073804313,
+    "years": {
+     "2025": -0.15961293386883735,
+     "2026": -0.16267926455903925
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.29538853471466336
+   },
+   {
+    "seed": 15,
+    "cagr": -0.13832645057330795,
+    "years": {
+     "2025": -0.11431094575889689,
+     "2026": -0.13862759972071603
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.23653588070170517
+   },
+   {
+    "seed": 16,
+    "cagr": -0.16290485098191687,
+    "years": {
+     "2025": -0.14029762546070834,
+     "2026": -0.15806356286218481
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2748197732992581
+   },
+   {
+    "seed": 17,
+    "cagr": -0.19469879831083214,
+    "years": {
+     "2025": -0.15330959470636152,
+     "2026": -0.20322554702811546
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3241624879194895
+   },
+   {
+    "seed": 18,
+    "cagr": -0.19280505383479585,
+    "years": {
+     "2025": -0.17297026952345473,
+     "2026": -0.1807939819101928
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.32153670762977465
+   },
+   {
+    "seed": 19,
+    "cagr": -0.15848400764479265,
+    "years": {
+     "2025": -0.12868748178041056,
+     "2026": -0.16129049292295639
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.26875586461157125
+   },
+   {
+    "seed": 20,
+    "cagr": -0.17233022459594993,
+    "years": {
+     "2025": -0.17173485526536825,
+     "2026": -0.14391070555536367
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2900590494914335
+   },
+   {
+    "seed": 21,
+    "cagr": -0.18141106713433552,
+    "years": {
+     "2025": -0.13866659634163847,
+     "2026": -0.19312153411413013
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.304223991447966
+   },
+   {
+    "seed": 22,
+    "cagr": -0.21776637353828732,
+    "years": {
+     "2025": -0.18949500504312589,
+     "2026": -0.21048294153662317
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3593168314031471
+   },
+   {
+    "seed": 23,
+    "cagr": -0.1709912561176622,
+    "years": {
+     "2025": -0.12621608203491486,
+     "2026": -0.18611984159852535
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.28802775843695927
+   },
+   {
+    "seed": 24,
+    "cagr": -0.19412171445988535,
+    "years": {
+     "2025": -0.16070564269562326,
+     "2026": -0.19515687994762443
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3234175768301353
+   },
+   {
+    "seed": 25,
+    "cagr": -0.16931901669414173,
+    "years": {
+     "2025": -0.12564848201639,
+     "2026": -0.1836634964278615
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.28506172747379643
+   },
+   {
+    "seed": 26,
+    "cagr": -0.1813637715162152,
+    "years": {
+     "2025": -0.17506694711564885,
+     "2026": -0.1574293650633537
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.30433121552745623
+   },
+   {
+    "seed": 27,
+    "cagr": -0.18411065829250883,
+    "years": {
+     "2025": -0.15147295171877873,
+     "2026": -0.1858469975907655
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.30867344865080476
+   },
+   {
+    "seed": 28,
+    "cagr": -0.14775982468634807,
+    "years": {
+     "2025": -0.11937066439196642,
+     "2026": -0.1508408888866445
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.2511357699947828
+   },
+   {
+    "seed": 29,
+    "cagr": -0.171643616791615,
+    "years": {
+     "2025": -0.13444055139602828,
+     "2026": -0.1795612673520921
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.288851674817946
+   },
+   {
+    "seed": 30,
+    "cagr": -0.17133195566550963,
+    "years": {
+     "2025": -0.15076926218981934,
+     "2026": -0.16321418958448564
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.28832702275400307
+   },
+   {
+    "seed": 31,
+    "cagr": -0.19502800130594922,
+    "years": {
+     "2025": -0.1490401245527444,
+     "2026": -0.2078121448375274
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.32506205903223545
+   },
+   {
+    "seed": 32,
+    "cagr": -0.20897920654506907,
+    "years": {
+     "2025": -0.16084003374729638,
+     "2026": -0.22180057904060424
+    },
+    "liquidations": 5,
+    "dd_of_capital": 0.34534443751055643
+   },
+   {
+    "seed": 33,
+    "cagr": -0.1968319509597889,
+    "years": {
+     "2025": -0.1762245708865856,
+     "2026": -0.18500048957017623
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3272354491771839
+   },
+   {
+    "seed": 34,
+    "cagr": -0.204243811624073,
+    "years": {
+     "2025": -0.19485796389604904,
+     "2026": -0.1800735883822403
+    },
+    "liquidations": 4,
+    "dd_of_capital": 0.338956505570589
+   },
+   {
+    "seed": 35,
+    "cagr": -0.1866009385436218,
+    "years": {
+     "2025": -0.16279494764658065,
+     "2026": -0.17940907987850652
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.312309288953897
+   },
+   {
+    "seed": 36,
+    "cagr": -0.15818409725793248,
+    "years": {
+     "2025": -0.14611002921179284,
+     "2026": -0.14362318649260641
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.26688399934002743
+   },
+   {
+    "seed": 37,
+    "cagr": -0.15874479224982807,
+    "years": {
+     "2025": -0.15017029073561206,
+     "2026": -0.14057312123066845
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2684354116070538
+   },
+   {
+    "seed": 38,
+    "cagr": -0.20969990202007094,
+    "years": {
+     "2025": -0.13041720521630928,
+     "2026": -0.2502695365622585
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.3476475648515302
+   },
+   {
+    "seed": 39,
+    "cagr": -0.18846063678071756,
+    "years": {
+     "2025": -0.16831105455316064,
+     "2026": -0.17739625940942338
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3149064915818155
+   },
+   {
+    "seed": 40,
+    "cagr": -0.23197644679849916,
+    "years": {
+     "2025": -0.19850953641811808,
+     "2026": -0.22777049063080668
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.3802925773460976
+   },
+   {
+    "seed": 41,
+    "cagr": -0.177817204726605,
+    "years": {
+     "2025": -0.14980784342733588,
+     "2026": -0.17601267119758557
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2984312449031504
+   },
+   {
+    "seed": 42,
+    "cagr": -0.1386647486662762,
+    "years": {
+     "2025": -0.11164559227083792,
+     "2026": -0.14182476680170042
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.236858633219102
+   },
+   {
+    "seed": 43,
+    "cagr": -0.1845141984002978,
+    "years": {
+     "2025": -0.1333347639270045,
+     "2026": -0.20360266385447778
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.30901893958040627
+   },
+   {
+    "seed": 44,
+    "cagr": -0.18622079758705756,
+    "years": {
+     "2025": -0.16635981944175615,
+     "2026": -0.17519980201247143
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.3118182164748995
+   },
+   {
+    "seed": 45,
+    "cagr": -0.21569694598936584,
+    "years": {
+     "2025": -0.23363860914131374,
+     "2026": -0.16098586781216606
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.35612190343659056
+   },
+   {
+    "seed": 46,
+    "cagr": -0.2023748941873802,
+    "years": {
+     "2025": -0.1518820283550123,
+     "2026": -0.2182948517724289
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.33638253932060624
+   },
+   {
+    "seed": 47,
+    "cagr": -0.2238516693575685,
+    "years": {
+     "2025": -0.1845353071165462,
+     "2026": -0.22634587647220084
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.36814931467473727
+   },
+   {
+    "seed": 48,
+    "cagr": -0.150958697308744,
+    "years": {
+     "2025": -0.12728749676103612,
+     "2026": -0.14897488939907222
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2564825640627576
+   },
+   {
+    "seed": 49,
+    "cagr": -0.16039449962764074,
+    "years": {
+     "2025": -0.12250373846497697,
+     "2026": -0.17063445239609365
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.2713589718408434
+   },
+   {
+    "seed": 50,
+    "cagr": -0.14600307362606046,
+    "years": {
+     "2025": -0.16156281265792782,
+     "2026": -0.1047645503430602
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.24843020336202318
+   },
+   {
+    "seed": 51,
+    "cagr": -0.1855202411053336,
+    "years": {
+     "2025": -0.15402366990087102,
+     "2026": -0.18595488040313524
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3101403855802318
+   },
+   {
+    "seed": 52,
+    "cagr": -0.16048275945431134,
+    "years": {
+     "2025": -0.16228355555406893,
+     "2026": -0.1314171779592883
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.27166230817224407
+   },
+   {
+    "seed": 53,
+    "cagr": -0.17867250551999148,
+    "years": {
+     "2025": -0.1509958343635588,
+     "2026": -0.17641929882481455
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2999041407153676
+   },
+   {
+    "seed": 54,
+    "cagr": -0.14631401659094512,
+    "years": {
+     "2025": -0.11945214356545353,
+     "2026": -0.14814170445935915
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.24864322988168314
+   },
+   {
+    "seed": 55,
+    "cagr": -0.19192569878126053,
+    "years": {
+     "2025": -0.12725757308824015,
+     "2026": -0.22216462714835095
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3202569066547837
+   },
+   {
+    "seed": 56,
+    "cagr": -0.1736694365428435,
+    "years": {
+     "2025": -0.1461859152438314,
+     "2026": -0.17196864584527383
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2924236201755055
+   },
+   {
+    "seed": 57,
+    "cagr": -0.15845630445163306,
+    "years": {
+     "2025": -0.16481907948758234,
+     "2026": -0.12495388126380158
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2687334421189322
+   },
+   {
+    "seed": 58,
+    "cagr": -0.14792492561031323,
+    "years": {
+     "2025": -0.12348305976915908,
+     "2026": -0.14715724842308864
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2515128381489775
+   },
+   {
+    "seed": 59,
+    "cagr": -0.1630053574255257,
+    "years": {
+     "2025": -0.12447575087437368,
+     "2026": -0.17345887972033902
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2757736034772146
+   },
+   {
+    "seed": 60,
+    "cagr": -0.1904360242587052,
+    "years": {
+     "2025": -0.1596864890342462,
+     "2026": -0.18943774548665815
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3174711542266521
+   },
+   {
+    "seed": 61,
+    "cagr": -0.15417434518662698,
+    "years": {
+     "2025": -0.13588631332426215,
+     "2026": -0.14641420934513372
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2614816457093344
+   },
+   {
+    "seed": 62,
+    "cagr": -0.17543157012458566,
+    "years": {
+     "2025": -0.14651310806447182,
+     "2026": -0.17485927354309494
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2949154112271318
+   },
+   {
+    "seed": 63,
+    "cagr": -0.23940717532369482,
+    "years": {
+     "2025": -0.144816319467599,
+     "2026": -0.28893315984690693
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.39056875208843506
+   },
+   {
+    "seed": 64,
+    "cagr": -0.22442384481305,
+    "years": {
+     "2025": -0.20977415642956565,
+     "2026": -0.20270580006340144
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.36928989623455266
+   },
+   {
+    "seed": 65,
+    "cagr": -0.18853484021426303,
+    "years": {
+     "2025": -0.15717173270941454,
+     "2026": -0.18840318868854633
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.3150968234161658
+   },
+   {
+    "seed": 66,
+    "cagr": -0.21260800113602862,
+    "years": {
+     "2025": -0.18985839117538128,
+     "2026": -0.20063534243103698
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3516166885677152
+   },
+   {
+    "seed": 67,
+    "cagr": -0.2247675678056853,
+    "years": {
+     "2025": -0.1819830522913104,
+     "2026": -0.23041322405046505
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.3699831932316383
+   },
+   {
+    "seed": 68,
+    "cagr": -0.15804965782719516,
+    "years": {
+     "2025": -0.15917373879754393,
+     "2026": -0.13006539484307122
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2676029696696354
+   },
+   {
+    "seed": 69,
+    "cagr": -0.16644572549211756,
+    "years": {
+     "2025": -0.14285964315745292,
+     "2026": -0.16202859601534159
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2810898480808195
+   },
+   {
+    "seed": 70,
+    "cagr": -0.2060846850007758,
+    "years": {
+     "2025": -0.20303901893648157,
+     "2026": -0.17513668417337425
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.34196921003677155
+   },
+   {
+    "seed": 71,
+    "cagr": -0.16152148585625525,
+    "years": {
+     "2025": -0.14487158967408564,
+     "2026": -0.1510158230306088
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2733148292637339
+   },
+   {
+    "seed": 72,
+    "cagr": -0.20460521349121608,
+    "years": {
+     "2025": -0.20187705844772286,
+     "2026": -0.1735454443162513
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3395107506973973
+   },
+   {
+    "seed": 73,
+    "cagr": -0.2136217821778157,
+    "years": {
+     "2025": -0.15191568360087682,
+     "2026": -0.2381845026655578
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3527099123986514
+   },
+   {
+    "seed": 74,
+    "cagr": -0.15695252180955632,
+    "years": {
+     "2025": -0.11880947535923658,
+     "2026": -0.1679468494730244
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.26562127739537966
+   },
+   {
+    "seed": 75,
+    "cagr": -0.17787542327154882,
+    "years": {
+     "2025": -0.16399448816215023,
+     "2026": -0.16213782272514743
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2983545554878877
+   },
+   {
+    "seed": 76,
+    "cagr": -0.15294748345330955,
+    "years": {
+     "2025": -0.14775291863757445,
+     "2026": -0.13224574215890128
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.2590174103465426
+   },
+   {
+    "seed": 77,
+    "cagr": -0.1695176008575091,
+    "years": {
+     "2025": -0.1527386040065004,
+     "2026": -0.15792819961186044
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.28561008257363446
+   },
+   {
+    "seed": 78,
+    "cagr": -0.19803530347139764,
+    "years": {
+     "2025": -0.1353227898624496,
+     "2026": -0.22566564300855751
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.32986390019615175
+   },
+   {
+    "seed": 79,
+    "cagr": -0.19397996765673187,
+    "years": {
+     "2025": -0.1435892308134531,
+     "2026": -0.210990451476618
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3233984744783026
+   },
+   {
+    "seed": 80,
+    "cagr": -0.13806923243331315,
+    "years": {
+     "2025": -0.13445962077880336,
+     "2026": -0.11809762823994963
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.23537347047425183
+   },
+   {
+    "seed": 81,
+    "cagr": -0.20090550590627165,
+    "years": {
+     "2025": -0.12630223301903531,
+     "2026": -0.23863844059274553
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3333727555940291
+   },
+   {
+    "seed": 82,
+    "cagr": -0.21763817009770514,
+    "years": {
+     "2025": -0.16465823580452632,
+     "2026": -0.23372900148170928
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3592137937022705
+   },
+   {
+    "seed": 83,
+    "cagr": -0.21759656818413997,
+    "years": {
+     "2025": -0.16865788535124515,
+     "2026": -0.22996799130761802
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.35857513112635586
+   },
+   {
+    "seed": 84,
+    "cagr": -0.18337004145543068,
+    "years": {
+     "2025": -0.15011239291914769,
+     "2026": -0.18580864498319172
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.3073042993743866
+   },
+   {
+    "seed": 85,
+    "cagr": -0.17444368920915787,
+    "years": {
+     "2025": -0.19422724157035776,
+     "2026": -0.12409399880842142
+    },
+    "liquidations": 3,
+    "dd_of_capital": 0.29307691515654805
+   },
+   {
+    "seed": 86,
+    "cagr": -0.15693784626852791,
+    "years": {
+     "2025": -0.1289926372605551,
+     "2026": -0.15819247496134425
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.26539092427476774
+   },
+   {
+    "seed": 87,
+    "cagr": -0.1964332294295883,
+    "years": {
+     "2025": -0.1443058895817756,
+     "2026": -0.21469305558442853
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.327308500853528
+   },
+   {
+    "seed": 88,
+    "cagr": -0.175746492216863,
+    "years": {
+     "2025": -0.12194770966121138,
+     "2026": -0.19850107684012652
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.29519052416601005
+   },
+   {
+    "seed": 89,
+    "cagr": -0.1547520909715221,
+    "years": {
+     "2025": -0.1494443490129692,
+     "2026": -0.13388427162500927
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.26262229649270386
+   },
+   {
+    "seed": 90,
+    "cagr": -0.1841237892422758,
+    "years": {
+     "2025": -0.16749283291562933,
+     "2026": -0.17020457994102067
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3083702029848342
+   },
+   {
+    "seed": 91,
+    "cagr": -0.19654866987107988,
+    "years": {
+     "2025": -0.1290680798824464,
+     "2026": -0.22863424091716356
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.3271784900248617
+   },
+   {
+    "seed": 92,
+    "cagr": -0.17901087806957883,
+    "years": {
+     "2025": -0.17633485178273145,
+     "2026": -0.15171849446298136
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3001282870948512
+   },
+   {
+    "seed": 93,
+    "cagr": -0.17993238846359527,
+    "years": {
+     "2025": -0.13268729791003298,
+     "2026": -0.19605116715667292
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.30198800289389466
+   },
+   {
+    "seed": 94,
+    "cagr": -0.14540483502529045,
+    "years": {
+     "2025": -0.12977903018422188,
+     "2026": -0.13636334546549989
+    },
+    "liquidations": 1,
+    "dd_of_capital": 0.24781505263881398
+   },
+   {
+    "seed": 95,
+    "cagr": -0.19549320778553103,
+    "years": {
+     "2025": -0.200545330479744,
+     "2026": -0.157660689188153
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3252585210781878
+   },
+   {
+    "seed": 96,
+    "cagr": -0.17154130577902227,
+    "years": {
+     "2025": -0.12310305287096412,
+     "2026": -0.18998698994535435
+    },
+    "liquidations": 0,
+    "dd_of_capital": 0.28852725182809297
+   },
+   {
+    "seed": 97,
+    "cagr": -0.23017424143617593,
+    "years": {
+     "2025": -0.16668742015436833,
+     "2026": -0.25408892428186314
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.3770111864674658
+   },
+   {
+    "seed": 98,
+    "cagr": -0.17717832541266965,
+    "years": {
+     "2025": -0.15422171677979024,
+     "2026": -0.17054223034430893
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.2979978680946662
+   },
+   {
+    "seed": 99,
+    "cagr": -0.1477953513103455,
+    "years": {
+     "2025": -0.1354486232235509,
+     "2026": -0.13511471710603673
+    },
+    "liquidations": 2,
+    "dd_of_capital": 0.251651666428
+   }
+  ]
+ },
+ "weekly": {
+  "B1": {
+   "n": 94,
+   "block_weeks": 8,
+   "mean": -0.0029126746428860357,
+   "lo": -0.005507919282410013,
+   "hi": -0.0012822837206433275,
+   "se": 0.0009634750031599279,
+   "mde80": 0.002970393434742058,
+   "level": 0.975,
+   "mean_annualized_simple": -0.1519792019020178
+  },
+  "RANDOM": {
+   "n": 94,
+   "block_weeks": 8,
+   "mean": -0.003840930636871215,
+   "lo": -0.004965408452728322,
+   "hi": -0.0031249456419495674,
+   "se": 0.0004130412782038622,
+   "mde80": 0.0012734062607025073,
+   "level": 0.975,
+   "mean_annualized_simple": -0.20041427358817304
+  },
+  "BTC": {
+   "n": 94,
+   "block_weeks": 8,
+   "mean": 0.0004135749791590014,
+   "lo": 0.00021976811964024377,
+   "hi": 0.0005611642862368584,
+   "se": 7.621224863468976e-05,
+   "mde80": 0.00023496236254074855,
+   "level": 0.975,
+   "mean_annualized_simple": 0.021579751591117892
+  },
+  "B1_minus_RANDOM": {
+   "n": 94,
+   "block_weeks": 8,
+   "mean": 0.0009282559939851793,
+   "lo": -0.0012933542492026401,
+   "hi": 0.002854641734521202,
+   "se": 0.0009378593391874693,
+   "mde80": 0.002891420342714968,
+   "level": 0.975,
+   "mean_annualized_simple": 0.04843507168615525
+  },
+  "B1_minus_BTC": {
+   "n": 94,
+   "block_weeks": 8,
+   "mean": -0.003326249622045037,
+   "lo": -0.005971281218887425,
+   "hi": -0.0015936638880405865,
+   "se": 0.0009960446716275617,
+   "mde80": 0.003070805722627773,
+   "level": 0.975,
+   "mean_annualized_simple": -0.17355895349313566
+  }
+ },
+ "weekly_blocks_sensitivity": {
+  "1w": {
+   "B1": {
+    "n": 94,
+    "block_weeks": 1,
+    "mean": -0.0029126746428860357,
+    "lo": -0.005458312548819747,
+    "hi": -0.0013077958541909819,
+    "se": 0.0009629309473368711,
+    "mde80": 0.002968716110639574,
+    "level": 0.975,
+    "mean_annualized_simple": -0.1519792019020178
+   },
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 1,
+    "mean": 0.0009282559939851793,
+    "lo": -0.0013197018254751214,
+    "hi": 0.0024542152788591606,
+    "se": 0.0008642612648012388,
+    "mde80": 0.0026645174793822196,
+    "level": 0.975,
+    "mean_annualized_simple": 0.04843507168615525
+   }
+  },
+  "4w": {
+   "B1": {
+    "n": 94,
+    "block_weeks": 4,
+    "mean": -0.0029126746428860357,
+    "lo": -0.00544839102823362,
+    "hi": -0.0012730062759497807,
+    "se": 0.0009654026111601299,
+    "mde80": 0.0029763362502066805,
+    "level": 0.975,
+    "mean_annualized_simple": -0.1519792019020178
+   },
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 4,
+    "mean": 0.0009282559939851793,
+    "lo": -0.0012672924412885326,
+    "hi": 0.002694173135676279,
+    "se": 0.0008937146259485899,
+    "mde80": 0.002755322191799503,
+    "level": 0.975,
+    "mean_annualized_simple": 0.04843507168615525
+   }
+  },
+  "26w": {
+   "B1": {
+    "n": 94,
+    "block_weeks": 26,
+    "mean": -0.0029126746428860357,
+    "lo": -0.004063546668806081,
+    "hi": -0.0010599646320551325,
+    "se": 0.0007123817640868432,
+    "mde80": 0.0021962729786797375,
+    "level": 0.975,
+    "mean_annualized_simple": -0.1519792019020178
+   },
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 26,
+    "mean": 0.0009282559939851793,
+    "lo": -0.0006972602133592271,
+    "hi": 0.0036063326925166277,
+    "se": 0.0009930844972710537,
+    "mde80": 0.003061679505086659,
+    "level": 0.975,
+    "mean_annualized_simple": 0.04843507168615525
+   }
+  }
+ },
+ "b_counts": {
+  "decisions": 95,
+  "whole_weeks_scored": 94,
+  "universe_mean": 50.0,
+  "no_spot_pair_mean": 4.926315789473684,
+  "eligible_mean": 43.78947368421053,
+  "positive_funding_mean": 28.410526315789475,
+  "few_spot_bars_total": 122,
+  "no_ratio_total": 0,
+  "ratio_guard_exclusions_total": 0,
+  "ratio_guard_excluded": {},
+  "picks_total": 475,
+  "skipped_picks": [],
+  "btc_twin_skipped": [],
+  "coins_ever_picked": [
+   "1000BONKUSDT",
+   "1000PEPEUSDT",
+   "1000SATSUSDT",
+   "1000SHIBUSDT",
+   "1MBABYDOGEUSDT",
+   "AAVEUSDT",
+   "ACTUSDT",
+   "ADAUSDT",
+   "ALLOUSDT",
+   "APTUSDT",
+   "ARBUSDT",
+   "ASTERUSDT",
+   "BANANAS31USDT",
+   "BCHUSDT",
+   "BERAUSDT",
+   "BNBUSDT",
+   "BNXUSDT",
+   "BTCUSDT",
+   "CAKEUSDT",
+   "CRVUSDT",
+   "DASHUSDT",
+   "DOGEUSDT",
+   "DOTUSDT",
+   "EIGENUSDT",
+   "ENAUSDT",
+   "EOSUSDT",
+   "EPICUSDT",
+   "ETCUSDT",
+   "ETHFIUSDT",
+   "ETHUSDT",
+   "FETUSDT",
+   "FILUSDT",
+   "FORMUSDT",
+   "FTMUSDT",
+   "GALAUSDT",
+   "GIGGLEUSDT",
+   "HEMIUSDT",
+   "ICPUSDT",
+   "INJUSDT",
+   "JTOUSDT",
+   "KITEUSDT",
+   "LDOUSDT",
+   "LINKUSDT",
+   "LTCUSDT",
+   "MASKUSDT",
+   "MEMEUSDT",
+   "MKRUSDT",
+   "NEARUSDT",
+   "NEIROUSDT",
+   "OMUSDT",
+   "ONDOUSDT",
+   "OPUSDT",
+   "ORDIUSDT",
+   "PENDLEUSDT",
+   "PENGUUSDT",
+   "PNUTUSDT",
+   "PROMUSDT",
+   "PUMPUSDT",
+   "RENDERUSDT",
+   "SAHARAUSDT",
+   "SANDUSDT",
+   "SNXUSDT",
+   "STRKUSDT",
+   "SUIUSDT",
+   "SYNUSDT",
+   "TAOUSDT",
+   "TIAUSDT",
+   "TONUSDT",
+   "TRBUSDT",
+   "TRUMPUSDT",
+   "TRXUSDT",
+   "TUTUSDT",
+   "UNIUSDT",
+   "VIRTUALUSDT",
+   "WIFUSDT",
+   "WLDUSDT",
+   "WLFIUSDT",
+   "WUSDT",
+   "XLMUSDT",
+   "XPLUSDT",
+   "XRPUSDT",
+   "ZECUSDT",
+   "ZENUSDT",
+   "ZROUSDT",
+   "\u5e01\u5b89\u4eba\u751fUSDT"
+  ],
+  "delistings_during_a_hold": [
+   {
+    "t": 1736157600000,
+    "coin": "FTMUSDT",
+    "event": "close",
+    "why": "perp stopped",
+    "spot_px": 0.7718,
+    "perp_px": 0.7702,
+    "utc": "2025-01-06 10:00"
+   },
+   {
+    "t": 1742205600000,
+    "coin": "BNXUSDT",
+    "event": "close",
+    "why": "perp stopped",
+    "spot_px": 1.687,
+    "perp_px": 2.0,
+    "utc": "2025-03-17 10:00"
+   }
+  ],
+  "never_held_weeks_with_universe_empty": 0
+ },
+ "decisions": [
+  {
+   "utc": "2025-01-06 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "FTMUSDT",
+    "1MBABYDOGEUSDT",
+    "APTUSDT",
+    "ETCUSDT",
+    "GALAUSDT"
+   ],
+   "held": [
+    "1MBABYDOGEUSDT",
+    "APTUSDT",
+    "ETCUSDT",
+    "FTMUSDT",
+    "GALAUSDT"
+   ],
+   "B1": 9975.595139797439,
+   "RANDOM_mean": 9975.879472918969,
+   "BTC": 9978.192314140597
+  },
+  {
+   "utc": "2025-01-13 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "EOSUSDT",
+    "WIFUSDT",
+    "ZENUSDT",
+    "EIGENUSDT",
+    "TAOUSDT"
+   ],
+   "held": [
+    "EIGENUSDT",
+    "EOSUSDT",
+    "TAOUSDT",
+    "WIFUSDT",
+    "ZENUSDT"
+   ],
+   "B1": 9964.1863904419,
+   "RANDOM_mean": 9961.87502864043,
+   "BTC": 9986.826897576964
+  },
+  {
+   "utc": "2025-01-20 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "ZENUSDT",
+    "ORDIUSDT",
+    "ADAUSDT",
+    "APTUSDT",
+    "TAOUSDT"
+   ],
+   "held": [
+    "ADAUSDT",
+    "APTUSDT",
+    "ORDIUSDT",
+    "TAOUSDT",
+    "ZENUSDT"
+   ],
+   "B1": 9953.422913140255,
+   "RANDOM_mean": 9941.728038715184,
+   "BTC": 9993.914779353347
+  },
+  {
+   "utc": "2025-01-27 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "NEIROUSDT",
+    "ORDIUSDT",
+    "CRVUSDT",
+    "FETUSDT",
+    "FILUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "FETUSDT",
+    "FILUSDT",
+    "NEIROUSDT",
+    "ORDIUSDT"
+   ],
+   "B1": 9950.110287884696,
+   "RANDOM_mean": 9931.405876026876,
+   "BTC": 10006.553331456162
+  },
+  {
+   "utc": "2025-02-03 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "ORDIUSDT",
+    "EIGENUSDT",
+    "NEIROUSDT",
+    "1000SATSUSDT",
+    "SANDUSDT"
+   ],
+   "held": [
+    "1000SATSUSDT",
+    "EIGENUSDT",
+    "NEIROUSDT",
+    "ORDIUSDT",
+    "SANDUSDT"
+   ],
+   "B1": 9936.753844631945,
+   "RANDOM_mean": 9912.309440275725,
+   "BTC": 10013.570812371247
+  },
+  {
+   "utc": "2025-02-10 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "ACTUSDT",
+    "OMUSDT",
+    "1000SATSUSDT",
+    "PNUTUSDT",
+    "NEIROUSDT"
+   ],
+   "held": [
+    "1000SATSUSDT",
+    "ACTUSDT",
+    "NEIROUSDT",
+    "OMUSDT",
+    "PNUTUSDT"
+   ],
+   "B1": 9923.58267426688,
+   "RANDOM_mean": 9883.825339310406,
+   "BTC": 10017.717139160754
+  },
+  {
+   "utc": "2025-02-17 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "ACTUSDT",
+    "EOSUSDT",
+    "LTCUSDT",
+    "LDOUSDT",
+    "AAVEUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "ACTUSDT",
+    "EOSUSDT",
+    "LDOUSDT",
+    "LTCUSDT"
+   ],
+   "B1": 9911.36479010759,
+   "RANDOM_mean": 9862.70063518334,
+   "BTC": 10023.109386779144
+  },
+  {
+   "utc": "2025-02-24 00:00",
+   "universe": 50,
+   "eligible": 48,
+   "picks": [
+    "BNXUSDT",
+    "ACTUSDT",
+    "EIGENUSDT",
+    "OPUSDT",
+    "PNUTUSDT"
+   ],
+   "held": [
+    "ACTUSDT",
+    "BNXUSDT",
+    "EIGENUSDT",
+    "OPUSDT",
+    "PNUTUSDT"
+   ],
+   "B1": 9898.751520153482,
+   "RANDOM_mean": 9831.788467462891,
+   "BTC": 10028.859965119673
+  },
+  {
+   "utc": "2025-03-03 00:00",
+   "universe": 50,
+   "eligible": 48,
+   "picks": [
+    "BNXUSDT",
+    "ACTUSDT",
+    "MKRUSDT",
+    "CAKEUSDT",
+    "LDOUSDT"
+   ],
+   "held": [
+    "ACTUSDT",
+    "BNXUSDT",
+    "CAKEUSDT",
+    "LDOUSDT",
+    "MKRUSDT"
+   ],
+   "B1": 9884.269774945795,
+   "RANDOM_mean": 9798.208471331889,
+   "BTC": 10031.523985931095
+  },
+  {
+   "utc": "2025-03-10 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "BNXUSDT",
+    "ACTUSDT",
+    "ETCUSDT",
+    "LINKUSDT",
+    "LDOUSDT"
+   ],
+   "held": [
+    "ACTUSDT",
+    "BNXUSDT",
+    "ETCUSDT",
+    "LDOUSDT",
+    "LINKUSDT"
+   ],
+   "B1": 9880.428203586369,
+   "RANDOM_mean": 9777.13072583093,
+   "BTC": 10033.531990807725
+  },
+  {
+   "utc": "2025-03-17 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "BNXUSDT",
+    "WLDUSDT",
+    "CRVUSDT",
+    "LDOUSDT",
+    "NEIROUSDT"
+   ],
+   "held": [
+    "BNXUSDT",
+    "CRVUSDT",
+    "LDOUSDT",
+    "NEIROUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9886.563982972257,
+   "RANDOM_mean": 9753.939334149996,
+   "BTC": 10034.679862226785
+  },
+  {
+   "utc": "2025-03-24 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "INJUSDT",
+    "WLDUSDT",
+    "LDOUSDT",
+    "GALAUSDT",
+    "NEIROUSDT"
+   ],
+   "held": [
+    "GALAUSDT",
+    "INJUSDT",
+    "LDOUSDT",
+    "NEIROUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9638.806908920365,
+   "RANDOM_mean": 9695.519140286953,
+   "BTC": 10037.372294398501
+  },
+  {
+   "utc": "2025-03-31 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "ENAUSDT",
+    "UNIUSDT",
+    "WLDUSDT",
+    "LINKUSDT",
+    "ETCUSDT"
+   ],
+   "held": [
+    "ENAUSDT",
+    "ETCUSDT",
+    "LINKUSDT",
+    "UNIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9621.703380563613,
+   "RANDOM_mean": 9663.068848426537,
+   "BTC": 10039.446063841495
+  },
+  {
+   "utc": "2025-04-07 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "1000SATSUSDT",
+    "NEIROUSDT",
+    "AAVEUSDT",
+    "TRXUSDT",
+    "FILUSDT"
+   ],
+   "held": [
+    "1000SATSUSDT",
+    "AAVEUSDT",
+    "FILUSDT",
+    "NEIROUSDT",
+    "TRXUSDT"
+   ],
+   "B1": 9594.303780989625,
+   "RANDOM_mean": 9632.501876984988,
+   "BTC": 10043.113384286025
+  },
+  {
+   "utc": "2025-04-14 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "NEIROUSDT",
+    "WLDUSDT",
+    "ENAUSDT",
+    "ORDIUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ENAUSDT",
+    "LINKUSDT",
+    "NEIROUSDT",
+    "ORDIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9575.6289941277,
+   "RANDOM_mean": 9592.546237313712,
+   "BTC": 10047.816887443507
+  },
+  {
+   "utc": "2025-04-21 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "RENDERUSDT",
+    "ORDIUSDT",
+    "WLDUSDT",
+    "TONUSDT",
+    "1000BONKUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "ORDIUSDT",
+    "RENDERUSDT",
+    "TONUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9565.218120682963,
+   "RANDOM_mean": 9541.435811360756,
+   "BTC": 10050.810980537548
+  },
+  {
+   "utc": "2025-04-28 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "PNUTUSDT",
+    "1000BONKUSDT",
+    "LINKUSDT",
+    "WLDUSDT",
+    "UNIUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "LINKUSDT",
+    "PNUTUSDT",
+    "UNIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 9554.318599565662,
+   "RANDOM_mean": 9502.093872889178,
+   "BTC": 10051.148612514246
+  },
+  {
+   "utc": "2025-05-05 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "TONUSDT",
+    "AAVEUSDT",
+    "RENDERUSDT",
+    "XRPUSDT",
+    "CRVUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "CRVUSDT",
+    "RENDERUSDT",
+    "TONUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 9534.794023010845,
+   "RANDOM_mean": 9464.427751208981,
+   "BTC": 10049.767409489476
+  },
+  {
+   "utc": "2025-05-12 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "WIFUSDT",
+    "PNUTUSDT",
+    "OMUSDT",
+    "UNIUSDT",
+    "TAOUSDT"
+   ],
+   "held": [
+    "OMUSDT",
+    "PNUTUSDT",
+    "TAOUSDT",
+    "UNIUSDT",
+    "WIFUSDT"
+   ],
+   "B1": 9510.556157687359,
+   "RANDOM_mean": 9428.030529193742,
+   "BTC": 10053.75276511331
+  },
+  {
+   "utc": "2025-05-19 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "TAOUSDT",
+    "CRVUSDT",
+    "TRXUSDT",
+    "1000PEPEUSDT",
+    "UNIUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "CRVUSDT",
+    "TAOUSDT",
+    "TRXUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 9501.187495012386,
+   "RANDOM_mean": 9409.707613147655,
+   "BTC": 10059.854173174934
+  },
+  {
+   "utc": "2025-05-26 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "TAOUSDT",
+    "ONDOUSDT",
+    "UNIUSDT",
+    "BTCUSDT",
+    "CRVUSDT"
+   ],
+   "held": [
+    "BTCUSDT",
+    "CRVUSDT",
+    "ONDOUSDT",
+    "TAOUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 9502.3208301984,
+   "RANDOM_mean": 9391.629181791863,
+   "BTC": 10068.168291684215
+  },
+  {
+   "utc": "2025-06-02 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "ETHUSDT",
+    "MASKUSDT",
+    "BTCUSDT",
+    "TAOUSDT",
+    "AAVEUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "MASKUSDT",
+    "TAOUSDT"
+   ],
+   "B1": 9491.253970087842,
+   "RANDOM_mean": 9369.097839522494,
+   "BTC": 10073.931995066778
+  },
+  {
+   "utc": "2025-06-09 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "PNUTUSDT",
+    "OMUSDT",
+    "LDOUSDT",
+    "XRPUSDT",
+    "FETUSDT"
+   ],
+   "held": [
+    "FETUSDT",
+    "LDOUSDT",
+    "OMUSDT",
+    "PNUTUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 9397.860619086403,
+   "RANDOM_mean": 9339.05188509851,
+   "BTC": 10075.82068070371
+  },
+  {
+   "utc": "2025-06-16 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "UNIUSDT",
+    "TAOUSDT",
+    "AAVEUSDT",
+    "LDOUSDT",
+    "ETHUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "ETHUSDT",
+    "LDOUSDT",
+    "TAOUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 9383.3260593476,
+   "RANDOM_mean": 9313.021401076006,
+   "BTC": 10080.18216814932
+  },
+  {
+   "utc": "2025-06-23 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "ADAUSDT",
+    "SUIUSDT",
+    "MKRUSDT",
+    "1000PEPEUSDT",
+    "TAOUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ADAUSDT",
+    "MKRUSDT",
+    "SUIUSDT",
+    "TAOUSDT"
+   ],
+   "B1": 9365.724037876125,
+   "RANDOM_mean": 9284.584187185095,
+   "BTC": 10083.979982514878
+  },
+  {
+   "utc": "2025-06-30 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "ENAUSDT",
+    "TRBUSDT",
+    "UNIUSDT",
+    "TRUMPUSDT",
+    "MKRUSDT"
+   ],
+   "held": [
+    "ENAUSDT",
+    "MKRUSDT",
+    "TRBUSDT",
+    "TRUMPUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 9346.232238021603,
+   "RANDOM_mean": 9247.089569419084,
+   "BTC": 10085.54934304037
+  },
+  {
+   "utc": "2025-07-07 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "BANANAS31USDT",
+    "VIRTUALUSDT",
+    "UNIUSDT",
+    "AAVEUSDT",
+    "XRPUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "BANANAS31USDT",
+    "UNIUSDT",
+    "VIRTUALUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 9328.353615008447,
+   "RANDOM_mean": 9218.271787389142,
+   "BTC": 10089.02310869178
+  },
+  {
+   "utc": "2025-07-14 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "BANANAS31USDT",
+    "GALAUSDT",
+    "UNIUSDT",
+    "1000PEPEUSDT",
+    "ADAUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ADAUSDT",
+    "BANANAS31USDT",
+    "GALAUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8899.456791805493,
+   "RANDOM_mean": 9142.331529367297,
+   "BTC": 10096.183993153136
+  },
+  {
+   "utc": "2025-07-21 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "XRPUSDT",
+    "TRUMPUSDT",
+    "1000BONKUSDT",
+    "FETUSDT",
+    "1000PEPEUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "1000PEPEUSDT",
+    "FETUSDT",
+    "TRUMPUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 8856.806362363475,
+   "RANDOM_mean": 9124.161795129567,
+   "BTC": 10107.953741189544
+  },
+  {
+   "utc": "2025-07-28 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "TAOUSDT",
+    "1000BONKUSDT",
+    "1000PEPEUSDT",
+    "PENGUUSDT",
+    "SUIUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "1000PEPEUSDT",
+    "PENGUUSDT",
+    "SUIUSDT",
+    "TAOUSDT"
+   ],
+   "B1": 8857.233633910717,
+   "RANDOM_mean": 9115.733488925367,
+   "BTC": 10118.977333388159
+  },
+  {
+   "utc": "2025-08-04 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "ETCUSDT",
+    "UNIUSDT",
+    "CRVUSDT",
+    "BCHUSDT",
+    "WLDUSDT"
+   ],
+   "held": [
+    "BCHUSDT",
+    "CRVUSDT",
+    "ETCUSDT",
+    "UNIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 8842.217411463782,
+   "RANDOM_mean": 9098.043488260173,
+   "BTC": 10128.406438921822
+  },
+  {
+   "utc": "2025-08-11 00:00",
+   "universe": 50,
+   "eligible": 48,
+   "picks": [
+    "CRVUSDT",
+    "FILUSDT",
+    "UNIUSDT",
+    "WLDUSDT",
+    "LTCUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "FILUSDT",
+    "LTCUSDT",
+    "UNIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 8838.222059275799,
+   "RANDOM_mean": 9077.992751230127,
+   "BTC": 10136.013144373526
+  },
+  {
+   "utc": "2025-08-18 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "BCHUSDT",
+    "UNIUSDT",
+    "FILUSDT",
+    "ONDOUSDT",
+    "ETCUSDT"
+   ],
+   "held": [
+    "BCHUSDT",
+    "ETCUSDT",
+    "FILUSDT",
+    "ONDOUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8835.211806733967,
+   "RANDOM_mean": 9063.131181061555,
+   "BTC": 10145.823498132155
+  },
+  {
+   "utc": "2025-08-25 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "1000BONKUSDT",
+    "CRVUSDT",
+    "BCHUSDT",
+    "LDOUSDT",
+    "ENAUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "BCHUSDT",
+    "CRVUSDT",
+    "ENAUSDT",
+    "LDOUSDT"
+   ],
+   "B1": 8824.721414010968,
+   "RANDOM_mean": 9047.196080513497,
+   "BTC": 10153.335708087403
+  },
+  {
+   "utc": "2025-09-01 00:00",
+   "universe": 50,
+   "eligible": 48,
+   "picks": [
+    "UNIUSDT",
+    "CRVUSDT",
+    "BCHUSDT",
+    "GALAUSDT",
+    "WLDUSDT"
+   ],
+   "held": [
+    "BCHUSDT",
+    "CRVUSDT",
+    "GALAUSDT",
+    "UNIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 8819.224565865901,
+   "RANDOM_mean": 9020.757132308034,
+   "BTC": 10159.695788698702
+  },
+  {
+   "utc": "2025-09-08 00:00",
+   "universe": 50,
+   "eligible": 48,
+   "picks": [
+    "CRVUSDT",
+    "PENDLEUSDT",
+    "TAOUSDT",
+    "WLDUSDT",
+    "MEMEUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "MEMEUSDT",
+    "PENDLEUSDT",
+    "TAOUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 8812.334656149911,
+   "RANDOM_mean": 8998.607556555296,
+   "BTC": 10166.993754380877
+  },
+  {
+   "utc": "2025-09-15 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "TRUMPUSDT",
+    "PNUTUSDT",
+    "TONUSDT",
+    "1000SHIBUSDT",
+    "CRVUSDT"
+   ],
+   "held": [
+    "1000SHIBUSDT",
+    "CRVUSDT",
+    "PNUTUSDT",
+    "TONUSDT",
+    "TRUMPUSDT"
+   ],
+   "B1": 8803.306772854154,
+   "RANDOM_mean": 8983.135582651066,
+   "BTC": 10173.220911374534
+  },
+  {
+   "utc": "2025-09-22 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "VIRTUALUSDT",
+    "ONDOUSDT",
+    "ETHFIUSDT",
+    "WIFUSDT",
+    "INJUSDT"
+   ],
+   "held": [
+    "ETHFIUSDT",
+    "INJUSDT",
+    "ONDOUSDT",
+    "VIRTUALUSDT",
+    "WIFUSDT"
+   ],
+   "B1": 8790.351762082537,
+   "RANDOM_mean": 8967.127132271778,
+   "BTC": 10179.522350105393
+  },
+  {
+   "utc": "2025-09-29 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "ETHFIUSDT",
+    "WLDUSDT",
+    "1000BONKUSDT",
+    "ADAUSDT",
+    "DOTUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "ADAUSDT",
+    "DOTUSDT",
+    "ETHFIUSDT",
+    "WLDUSDT"
+   ],
+   "B1": 8779.02908110099,
+   "RANDOM_mean": 8940.024641738728,
+   "BTC": 10183.724463274371
+  },
+  {
+   "utc": "2025-10-06 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "WUSDT",
+    "PUMPUSDT",
+    "XLMUSDT",
+    "LTCUSDT",
+    "XRPUSDT"
+   ],
+   "held": [
+    "LTCUSDT",
+    "PUMPUSDT",
+    "WUSDT",
+    "XLMUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 8762.618734063584,
+   "RANDOM_mean": 8920.633951179889,
+   "BTC": 10192.049601731747
+  },
+  {
+   "utc": "2025-10-13 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "PUMPUSDT",
+    "LTCUSDT",
+    "ETHFIUSDT",
+    "OPUSDT",
+    "UNIUSDT"
+   ],
+   "held": [
+    "ETHFIUSDT",
+    "LTCUSDT",
+    "OPUSDT",
+    "PUMPUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8749.22445745374,
+   "RANDOM_mean": 8893.509796582384,
+   "BTC": 10196.238057928062
+  },
+  {
+   "utc": "2025-10-20 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "FORMUSDT",
+    "PUMPUSDT",
+    "LINKUSDT",
+    "UNIUSDT",
+    "ZECUSDT"
+   ],
+   "held": [
+    "FORMUSDT",
+    "LINKUSDT",
+    "PUMPUSDT",
+    "UNIUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8740.238684178914,
+   "RANDOM_mean": 8864.933877305615,
+   "BTC": 10192.548022925972
+  },
+  {
+   "utc": "2025-10-27 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "FORMUSDT",
+    "CRVUSDT",
+    "UNIUSDT",
+    "DOGEUSDT",
+    "AAVEUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "CRVUSDT",
+    "DOGEUSDT",
+    "FORMUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8725.706712740184,
+   "RANDOM_mean": 8838.566538070048,
+   "BTC": 10196.397708039232
+  },
+  {
+   "utc": "2025-11-03 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "BTCUSDT",
+    "AAVEUSDT",
+    "TAOUSDT",
+    "LINKUSDT",
+    "XRPUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "BTCUSDT",
+    "LINKUSDT",
+    "TAOUSDT",
+    "XRPUSDT"
+   ],
+   "B1": 8717.34661163512,
+   "RANDOM_mean": 8807.812509445375,
+   "BTC": 10202.940585686696
+  },
+  {
+   "utc": "2025-11-10 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "SNXUSDT",
+    "AAVEUSDT",
+    "PUMPUSDT",
+    "EIGENUSDT",
+    "PENGUUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "EIGENUSDT",
+    "PENGUUSDT",
+    "PUMPUSDT",
+    "SNXUSDT"
+   ],
+   "B1": 8701.702063593699,
+   "RANDOM_mean": 8709.863125356263,
+   "BTC": 10208.415982871526
+  },
+  {
+   "utc": "2025-11-17 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "XPLUSDT",
+    "FILUSDT",
+    "BTCUSDT",
+    "LTCUSDT",
+    "UNIUSDT"
+   ],
+   "held": [
+    "BTCUSDT",
+    "FILUSDT",
+    "LTCUSDT",
+    "UNIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8685.008405784256,
+   "RANDOM_mean": 8666.412647335772,
+   "BTC": 10213.692167024252
+  },
+  {
+   "utc": "2025-11-24 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "PUMPUSDT",
+    "ADAUSDT",
+    "UNIUSDT",
+    "SUIUSDT",
+    "NEARUSDT"
+   ],
+   "held": [
+    "ADAUSDT",
+    "NEARUSDT",
+    "PUMPUSDT",
+    "SUIUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8672.63777480269,
+   "RANDOM_mean": 8637.579958782615,
+   "BTC": 10218.839200656927
+  },
+  {
+   "utc": "2025-12-01 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "XPLUSDT",
+    "CRVUSDT",
+    "LINKUSDT",
+    "ARBUSDT",
+    "TRXUSDT"
+   ],
+   "held": [
+    "ARBUSDT",
+    "CRVUSDT",
+    "LINKUSDT",
+    "TRXUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8653.447030066487,
+   "RANDOM_mean": 8586.869763892882,
+   "BTC": 10220.464869091044
+  },
+  {
+   "utc": "2025-12-08 00:00",
+   "universe": 50,
+   "eligible": 47,
+   "picks": [
+    "PUMPUSDT",
+    "XPLUSDT",
+    "ETHUSDT",
+    "ARBUSDT",
+    "ICPUSDT"
+   ],
+   "held": [
+    "ARBUSDT",
+    "ETHUSDT",
+    "ICPUSDT",
+    "PUMPUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8640.358514984067,
+   "RANDOM_mean": 8550.835983673636,
+   "BTC": 10223.825123936425
+  },
+  {
+   "utc": "2025-12-15 00:00",
+   "universe": 50,
+   "eligible": 46,
+   "picks": [
+    "CRVUSDT",
+    "ETHUSDT",
+    "BTCUSDT",
+    "SUIUSDT",
+    "LTCUSDT"
+   ],
+   "held": [
+    "BTCUSDT",
+    "CRVUSDT",
+    "ETHUSDT",
+    "LTCUSDT",
+    "SUIUSDT"
+   ],
+   "B1": 8628.259610127037,
+   "RANDOM_mean": 8521.30274763092,
+   "BTC": 10228.932850909096
+  },
+  {
+   "utc": "2025-12-22 00:00",
+   "universe": 50,
+   "eligible": 43,
+   "picks": [
+    "XPLUSDT",
+    "ZECUSDT",
+    "PUMPUSDT",
+    "BTCUSDT",
+    "ASTERUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "BTCUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8615.26161088574,
+   "RANDOM_mean": 8496.31504501262,
+   "BTC": 10235.196961176405
+  },
+  {
+   "utc": "2025-12-29 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "PUMPUSDT",
+    "ASTERUSDT",
+    "XPLUSDT",
+    "UNIUSDT",
+    "ZECUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "PUMPUSDT",
+    "UNIUSDT",
+    "XPLUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8617.285589738985,
+   "RANDOM_mean": 8478.674498498875,
+   "BTC": 10241.975214137328
+  },
+  {
+   "utc": "2026-01-05 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "GIGGLEUSDT",
+    "XPLUSDT",
+    "PUMPUSDT",
+    "CRVUSDT",
+    "ASTERUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "CRVUSDT",
+    "GIGGLEUSDT",
+    "PUMPUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8604.490992494148,
+   "RANDOM_mean": 8457.209228117932,
+   "BTC": 10248.879047158593
+  },
+  {
+   "utc": "2026-01-12 00:00",
+   "universe": 50,
+   "eligible": 43,
+   "picks": [
+    "GIGGLEUSDT",
+    "XPLUSDT",
+    "ASTERUSDT",
+    "TIAUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "GIGGLEUSDT",
+    "LINKUSDT",
+    "TIAUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8601.301049494145,
+   "RANDOM_mean": 8441.416671579536,
+   "BTC": 10254.213206258208
+  },
+  {
+   "utc": "2026-01-19 00:00",
+   "universe": 50,
+   "eligible": 43,
+   "picks": [
+    "ASTERUSDT",
+    "XPLUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "ARBUSDT"
+   ],
+   "held": [
+    "ARBUSDT",
+    "ASTERUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8596.23951172634,
+   "RANDOM_mean": 8422.267858499832,
+   "BTC": 10260.238188569483
+  },
+  {
+   "utc": "2026-01-26 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "BTCUSDT",
+    "PUMPUSDT",
+    "1000PEPEUSDT",
+    "SUIUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "BTCUSDT",
+    "PUMPUSDT",
+    "SUIUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8576.48106785673,
+   "RANDOM_mean": 8400.003646456185,
+   "BTC": 10265.603677515419
+  },
+  {
+   "utc": "2026-02-02 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "XPLUSDT",
+    "ASTERUSDT",
+    "ENAUSDT",
+    "ZECUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "ENAUSDT",
+    "XPLUSDT",
+    "ZECUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8565.059361516654,
+   "RANDOM_mean": 8378.852639795054,
+   "BTC": 10268.680681162416
+  },
+  {
+   "utc": "2026-02-09 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "ZECUSDT",
+    "CRVUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "PUMPUSDT",
+    "XPLUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "ZECUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8557.090269028826,
+   "RANDOM_mean": 8345.550259153963,
+   "BTC": 10265.702348864028
+  },
+  {
+   "utc": "2026-02-16 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "XPLUSDT",
+    "CRVUSDT",
+    "PUMPUSDT",
+    "NEARUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "NEARUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8558.156628951177,
+   "RANDOM_mean": 8227.745508503498,
+   "BTC": 10263.614674708171
+  },
+  {
+   "utc": "2026-02-23 00:00",
+   "universe": 50,
+   "eligible": 44,
+   "picks": [
+    "KITEUSDT",
+    "XPLUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "PUMPUSDT",
+    "CRVUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "KITEUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8553.896358746304,
+   "RANDOM_mean": 8151.143500359679,
+   "BTC": 10266.021686179589
+  },
+  {
+   "utc": "2026-03-02 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "XPLUSDT",
+    "KITEUSDT",
+    "UNIUSDT",
+    "LINKUSDT",
+    "WLDUSDT"
+   ],
+   "held": [
+    "KITEUSDT",
+    "LINKUSDT",
+    "UNIUSDT",
+    "WLDUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8544.568386585355,
+   "RANDOM_mean": 8097.130149531777,
+   "BTC": 10265.093278501561
+  },
+  {
+   "utc": "2026-03-09 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "XPLUSDT",
+    "UNIUSDT",
+    "PUMPUSDT",
+    "ASTERUSDT",
+    "FILUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "FILUSDT",
+    "PUMPUSDT",
+    "UNIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8526.113588049388,
+   "RANDOM_mean": 8062.732799097229,
+   "BTC": 10265.956985295581
+  },
+  {
+   "utc": "2026-03-16 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "WLFIUSDT",
+    "XPLUSDT",
+    "BERAUSDT",
+    "ASTERUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "BERAUSDT",
+    "LINKUSDT",
+    "WLFIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8515.051156266742,
+   "RANDOM_mean": 7997.274498250801,
+   "BTC": 10260.729398593625
+  },
+  {
+   "utc": "2026-03-23 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "XPLUSDT",
+    "NEARUSDT",
+    "PUMPUSDT",
+    "WLFIUSDT",
+    "XLMUSDT"
+   ],
+   "held": [
+    "NEARUSDT",
+    "PUMPUSDT",
+    "WLFIUSDT",
+    "XLMUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8503.13084080333,
+   "RANDOM_mean": 7948.683027777006,
+   "BTC": 10259.614988693374
+  },
+  {
+   "utc": "2026-03-30 00:00",
+   "universe": 50,
+   "eligible": 43,
+   "picks": [
+    "WLFIUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "CRVUSDT",
+    "XLMUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "PUMPUSDT",
+    "WLFIUSDT",
+    "XLMUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8505.211146456359,
+   "RANDOM_mean": 7875.660534224756,
+   "BTC": 10259.60789428176
+  },
+  {
+   "utc": "2026-04-06 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "XPLUSDT",
+    "WLFIUSDT",
+    "CRVUSDT",
+    "GALAUSDT",
+    "RENDERUSDT"
+   ],
+   "held": [
+    "CRVUSDT",
+    "GALAUSDT",
+    "RENDERUSDT",
+    "WLFIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8500.937996130138,
+   "RANDOM_mean": 7834.1612383229985,
+   "BTC": 10260.152165098187
+  },
+  {
+   "utc": "2026-04-13 00:00",
+   "universe": 50,
+   "eligible": 43,
+   "picks": [
+    "XPLUSDT",
+    "CRVUSDT",
+    "ENAUSDT",
+    "PUMPUSDT",
+    "ARBUSDT"
+   ],
+   "held": [
+    "ARBUSDT",
+    "CRVUSDT",
+    "ENAUSDT",
+    "PUMPUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8486.85047417341,
+   "RANDOM_mean": 7799.150841886377,
+   "BTC": 10260.59837208351
+  },
+  {
+   "utc": "2026-04-20 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "KITEUSDT",
+    "CRVUSDT",
+    "WLFIUSDT",
+    "ASTERUSDT",
+    "UNIUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "CRVUSDT",
+    "KITEUSDT",
+    "UNIUSDT",
+    "WLFIUSDT"
+   ],
+   "B1": 8481.99282052919,
+   "RANDOM_mean": 7754.39616722948,
+   "BTC": 10254.684719949562
+  },
+  {
+   "utc": "2026-04-27 00:00",
+   "universe": 50,
+   "eligible": 39,
+   "picks": [
+    "CRVUSDT",
+    "GIGGLEUSDT",
+    "1000SHIBUSDT",
+    "DOGEUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "1000SHIBUSDT",
+    "CRVUSDT",
+    "DOGEUSDT",
+    "GIGGLEUSDT",
+    "LINKUSDT"
+   ],
+   "B1": 8463.281538168372,
+   "RANDOM_mean": 7724.869458658988,
+   "BTC": 10249.141661745594
+  },
+  {
+   "utc": "2026-05-04 00:00",
+   "universe": 50,
+   "eligible": 38,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ASTERUSDT",
+    "TAOUSDT",
+    "DOGEUSDT",
+    "ENAUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "TAOUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8447.590673428089,
+   "RANDOM_mean": 7701.957232453355,
+   "BTC": 10246.858244271332
+  },
+  {
+   "utc": "2026-05-11 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "1000BONKUSDT",
+    "ASTERUSDT",
+    "XPLUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "ASTERUSDT",
+    "LINKUSDT",
+    "XPLUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8436.97694319024,
+   "RANDOM_mean": 7682.496885503148,
+   "BTC": 10244.011864313134
+  },
+  {
+   "utc": "2026-05-18 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ASTERUSDT",
+    "WLFIUSDT",
+    "TRXUSDT",
+    "DOGEUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "DOGEUSDT",
+    "TRXUSDT",
+    "WLFIUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8433.154088941927,
+   "RANDOM_mean": 7663.344843427535,
+   "BTC": 10245.792267083398
+  },
+  {
+   "utc": "2026-05-25 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "WLFIUSDT",
+    "ASTERUSDT",
+    "TRXUSDT",
+    "ETHUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "ETHUSDT",
+    "TRXUSDT",
+    "WLFIUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8440.10098624772,
+   "RANDOM_mean": 7643.305630338711,
+   "BTC": 10251.639724489001
+  },
+  {
+   "utc": "2026-06-01 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "SAHARAUSDT",
+    "WLFIUSDT",
+    "ASTERUSDT",
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "SAHARAUSDT",
+    "WLFIUSDT"
+   ],
+   "B1": 8432.872336783155,
+   "RANDOM_mean": 7622.0207516138325,
+   "BTC": 10258.619425407074
+  },
+  {
+   "utc": "2026-06-08 00:00",
+   "universe": 50,
+   "eligible": 38,
+   "picks": [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "ASTERUSDT",
+    "BTCUSDT",
+    "UNIUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "BTCUSDT",
+    "LINKUSDT",
+    "UNIUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT"
+   ],
+   "B1": 8426.946514155003,
+   "RANDOM_mean": 7598.895155970347,
+   "BTC": 10262.030833840423
+  },
+  {
+   "utc": "2026-06-15 00:00",
+   "universe": 50,
+   "eligible": 38,
+   "picks": [
+    "ASTERUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "UNIUSDT",
+    "DASHUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "DASHUSDT",
+    "PUMPUSDT",
+    "UNIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8418.915659287717,
+   "RANDOM_mean": 7573.169739074909,
+   "BTC": 10262.36789606362
+  },
+  {
+   "utc": "2026-06-22 00:00",
+   "universe": 50,
+   "eligible": 37,
+   "picks": [
+    "ASTERUSDT",
+    "ALLOUSDT",
+    "ENAUSDT",
+    "XPLUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ALLOUSDT",
+    "ASTERUSDT",
+    "ENAUSDT",
+    "LINKUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8409.562892002246,
+   "RANDOM_mean": 7531.418524400953,
+   "BTC": 10263.801394819242
+  },
+  {
+   "utc": "2026-06-29 00:00",
+   "universe": 50,
+   "eligible": 36,
+   "picks": [
+    "ASTERUSDT",
+    "XPLUSDT",
+    "PUMPUSDT",
+    "NEARUSDT",
+    "AAVEUSDT"
+   ],
+   "held": [
+    "AAVEUSDT",
+    "ASTERUSDT",
+    "NEARUSDT",
+    "PUMPUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8397.105981079467,
+   "RANDOM_mean": 7514.330199822472,
+   "BTC": 10267.660645003467
+  },
+  {
+   "utc": "2026-07-06 00:00",
+   "universe": 50,
+   "eligible": 37,
+   "picks": [
+    "ASTERUSDT",
+    "ALLOUSDT",
+    "XPLUSDT",
+    "PUMPUSDT",
+    "SYNUSDT"
+   ],
+   "held": [
+    "ALLOUSDT",
+    "ASTERUSDT",
+    "PUMPUSDT",
+    "SYNUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8393.21807141696,
+   "RANDOM_mean": 7498.6412276489555,
+   "BTC": 10275.601711561676
+  },
+  {
+   "utc": "2026-07-13 00:00",
+   "universe": 50,
+   "eligible": 38,
+   "picks": [
+    "ASTERUSDT",
+    "ALLOUSDT",
+    "ZECUSDT",
+    "UNIUSDT",
+    "SYNUSDT"
+   ],
+   "held": [
+    "ALLOUSDT",
+    "ASTERUSDT",
+    "SYNUSDT",
+    "UNIUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8393.177470739127,
+   "RANDOM_mean": 7484.609085850251,
+   "BTC": 10282.482638114943
+  },
+  {
+   "utc": "2026-07-20 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "ALLOUSDT",
+    "PUMPUSDT",
+    "ASTERUSDT",
+    "BNBUSDT",
+    "LINKUSDT"
+   ],
+   "held": [
+    "ALLOUSDT",
+    "ASTERUSDT",
+    "BNBUSDT",
+    "LINKUSDT",
+    "PUMPUSDT"
+   ],
+   "B1": 8387.61604947735,
+   "RANDOM_mean": 7468.319950453693,
+   "BTC": 10288.845154192148
+  },
+  {
+   "utc": "2026-07-27 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "1000BONKUSDT",
+    "1000PEPEUSDT",
+    "UNIUSDT",
+    "JTOUSDT",
+    "XPLUSDT"
+   ],
+   "held": [
+    "1000BONKUSDT",
+    "1000PEPEUSDT",
+    "JTOUSDT",
+    "UNIUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 8367.131391519693,
+   "RANDOM_mean": 7440.505190782561,
+   "BTC": 10294.215108747028
+  },
+  {
+   "utc": "2026-08-03 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "PUMPUSDT",
+    "UNIUSDT",
+    "BTCUSDT",
+    "XPLUSDT",
+    "ZECUSDT"
+   ],
+   "held": [
+    "BTCUSDT",
+    "PUMPUSDT",
+    "UNIUSDT",
+    "XPLUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8353.382658030096,
+   "RANDOM_mean": 7383.591730164821,
+   "BTC": 10301.555715784007
+  },
+  {
+   "utc": "2026-08-10 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "TAOUSDT",
+    "EPICUSDT",
+    "1000PEPEUSDT",
+    "ADAUSDT",
+    "ZECUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ADAUSDT",
+    "EPICUSDT",
+    "TAOUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 8328.661477589625,
+   "RANDOM_mean": 7338.331072450184,
+   "BTC": 10307.337507960134
+  },
+  {
+   "utc": "2026-08-17 00:00",
+   "universe": 50,
+   "eligible": 39,
+   "picks": [
+    "LINKUSDT",
+    "NEARUSDT",
+    "TAOUSDT",
+    "DOGEUSDT",
+    "BTCUSDT"
+   ],
+   "held": [
+    "BTCUSDT",
+    "DOGEUSDT",
+    "LINKUSDT",
+    "NEARUSDT",
+    "TAOUSDT"
+   ],
+   "B1": 8314.173214574037,
+   "RANDOM_mean": 7293.360744250621,
+   "BTC": 10314.857163577044
+  },
+  {
+   "utc": "2026-08-24 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "1000PEPEUSDT",
+    "TUTUSDT",
+    "BCHUSDT",
+    "GIGGLEUSDT",
+    "BNBUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "GIGGLEUSDT",
+    "TUTUSDT"
+   ],
+   "B1": 8289.094679466969,
+   "RANDOM_mean": 7235.896472000112,
+   "BTC": 10320.630882771267
+  },
+  {
+   "utc": "2026-08-31 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "HEMIUSDT",
+    "PENGUUSDT",
+    "UNIUSDT",
+    "1000PEPEUSDT",
+    "TAOUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "HEMIUSDT",
+    "PENGUUSDT",
+    "TAOUSDT",
+    "UNIUSDT"
+   ],
+   "B1": 8241.676746989251,
+   "RANDOM_mean": 7188.770022404169,
+   "BTC": 10333.00544730862
+  },
+  {
+   "utc": "2026-09-07 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "XPLUSDT",
+    "ASTERUSDT",
+    "PROMUSDT",
+    "PENGUUSDT",
+    "ARBUSDT"
+   ],
+   "held": [
+    "ARBUSDT",
+    "ASTERUSDT",
+    "PENGUUSDT",
+    "PROMUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 7616.40367514871,
+   "RANDOM_mean": 7086.30906215373,
+   "BTC": 10340.14664743985
+  },
+  {
+   "utc": "2026-09-14 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "PROMUSDT",
+    "ASTERUSDT",
+    "DASHUSDT",
+    "XLMUSDT",
+    "FILUSDT"
+   ],
+   "held": [
+    "ASTERUSDT",
+    "DASHUSDT",
+    "FILUSDT",
+    "PROMUSDT",
+    "XLMUSDT"
+   ],
+   "B1": 7606.9524924557,
+   "RANDOM_mean": 7051.754891087926,
+   "BTC": 10346.21299577293
+  },
+  {
+   "utc": "2026-09-21 00:00",
+   "universe": 50,
+   "eligible": 40,
+   "picks": [
+    "PROMUSDT",
+    "PENGUUSDT",
+    "ENAUSDT",
+    "1000PEPEUSDT",
+    "XPLUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ENAUSDT",
+    "PENGUUSDT",
+    "PROMUSDT",
+    "XPLUSDT"
+   ],
+   "B1": 7592.061843708174,
+   "RANDOM_mean": 7026.828335942763,
+   "BTC": 10354.18828070167
+  },
+  {
+   "utc": "2026-09-28 00:00",
+   "universe": 50,
+   "eligible": 39,
+   "picks": [
+    "TAOUSDT",
+    "FETUSDT",
+    "1000PEPEUSDT",
+    "ENAUSDT",
+    "ONDOUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ENAUSDT",
+    "FETUSDT",
+    "ONDOUSDT",
+    "TAOUSDT"
+   ],
+   "B1": 7590.1247760584965,
+   "RANDOM_mean": 7017.032326454042,
+   "BTC": 10358.690435268178
+  },
+  {
+   "utc": "2026-10-05 00:00",
+   "universe": 50,
+   "eligible": 41,
+   "picks": [
+    "PUMPUSDT",
+    "XPLUSDT",
+    "1000SHIBUSDT",
+    "ZECUSDT",
+    "ASTERUSDT"
+   ],
+   "held": [
+    "1000SHIBUSDT",
+    "ASTERUSDT",
+    "PUMPUSDT",
+    "XPLUSDT",
+    "ZECUSDT"
+   ],
+   "B1": 7572.996969055184,
+   "RANDOM_mean": 7005.172637762695,
+   "BTC": 10362.506820444836
+  },
+  {
+   "utc": "2026-10-12 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "ZROUSDT",
+    "ENAUSDT",
+    "ONDOUSDT",
+    "ZECUSDT",
+    "PUMPUSDT"
+   ],
+   "held": [
+    "ENAUSDT",
+    "ONDOUSDT",
+    "PUMPUSDT",
+    "ZECUSDT",
+    "ZROUSDT"
+   ],
+   "B1": 7566.154638739521,
+   "RANDOM_mean": 6986.88648933919,
+   "BTC": 10363.189578480526
+  },
+  {
+   "utc": "2026-10-19 00:00",
+   "universe": 50,
+   "eligible": 45,
+   "picks": [
+    "STRKUSDT",
+    "ZECUSDT",
+    "ZROUSDT",
+    "TAOUSDT",
+    "PUMPUSDT"
+   ],
+   "held": [
+    "PUMPUSDT",
+    "STRKUSDT",
+    "TAOUSDT",
+    "ZECUSDT",
+    "ZROUSDT"
+   ],
+   "B1": 7562.775363689663,
+   "RANDOM_mean": 6971.416156893626,
+   "BTC": 10367.166221064545
+  },
+  {
+   "utc": "2026-10-26 00:00",
+   "universe": 50,
+   "eligible": 42,
+   "picks": [
+    "ASTERUSDT",
+    "1000PEPEUSDT",
+    "ENAUSDT",
+    "BTCUSDT",
+    "ZROUSDT"
+   ],
+   "held": [
+    "1000PEPEUSDT",
+    "ASTERUSDT",
+    "BTCUSDT",
+    "ENAUSDT",
+    "ZROUSDT"
+   ],
+   "B1": 7551.455259546079,
+   "RANDOM_mean": 6947.5462019140305,
+   "BTC": 10373.593333186916
+  }
+ ],
+ "sensitivity": {
+  "slippage_x0": {
+   "B1_2x": {
+    "cagr": -0.11198449541959943,
+    "years": {
+     "2025": -0.10824178010331742,
+     "2026": -0.09635746769081077
+    }
+   },
+   "BTC_2x": {
+    "cagr": 0.021595438715020343,
+    "years": {
+     "2025": 0.025433045760802298,
+     "2026": 0.013815843588026455
+    }
+   },
+   "RANDOM_cagr_mean": -0.14624814296973554,
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 8,
+    "mean": 0.0007864235582949238,
+    "lo": -0.0013992899181666783,
+    "hi": 0.0026660778884973293,
+    "se": 0.0009218134381021165,
+    "mde80": 0.002841950829668825,
+    "level": 0.975,
+    "mean_annualized_simple": 0.041034457809602985
+   }
+  },
+  "slippage_x2": {
+   "B1_2x": {
+    "cagr": -0.17251264586154014,
+    "years": {
+     "2025": -0.16728846135054687,
+     "2026": -0.14882304023226123
+    }
+   },
+   "BTC_2x": {
+    "cagr": 0.020242490080576436,
+    "years": {
+     "2025": 0.023501981570943853,
+     "2026": 0.013284818613726435
+    }
+   },
+   "RANDOM_cagr_mean": -0.21611200749899115,
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 8,
+    "mean": 0.0010717862957992518,
+    "lo": -0.0011884450459461885,
+    "hi": 0.003045556652241372,
+    "se": 0.000953826099070233,
+    "mde80": 0.0029406458634335286,
+    "level": 0.975,
+    "mean_annualized_simple": 0.05592427779152524
+   }
+  },
+  "perp_taker_0.04%": {
+   "B1_2x": {
+    "cagr": -0.13924497893476817,
+    "years": {
+     "2025": -0.1344677524055885,
+     "2026": -0.12027482339337725
+    }
+   },
+   "BTC_2x": {
+    "cagr": 0.021082394835153506,
+    "years": {
+     "2025": 0.024701016969453926,
+     "2026": 0.013614164515570737
+    }
+   },
+   "RANDOM_cagr_mean": -0.17748834755349635,
+   "B1_minus_RANDOM": {
+    "n": 94,
+    "block_weeks": 8,
+    "mean": 0.0009043469896428662,
+    "lo": -0.0013138478191574657,
+    "hi": 0.0028219066518103287,
+    "se": 0.000936011259262656,
+    "mde80": 0.0028857227123067685,
+    "level": 0.975,
+    "mean_annualized_simple": 0.047187533995293844
+   }
+  }
+ },
+ "run_seconds": 361.1,
+ "sensitivity_seconds": 182.5,
+ "status": "seen, not evidence",
+ "step": "b-seen",
+ "git_head": "6b569cda7681280081bb03500b7da0a9d7ac8375",
+ "note": "",
+ "ledger_at_run": {
+  "versions_scored": 102,
+  "train_screen_candidates": 57,
+  "tries_total": 159,
+  "by_kind": {
+   "backtest": 41,
+   "replication": 44,
+   "forecast": 4,
+   "paper": 6,
+   "forward": 7,
+   "train-screen": 20
+  },
+  "verdicts": {
+   "fail": 49,
+   "inconclusive": 39,
+   "not supported": 1,
+   "private": 1,
+   "stopped": 3,
+   "running": 8,
+   "empty": 1
+  },
+  "families": 32,
+  "expected_lucky_passes_max": 0.8,
+  "p_any_lucky_pass_max": 0.5552174889482024,
+  "p_lucky_pass_survives_confirmation_max": 0.013880437223705062,
+  "paper_tests_counting": 6
+ },
+ "run_utc": "2026-11-29T18:22:35Z"
+}

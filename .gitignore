@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+
+# Downloaded market data and caches are never committed (Binance Vision's terms forbid hosting them)
+data/
+
+# Keys (the code needs none)
+.env
+.env.*
+
+# Generated outputs. Only the run logs are committed.
+out/*
+!out/*_runs.jsonl
+
+# Results from sources whose terms forbid sharing
+report/private/

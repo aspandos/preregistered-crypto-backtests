@@ -1,0 +1,273 @@
+# volbot2: can the volatile-coin bot's signal (volbot D_hold) be traded cheaply enough to pay? A history study.
+# Pre-registration, written 29 Nov 2026 between about 16:15 and 16:55 UTC, before any code of this study existed and
+# before any volbot2 signal, trade or return was computed. What had been seen is listed in [volbot2.disclosure].
+#
+# Why this study exists: volbot's D_hold (volbot/preregistration.toml, c8c0fb4; train run f2e888d) beat its
+# random-direction twin before costs on train (net - twin +8.3 bp in 2022-23 and +23.5 bp in 2024, both intervals
+# above zero), but about 19 bp of costs a trade left a net of -10.4 bp (2022-23) and +3.8 bp (2024); the seen read
+# (2025 - Oct 2026, 0e39aae) netted -14.5 bp. The checks found most of the 2024 skill is market-wide timing (hour
+# means of prediction and target correlate +0.099, within the hour +0.025), in bursts, from short-term reversal
+# inputs. The owner agreed (29 Nov 2026) to a study of four ways to pay
+# less for the same signal or to get more move per round trip: market timing through BTC and ETH, strong signals
+# only, maker entries, longer holds. The owner's goal stands: models
+# that are profitable and hold up in the long run, with every pass by luck challenged and checked.
+#
+# Honest odds, stated before any number: D_hold's gross was 8-24 bp against 19 bp of costs, its 2022-23 model
+# correlation was near zero, and maker fills are known to select the trades that go wrong. The likely answer is that
+# no version clears costs in both train periods.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every version ever run is listed in volbot2/report.md and in research/ledger.toml.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[volbot2.user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens volbot2/report.md and in the first screen sees, for each of the 6 versions, the trades, gross, costs, funding, net and net - twin per trade (99.17% intervals) in 2022-23 and in 2024, whether it clears the gate, and one line that says whether any version clears costs on train.",
+  "2. A reader checks that nothing was tuned: this file's commit is older than every volbot2 result file, no version changed after a number, the 4 h model is volbot's chosen setting imported unchanged, 2025-26 is labelled seen, and the 6 versions are in research/ledger.toml next to the project total.",
+  "3. A later Claude session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_volbot2.py` with no network and no real data, and the synthetic tests show no lookahead in the hour signal, the tick estimate and the 12 h and 24 h targets, the strict maker fill, maker and taker costs and the funding sign, the twin, one position per coin, and that a planted signal is found and pure noise does not pay.",
+  "4. If a version clears the gate, the owner is asked whether its forward run is a chart demo (not scored) or a scored test (which needs their explicit change to the stop rule), and the answer is recorded here as a dated amendment with their words before any forward day is computed.",
+]
+
+[volbot2]
+venue = "Binance USD-M USDT-margined perpetuals"
+notional_usdt = 1000             # per trade, no compounding (volbot, movers)
+timezone = "UTC for every clock time below"
+decision_time = "every hour on the hour, from 1h bars that closed at or before it (volbot)"
+# Index convention (the movers panel): row h is the 1h bar that starts at t0 + h hours. A decision at hour T reads
+# only rows < T and funding settled strictly before T.
+base = "lmap.volbot unchanged: the loader (lmap.volbot.data.load), the rows, 21 inputs and 4 h target (lmap.volbot.features.build), the GBT walk-forward (lmap.volbot.model.walk_forward, GRID, FIXED, purge 24 h), the D_hold signal rule (lmap.volbot.book.signals) and the movers trade engine (lmap.movers.engine.trade); new code only in src/lmap/volbot2/"
+model_4h = "volbot's chosen setting d3_t300 (max_depth 3, 300 trees, learning_rate 0.05, subsample 0.5, min_leaf 2000, 32 bins, seed 0), chosen by volbot on 2024 and not chosen again here; refit each 1 Jan on all rows from 2020-12-01, purged"
+
+[volbot2.data]
+# Already on disk; no download. The movers download: Binance Vision monthly 1h klines and fundingRate files for the
+# 676 symbols of movers/universe.json, 2020-11 .. 2026-10, each zip checked against its .CHECKSUM, read in memory,
+# never extracted. The forward days, if any, come from the movers forward collector's daily files
+# (data/raw/movers_fwd_k1h), as the volbot demo reads them.
+panel = "lmap.volbot.data.load(last_day): no bar or funding after last_day 23:59:59 UTC; the train run loads to 2024-12-31"
+one_minute = "the BTC and ETH 1m files (data/raw/s1hist_*_1m) are not read: with a one-hour fill window the fill test needs only the decision hour's high and low, the 1h low is the lowest 1m low, the exit is fixed at T + 4 h and funding settles on the hour, so the minute of a fill changes no number"
+
+[volbot2.versions.mkt_taker]
+idea = "market-wide timing through BTC and ETH only: the volbot model's mean prediction over the hour's rows, traded on BTCUSDT and ETHUSDT at their lower cost"
+# Zbar(T) = mean of z_hat (the 4 h model's prediction, in its own units z = y / (2 s)) over the rows of hour T that
+# have a prediction; it needs at least 10 such rows, else no signal at T. For c in (BTCUSDT, ETHUSDT) at T, with
+# volbot's definitions computed for column c: s_c = sigma_h (sqrt(mean r^2) over the last 168 1h returns, at least
+# 150), sigma24_c and V7_c (the movers slippage inputs), and the bar ending at T (row T - 1) present.
+#   m_c = Zbar x 2 s_c (volbot's own conversion from z to a return, applied to the coin's own volatility);
+#   cost_c = 2 x taker_fee + 2 x s_slip_c;  long if m_c > cost_c, short if -m_c > cost_c, nothing otherwise.
+# Expected: BTC and ETH move with the market more tightly than the average volatile coin, so this scale probably
+# under-states their predicted move and gives few trades; it is fixed here, not fitted.
+signal = "m_c = mean(z_hat over the hour's rows, at least 10) x 2 sigma_h(c); trade when |m_c| > 2 fee + 2 slippage"
+coins = ["BTCUSDT", "ETHUSDT"]
+min_rows = 10
+exit = "D_hold's: time exit at the open of the bar starting at T + 4 h; if missing, the close of the last existing bar in [T, T + 4 h) (gap exit)"
+execution = "taker both ways"
+
+[volbot2.versions.mkt_maker]
+idea = "mkt_taker's signals, entered with a post-only limit order (the maker rule below), exit taker at T + 4 h"
+signal = "mkt_taker's"
+execution = "maker entry, taker exit"
+
+[volbot2.versions.xs_strong]
+idea = "strong signals only: volbot's rows and model, trading only when the predicted move is at least twice the round-trip cost"
+# m = z_hat x 2 s and c = 2 fee + 2 s_slip as in volbot; long if m >= 2 c, short if -m >= 2 c.
+signal = "|m| >= 2 x (2 fee + 2 slippage), in the sign of m"
+strong_multiple = 2.0
+exit = "D_hold's 4 h time exit"
+execution = "taker both ways"
+
+[volbot2.versions.xs_maker]
+idea = "D_hold's own signals (|m| > c at taker costs, unchanged), entered with a post-only limit order, exit taker at T + 4 h"
+# The entries are D_hold's exactly, so the difference to D_hold is the execution only.
+signal = "D_hold's (lmap.volbot.book.signals)"
+execution = "maker entry, taker exit"
+
+[volbot2.versions.xs_hold12]
+idea = "a 12 h hold, with the volbot model refit on the 12 h target"
+# Target: y12 = ln(O[T+12] / O[T]) - the funding settled in (T, T + 12 h]; z12 = clip(y12 / (2 s sqrt(12/4)), -5, 5)
+# (so z12 has the 4 h target's scale on a random walk). The same rows, the same 21 inputs, the same setting d3_t300
+# and the same yearly refits and purge (a row at T enters a fit with cutoff X only if T + 24 h <= X, which covers
+# the 12 h window). Prediction m12 = z12_hat x 2 s sqrt(3). Trade when |m12| > c, in its sign.
+hold_hours = 12
+target = "z12 = clip((ln(O[T+12]/O[T]) - funding in (T, T+12h]) / (2 sigma_h sqrt(3)), -5, 5)"
+exit = "time exit at the open of the bar starting at T + 12 h; if missing, the close of the last existing bar in [T, T + 12 h)"
+execution = "taker both ways"
+
+[volbot2.versions.xs_hold24]
+idea = "a 24 h hold, with the volbot model refit on the 24 h target"
+hold_hours = 24
+target = "z24 = clip((ln(O[T+24]/O[T]) - funding in (T, T+24h]) / (2 sigma_h sqrt(6)), -5, 5); the 24 h purge ends exactly where the target window does"
+exit = "time exit at the open of the bar starting at T + 24 h; if missing, the close of the last existing bar in [T, T + 24 h)"
+execution = "taker both ways"
+
+[volbot2.maker]
+# The maker entry of mkt_maker and xs_maker.
+order = "at T, a post-only limit at P = O[T] (the open of the decision hour's 1h bar): a buy for a long, a sell for a short; it rests for the hour [T, T + 1 h) and is cancelled after it"
+# Strict fill: filled at P only if the decision hour's bar trades through P by at least one tick. A trade at a price
+# worse than the limit means the whole queue at P was filled, so the order was filled whatever its queue position.
+fill_rule = "long: L[T] <= P - tick;  short: H[T] >= P + tick;  otherwise a missed signal: no position, counted, and the coin stays free"
+# Tick estimate (exchange tick sizes per coin and month are not on disk): the smallest positive difference between
+# distinct prices among the open, high, low and close of the coin's 1h bars in [D0 - 720 h, D0), D0 = 00:00 UTC of
+# T's day (bars before T only), rounded to 6 significant digits. Prices sit on the tick grid, so the estimate is at
+# least the finest tick in force over those 30 days: the rule is at least as strict as one tick, and stricter where
+# few distinct prices are close together (high-priced coins).
+tick = "min positive difference of distinct O/H/L/C over the 720 1h bars before 00:00 of T's day, 6 significant digits"
+maker_fee = 0.0002               # VIP0 USD-M maker fee, per side on the fill notional
+entry = "fill at P, no slippage, maker fee on the entry notional"
+exit = "taker: the 4 h time exit (D_hold's), taker fee and the movers slippage on the exit only"
+funding = "every settlement in (T, exit] (funding settles on the hour, so a fill inside [T, T + 1 h) holds every settlement after T)"
+# Exits stay taker: a time exit placed as a maker order needs its own fill model, and an unfilled one leaves the
+# position open past the hold, which changes the version into a different one.
+missed = "missed signals are counted per version and in total; the share filled is reported per direction"
+window_minutes = 60
+
+[volbot2.costs]
+taker_fee = 0.0005               # per side, VIP0 (every study here)
+maker_fee = 0.0002
+slippage = "the movers model per taker side, at T: s = 0.0002 + sigma24 x sqrt(1000 / V7) (volbot)"
+funding = "every settlement F in (T, exit], P&L = -d x rate x Q x P_F (lmap.movers.engine)"
+sensitivity = ["slippage x 0", "slippage x 0.5", "slippage x 2", "taker_fee = 0.0004 (the maker fee stays 0.0002)"]
+# The sensitivities rerun the books with the same entries (the trade rule always uses the base costs).
+
+[volbot2.baseline]
+# The random-direction twin, defined per attempt (a signal on a coin the version doesn't hold): the mean of the long
+# and the short attempt at the same coin, hour, execution and costs. A maker attempt that doesn't fill counts 0. For
+# the taker versions this is volbot's twin (both attempts always fill); version - twin = half of (the outcome in the
+# predicted direction - the outcome in the other direction).
+twin = "0.5 x (long attempt + short attempt), same coin, hour, execution and costs; an unfilled maker attempt is 0"
+# Reported, not scored: the same coin, direction and execution at a random hour of the same UTC day, drawn once per
+# attempt with seed 0. xs versions: a random row hour of that coin on that day (volbot); mkt versions: a random hour
+# of that day at which the coin's signal inputs exist. An unfilled maker timing twin is 0.
+timing_twin = "same coin, direction and execution at a random hour of the same day (a row hour for xs versions), seed 0; reported only"
+
+[volbot2.rules]
+one_position = "each version holds at most one position per coin; a signal on a held coin is skipped and counted; an unfilled maker signal holds nothing"
+period_rule = "a trade belongs to the period of its decision hour; no entry whose exit would need a bar after the run's last loaded bar (counted)"
+order = "signals are taken in time order, then by coin column"
+
+[volbot2.periods]
+train_fit_only = ["2020-12-01", "2021-12-31"]
+train_read = ["2022-01-01", "2024-12-31"]          # reported as 2022-23 (walk-forward), 2024, and pooled
+seen = ["2025-01-01", "2026-10-31"]
+# All of 2020-11 .. 2024-12 is train: volbot chose its setting on 2024 and its checks on 2021-24 shaped this design,
+# so no train number is evidence. Only forward days can be.
+refits = "4 h, 12 h and 24 h models: cutoffs 2022-01-01, 2023-01-01, 2024-01-01 (train read); 2025-01-01, 2026-01-01 (seen read); each predicts its calendar year"
+
+[volbot2.gate]
+# Per version, point estimates, all must hold. A version that holds all three "clears costs on train". Stricter than
+# volbot's gate: net must be positive in 2022-23 too, because D_hold's gate pass came from 2024 alone.
+checks = [
+  "1. at least 30 trades in 2022-23 and at least 30 in 2024",
+  "2. mean net per trade > 0 in 2022-23 and in 2024, each on its own",
+  "3. 2022-24 pooled mean (version - twin) per attempt > 0",
+]
+reported_with_it = "whether the 2022-24 pooled net's 99.17% interval is above zero (clears costs with its interval)"
+no_gate_pass = "no forward run is proposed and the report says so; the owner may still ask for one, recorded as an amendment with their words"
+
+[volbot2.seen]
+# Run once after the train run, for all 6 versions whatever the gate says (the period is seen already, so a read
+# of every version is no less clean than a read of some, and it avoids choosing which to look at), through the
+# yearly refits above. Labelled "seen, not evidence"; it can't pass anything. If a version clears the gate and its
+# seen net or version - twin is at or below zero, that goes in the first line of the forward question.
+# Logged in out/volbot2_seen_runs.jsonl (started and finished); a second read needs --rerun "<reason>".
+status = "seen, not evidence"
+
+[volbot2.forward]
+# The stop rule (CRITERIA.md section 2) was reached on 29 Nov 2026 at 15:38 UTC: 5 finished tests without a pass.
+# So any forward run of these versions is a chart demo, not scored, unless the owner explicitly changes the stop rule
+# to score one. After the train results, the owner is asked which, for the versions that clear the gate; the answer
+# is recorded under [amendments] with their words and the first forward day (00:00 UTC of the day after the answer
+# at the earliest).
+default = "demo, not scored"
+# If the owner scores one: computed after the fact from the movers forward collector's daily files, the model fit at
+# the forward start on all rows from 2020-12-01 to the day before (purged) and refit on 2027-01-01; the last
+# decision is the last hour whose exit is inside the collector's data (it ends 26 Jan 2027: 4 h holds 19:00,
+# 12 h holds 11:00, 24 h holds 25 Jan 23:00 UTC); one scoring after the data and its funding are in, logged in
+# out/volbot2_forward_runs.jsonl and the ledger.
+scored_pass_bar = [
+  "1. Forward: mean net per trade > 0 and its interval above zero",
+  "2. Forward: mean (version - twin) per attempt has its interval above zero",
+  "3. Forward: net positive in the first half and in the second half of the forward days, each on its own",
+  "4. The gate passed",
+  "5. Forward: at least 30 trades",
+]
+scored_interval = "1 - 0.05 / k, k = the number of versions in the forward test, from a 3-day block bootstrap"
+scored_fail_if = "at least 30 forward trades and a forward mean net per trade at or below zero"
+scored_inconclusive = "anything else"
+
+[volbot2.scoring]
+unit = "net return per trade (per filled trade for the maker versions) in bp of the 1,000 USDT notional, after fees, slippage and funding"
+attempt_unit = "version - twin, and the maker versions' net per attempt, are per attempt (a filled or missed signal)"
+# Moving-block bootstrap over calendar days of sum / count (lmap.movers.score.block_bootstrap), 2000 reps, seed 0,
+# 7-day blocks. Six versions: 1 - 0.05 / 6 = 99.17% two-sided intervals (Bonferroni).
+bootstrap = "moving block over calendar days, 2000 reps, seed 0, 7 days"
+interval = 0.9916666666666667
+versions = 6
+mde = "MDE80 = (z(1 - 0.05/12) + z(0.80)) x bootstrap SE = 3.48 x SE"
+also_reported = [
+  "trades, attempts, missed maker fills (share filled, long and short), signals skipped because the coin was held, entries skipped at the period end",
+  "mean gross, fee, slippage, funding and net per trade; version - twin; the timing twin",
+  "win rate (net > 0) against its break-even |mean loss| / (mean win + |mean loss|); reported, never the bar",
+  "by year; by coin with the top-5 coins' share of the net; the top-5 trades' share; trades per day; long share",
+  "the cost sensitivities; the 12 h and 24 h models' correlation by year next to the 4 h model's",
+  "for the maker versions, D_hold's taker result on the same signals next to them (the execution's effect)",
+  "max drawdown of cumulative net in USDT (open positions not marked), reported only",
+  "the ledger total next to every result",
+]
+
+[volbot2.challenge]
+# Every pass goes through these, in this order, before anyone calls it an edge (a pass by luck
+# gets challenged and checked).
+steps = [
+  "1. The identical version (same commit, model schedule and rule) runs again on fresh data after the forward window, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free (ask the owner first).",
+  "3. The pre-registered robustness reads: each cost sensitivity, each half, each year, each coin, and the top-5 trades' share of the net.",
+  "4. No change after a pass: any tweak is a new version, counted in the ledger.",
+]
+
+[volbot2.power]
+# Pre-data guesses, assumptions only (D_hold's train counts and SE scaled; 3.48 x SE with six versions).
+#   xs_strong: about 20-60% of D_hold's 127,000 trades in 2022-24; MDE about 15-30 bp a trade (2022-24 pooled).
+#   xs_maker: D_hold's entries times a fill share of about 70-95%; MDE about 12-20 bp.
+#   xs_hold12, xs_hold24: one position per coin for 12 or 24 h, 2-5x the 4 h move's sd; MDE about 25-70 bp.
+#   mkt_taker, mkt_maker: unknown trade count (probably small, see the scale note); BTC/ETH 4 h sd about 80-150 bp;
+#   MDE about 15-60 bp if there are a few thousand trades, worse with fewer.
+# What is needed: about 19 bp of costs on the volatile coins at taker, about 11-13 bp with a maker entry; about 14 bp
+# on BTC and ETH at taker (the movers floor of 2 bp a side dominates), about 9 bp with a maker entry.
+guess_mde_bp = {xs_strong = [15, 30], xs_maker = [12, 20], xs_hold = [25, 70], mkt = [15, 60]}
+
+[volbot2.ledger]
+entries = "after the train run, one train-screen entry per version (tries 1 each, 6 in all) in research/ledger.toml with lmap.ledger.append; after the seen read, one entry with tries 0; the total is printed next to the result"
+
+[volbot2.limits]
+items = [
+  "maker fills: the fill test assumes the post-only order at the decision hour's open rested from that first trade on; a queue that the trade-through rule doesn't cover, cancels and latency aren't modelled",
+  "the tick is estimated from past prices, not read from the exchange; it is at least the finest tick in force over the 30 days, so the fill rule is at least as strict as one tick",
+  "1h bars: the order of prices inside the decision hour is unknown; it doesn't matter for a 60-minute window and an exit fixed at T + 4 h",
+  "slippage is the movers model, not measured; BTC and ETH pay its 2 bp floor a side, more than their real half-spread",
+  "fills at the open of the decision hour assume an order within a second of the bar close",
+  "halts and delistings exit at the last close before them; settlement prices aren't modelled",
+  "funding uses the last-trade price at the settlement hour, not the mark price; Vision funding gaps count as zero",
+  "no margin, liquidation, position limits or price bands; 1x notional with margin assumed sufficient",
+]
+
+[volbot2.disclosure]
+seen = """Before this file: volbot/README.md, volbot/preregistration.toml and volbot/report.md (D_hold and E_bracket
+train results 2022-24 and the seen read 2025 - Oct 2026, the cost sensitivities, the slices, the 2024 correlations by
+setting, quarter, slice, hour means and within the hour, the univariate correlations by year, the feature importances),
+research/all-trades-2026-11-29.md sections 8D and 8E, CRITERIA.md sections 2 and 13, research/ledger.toml, and the
+main session's brief with the numbers quoted in this file's header. The volbot trade files (out/volbot_*_trades_*.csv)
+and volbot/results_*.json were not opened. No data file was read for this study, and no volbot2 signal, trade, return
+or tick estimate exists."""
+design_origin = """The four ideas are the brief's. The choices inside them were set by this session from the brief and
+general knowledge, not from data: the mean over the hour's rows and its 2 s_c scale, the 10-row floor, the 2x
+multiple, the post-only order at the hour's open with a one-hour window and a one-tick trade-through, the 30-day tick
+estimate, taker exits, 12 h and 24 h holds with the model refit on those targets, keeping volbot's setting, rows,
+inputs and refit schedule, and the stricter gate. The ideas came after seeing volbot's train and seen results, which
+is why every train number is development and only forward days could be evidence."""
+
+[amendments]
+# None yet.

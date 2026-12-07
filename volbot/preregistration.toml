@@ -1,0 +1,278 @@
+# Volatile-coin learning bot (volbot, candidate D of research/all-trades-2026-11-29.md section 8, with E-b).
+# Pre-registration, written 29 Nov 2026 between about 14:15 and 14:45 UTC, before any code of this study existed
+# and before any feature, prediction, trade or return of this study was computed on real data. What had been seen
+# is listed in [volbot.disclosure].
+#
+# Why this study exists: after the all-trades analysis (no gross edge in any direction signal, costs ate every
+# short hold), the owner asked for a model that learns
+# to trade highly volatile coins and moments. The
+# goal: models that hold up in the long run,
+# with every pass by luck challenged and checked. Interpretation (this session's, stated to the owner): "learns"
+# is a supervised model refit on a fixed schedule, not a self-teaching agent; "coins" are the most volatile liquid
+# perps of each day, picked by a rule known in advance; "moments" are hours when any liquid perp turns volatile
+# or busy, so a coin like EVAA on its pump day is in the set even if it was quiet the week before.
+#
+# Honest odds, stated before any number: the two closest studies, top movers (24 h holds of the biggest movers) and
+# trend + ML (weekly, top 50), found no edge after costs, and a 4 h hold on these coins pays about 20-60 bp of costs
+# a trade. The likely verdict is fail or inconclusive.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report (volbot/report.md) and in the
+# project ledger (research/ledger.toml).
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[volbot.user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens volbot/report.md and in the first screen sees, for each of the 2 versions, the net per trade after fees, slippage and funding in the 2022-23 walk-forward and in 2024, next to the random-direction twin, the win rate against its break-even, and in one line whether a forward run is proposed.",
+  "2. A reader checks that nothing was tuned on data the model was scored on: this file's commit is older than every result file, the model setting was chosen on 2024 by the rule written here, 2025-26 is labelled seen, and the forward window starts only after the owner's yes.",
+  "3. A later Claude session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_volbot.py` with no network and no real data, and the synthetic tests show no lookahead, the costs and funding sign, the bracket's gap and two-sided rules, and that a planted signal is found and no signal is not.",
+  "4. After 26 Jan 2027, a session runs the forward score and gets a pass, fail or inconclusive per version, with the ledger total next to it and, after a pass, the four challenges still to run.",
+]
+
+[volbot]
+venue = "Binance USD-M USDT-margined perpetuals, taker (market) fills"
+notional_usdt = 1000             # per trade, as the paper loop and the movers study; no compounding
+timezone = "UTC for every clock time below"
+decision_time = "every hour on the hour, from 1h bars that closed at or before it"
+fill = "the open of the 1h bar starting at the decision hour T (the movers rule)"
+# Index convention (the movers panel): row h is the 1h bar that starts at t0 + h hours. A decision at hour T reads
+# only rows < T (bars that closed at or before T) and funding settled strictly before T.
+
+[volbot.data]
+# Already on disk; no download. The movers download (CRITERIA.md section 9): Binance Vision monthly 1h klines and
+# fundingRate files for the 676 symbols of movers/universe.json, 2020-11 .. 2026-10, each zip checked against its
+# .CHECKSUM, read in memory, never extracted. Survivorship-free: the 161 delisted symbols are included.
+# The forward days come from the movers forward collector's daily 1h klines (data/raw/movers_fwd_k1h, from
+# 1 Nov 2026, the scheduled task lmap-movers-forward) and its funding files; nothing new is collected for volbot
+# except the REST funding fill at scoring time ([volbot.forward]).
+loader = "a copy of lmap.movers.data's per-symbol reader that also keeps taker_buy_quote_volume; same files, same rules (zero-trade rows are missing, off-grid and duplicate rows dropped); a run never loads a bar or funding after its period's last day"
+symbols_file = "movers/universe.json"
+grid_start = "2020-11-01"
+
+[volbot.universe]
+# Two parts, both from bars closed before the decision; a coin may be in both.
+# Liquid: all must hold at T
+#   1. in movers/universe.json (forward: the movers forward collector's universe, which adds coin perps listed later);
+#   2. at least 680 of the 720 1h bars in [T - 720 h, T) exist: about 30 days listed, and no long halt;
+#   3. V7 = mean daily quote volume over [T - 168 h, T) (as the movers V7) >= 20,000,000 USDT;
+#   4. not stable by price (the movers band: not every close in [T - 168 h, T) within 0.98 .. 1.02);
+#   5. the bar ending at T (row T - 1) exists.
+min_bars_30d = 680
+min_v7_usdt = 20000000
+# sigma_h, the coin's hourly volatility: sqrt(mean of r^2) over the 1h log returns r = ln(C_h / C_(h-1)) in
+# [T - 168 h, T) whose two bars exist, needing at least 150 of them.
+sigma_h = "sqrt(mean(ln(C_h/C_(h-1))^2)) over the last 168 1h returns, at least 150"
+# The volatile coins: once a day at 00:00 UTC, the 20 liquid coins with the highest sigma_h (ties by name). They
+# stay in the set for the 24 decision hours of that day if they stay liquid at each hour.
+top_volatile = 20
+# The moments: at any hour T, a liquid coin is in a moment if either holds:
+#   rv4 >= 2 x sigma_h, rv4 = sqrt(mean of r^2) over the 4 1h returns ending at T (at least 3 present), or
+#   the quote volume of the bar ending at T >= 4 x its mean hourly quote volume over [T - 168 h, T).
+moment_vol_ratio = 2.0
+moment_volume_ratio = 4.0
+rows = "a (T, coin) row exists when the coin is liquid at T and is a top-20 volatile coin of T's day or in a moment at T"
+
+[volbot.features]
+# 21 inputs per row, all from rows < T and funding settled before T. r_k = ln(C[T-1] / C[T-1-k]); s = sigma_h.
+list = [
+  "r1 / s", "r4 / (2 s)", "r24 / (sqrt(24) s)", "r72 / (sqrt(72) s)",
+  "ln(s)", "rv4 / s", "rv24 / s",
+  "ln(quote volume of the last bar / mean hourly quote volume over 168 h)", "ln(quote volume of the last 4 bars / (4 x that mean))",
+  "taker-buy share of the last bar's quote volume - 0.5", "taker-buy share of the last 4 bars - 0.5",
+  "last settled funding rate (bp)", "last minus the previous settled rate (bp)",
+  "ln(C[T-1] / highest high over 168 h) / s", "ln(C[T-1] / lowest low over 168 h) / s",
+  "BTC r1 / BTC s", "BTC r4 / (2 BTC s)",
+  "hour of day of T (0-23)", "in a moment (0/1)", "in the day's top 20 (0/1)", "ln(V7)",
+]
+# A missing input is NaN; the model gives it a bin of its own (trendml's GBT rule).
+
+[volbot.model]
+# The house gradient-boosted trees, imported unchanged from lmap.trendml.gbt (numpy, squared loss, histogram splits).
+# Target: the next 4 h return of a long, after funding, scaled by the coin's volatility and clipped:
+#   y = ln(O[T+4] / O[T]) - sum of the funding rates settled in (T, T + 4 h];  z = clip(y / (2 s), -5, 5).
+# A row without O[T+4] has no target and is not used for fitting or for the selection correlation.
+# Prediction in return terms: m = z_hat x 2 s.
+target = "z = clip((ln(O[T+4]/O[T]) - funding in (T, T+4h]) / (2 sigma_h), -5, 5)"
+fixed = {learning_rate = 0.05, subsample = 0.5, min_leaf = 2000, n_bins = 32, seed = 0}
+# min_leaf is 2000 instead of trendml's 500 because this study has about 100 times more rows; fixed here, not on data.
+grid = [{max_depth = 2, n_trees = 100}, {max_depth = 2, n_trees = 300}, {max_depth = 3, n_trees = 100}, {max_depth = 3, n_trees = 300}]
+# Refits (walk-forward, expanding window from 1 Dec 2020, purged: a row at T enters a fit with cutoff X only if
+# T + 24 h <= X). A model fit with cutoff 1 Jan of year Y predicts every row of year Y.
+#   cutoff 2022-01-01 -> 2022, cutoff 2023-01-01 -> 2023 (train walk-forward)
+#   cutoff 2024-01-01 -> 2024 (validation: selection and gate)
+#   cutoff 2025-01-01 -> 2025, cutoff 2026-01-01 -> Jan-Oct 2026 (the seen-period read, [volbot.seen])
+#   forward: cutoff = 00:00 of the forward's first day, and a refit at 2027-01-01 (the yearly schedule)
+first_sample = "2020-12-01"
+purge_hours = 24
+# Selection: the grid entry with the highest pooled Pearson correlation of z_hat with z over the 2024 rows; ties
+# (and NaN) go to the earlier, smaller entry. Chosen once, for both versions; never changed after.
+selection = "highest 2024 correlation(z_hat, z), ties to the smaller model"
+
+[volbot.trading]
+# The bot trades a row when the predicted move beats the cost of the round trip:
+#   long if m > c, short if -m > c, nothing otherwise;  c = 2 x taker_fee + 2 x s_slip (below).
+# Funding is in the target, so it is in m and not in c.
+rule = "trade when |m| > 2 fee + 2 slippage, in the sign of m"
+one_position = "each version holds at most one position per coin; a signal on a coin it already holds is skipped and counted"
+period_rule = "a trade belongs to the period of its decision hour; no entry whose exit would need a bar after the period's last loaded bar, except E-b, which exits a still-open position at the close of the last loaded bar (flagged period_end)"
+
+[volbot.versions.D_hold]
+# Two versions, the same model and entries, each with its own book and position state. Each is counted as its own
+# version in the ledger; both share one forward test toward the stop rule.
+idea = "the predicted 4 h move, held 4 h"
+exit = "time exit at the open of the bar starting at T + 4 h; if that bar is missing, the close of the last existing bar in [T, T + 4 h) (gap exit)"
+
+[volbot.versions.E_bracket]
+idea = "E-b of the all-trades report: the same entries with an 85/15 win-rate bracket in place of the 4 h hold"
+# Levels from the fill pe, scaled to the coin's volatility relative to BTC at T: k = s_coin / s_BTC (both sigma_h).
+# Long: take profit at pe x (1 + 0.0030 k), stop at pe x (1 - 0.0170 k); short mirrored. On a driftless walk the
+# target is reached first about 85% of the time; after costs the break-even win rate is about 88-91%.
+take_profit_btc = 0.0030
+stop_btc = 0.0170
+scale = "k = sigma_h(coin) / sigma_h(BTCUSDT) at T; NaN BTC sigma -> k = 1"
+# Checked on every existing bar from the entry bar on. Both levels touched in one bar: the stop counts (counted and
+# reported). A bar after the entry bar that opens beyond a level exits at that open (a gap fill, both ways).
+# Safety bound: a position still open 168 h after entry exits at the open of the bar starting at T + 168 h
+# (flagged time; a driftless walk reaches a level in about 1.4 h on average, so it should be rare). A coin that
+# stops trading exits at the close of its last existing bar (flagged gap).
+fills = "stop first on two-sided bars; gap fills at the bar open; 168 h safety bound; last close on a delisting"
+
+[volbot.costs]
+taker_fee = 0.0005               # per side on the fill notional, VIP0 (as every study here)
+# The movers slippage model per side, at T: s_slip = 0.0002 + sigma24 x sqrt(1000 / V7), sigma24 = the movers
+# 24 h volatility (sqrt(24 / n x sum of r^2) over the last 24 1h returns). Entry pe = O[T] x (1 + d s_slip), exit
+# px = raw exit x (1 - d s_slip).
+slippage = "s = 0.0002 + sigma24 x sqrt(1000 / V7), both sides"
+funding = "every settlement F in (T, x_ref] from the files, P&L = -d x rate x Q x P_F (lmap.movers.engine)"
+sensitivity = ["slippage x 0", "slippage x 0.5", "slippage x 2", "taker_fee = 0.0004"]
+# The sensitivities rerun the books with the same model and the same trade rule c (so the entries don't change).
+
+[volbot.baseline]
+twin = "random direction: the mean of the long and the short version of the same trade (same coin, entry, exit rule and costs)"
+# Reported, not scored: the same coin, direction and exit rule at a random hour of the same UTC day at which the
+# coin was a row, drawn once per trade with seed 0 (the timing part).
+timing_twin = "same coin, direction and exit rule at a random row hour of the same day, seed 0; reported only"
+
+[volbot.periods]
+train_fit_only = ["2020-12-01", "2021-12-31"]
+train_walk_forward = ["2022-01-01", "2023-12-31"]
+validation = ["2024-01-01", "2024-12-31"]
+seen = ["2025-01-01", "2026-10-31"]
+# The train run loads no bar or funding after 2024-12-31 23:59:59 UTC.
+train_use = "fitting, the 2022-23 walk-forward read, code checks; 2024 picks the setting and applies the gate"
+
+[volbot.gate]
+# Before any forward proposal, per version, with the chosen setting (point estimates):
+#   1. at least 30 trades in 2024;  2. 2024 mean net per trade > 0;
+#   3. 2022-2024 pooled mean (net - random-direction twin) per trade > 0.
+# A version that misses the gate gets no forward run; the report says so. The owner may still ask for one, which
+# would be recorded as an amendment with their words.
+checks = ["at least 30 trades in 2024", "2024 mean net per trade > 0", "2022-2024 mean (net - twin) per trade > 0"]
+
+[volbot.seen]
+# Seen-period read: 2025-01-01 .. 2026-10-31, through the walk-forward schedule above, run once after the train
+# run and only if at least one version passes the gate. The all-trades analysis made this period seen, so the
+# read is labelled "seen, not evidence" and cannot pass anything. It is reported beside the forward proposal, and a
+# rule - twin at or below zero there is stated in the proposal's first line. Logged in out/volbot_seen_runs.jsonl.
+status = "seen, not evidence"
+
+[volbot.forward]
+# The verdict. It starts only after the owner's explicit yes, recorded as an amendment with their words and the
+# first forward day (00:00 UTC of the day after the yes at the earliest). Computed after the fact from the movers
+# forward collector's daily files; no live process, no VPS change. It is the 5th test toward the stop rule
+# (CRITERIA.md section 2): one test for both versions.
+first_day = "set by the amendment that records the owner's yes"
+last_decision = "2027-01-26 19:00 UTC (the collector's data end is 26 Jan 2027; every 4 h exit is inside it)"
+model = "the chosen setting, fit at the forward start on all rows from 2020-12-01 to the day before (purged), refit at 2027-01-01 on all rows before it"
+funding_fill = "January 2027 funding from Binance's public REST fundingRate for the traded coins only, if Vision's monthly file isn't out at scoring"
+scoring = "once, after the data through 26 Jan 2027 and its funding are in; logged in out/volbot_forward_runs.jsonl"
+
+[volbot.scoring]
+unit = "net return per trade in bp of the 1,000 USDT notional, after fees, slippage and funding"
+# Moving-block bootstrap over calendar days of sum(net) / trades (lmap.movers.score.block_bootstrap), 2000 reps,
+# seed 0; 7-day blocks for the backtest reads, 3-day blocks for the forward (about 57 days).
+bootstrap = "moving block over calendar days, 2000 reps, seed 0; 7 days (backtest), 3 days (forward)"
+# Two versions, one test: 1 - 0.05 / 2 = 97.5% intervals (Bonferroni).
+interval = 0.975
+mde = "MDE80 = (z(1 - 0.05/4) + z(0.80)) x bootstrap SE = 3.08 x SE"
+also_reported = [
+  "trades, skipped signals (coin already held), long and short shares, trades per day, peak open positions",
+  "mean gross, fee, slippage, funding and net per trade; rule - twin; the timing twin",
+  "win rate (net > 0) against the break-even |mean loss| / (mean win + |mean loss|); E-b: take-profit share, two-sided bars, gap-fill share of the loss, worst losing streak",
+  "moment rows and top-20 rows on their own; by year; by coin with the top-5 coins' share of the net; the top-5 trades' share",
+  "the cost sensitivities; the 2024 correlation of every grid entry; feature importances of each fit",
+  "max drawdown of cumulative net in USDT (open positions not marked), reported only",
+  "the ledger total next to every result",
+]
+
+[volbot.pass_bar]
+# The house bar (CRITERIA.md sections 9-12) on the forward days, per version.
+pass_if_all = [
+  "1. Forward: mean net per trade > 0 and its 97.5% interval is above zero",
+  "2. Forward: mean (version - random-direction twin) per trade has its 97.5% interval above zero",
+  "3. Forward: net is positive in the first half and in the second half of the forward days, each on its own",
+  "4. The gate passed",
+  "5. Forward: at least 30 trades",
+]
+fail_if = "at least 30 forward trades and a forward mean net per trade at or below zero"
+inconclusive = "anything else"
+
+[volbot.challenge]
+# Every pass goes through these, in this order, before anyone calls it an edge (a pass by luck
+# gets challenged and checked; research/all-trades-2026-11-29.md section 8).
+steps = [
+  "1. The identical version (same commit, model schedule and rule) runs again on fresh data after the forward window, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free.",
+  "3. The pre-registered robustness reads: each cost sensitivity, each half, each coin, and the top-5 trades' share of the net.",
+  "4. No change after a pass: any tweak is a new version, counted in the ledger.",
+]
+
+[volbot.power]
+# Pre-data guess, assumptions only. A 4 h return on these coins: sd about 300-600 bp. Rows trade when |m| beats
+# about 20-60 bp of costs; guess 10-40 trades a day, design effect about 3 (coins move together).
+#   2022-23 walk-forward (about 730 days, about 7,000-30,000 trades): MDE80 about 20-50 bp a trade.
+#   2024 (about 365 days): about 30-70 bp.  Forward (about 57 days, about 600-2,300 trades): about 60-150 bp.
+# So the forward run can only confirm a large edge; a real 15-30 bp edge would end inconclusive.
+guess_mde_bp = {walk_forward = [20, 50], validation = [30, 70], forward = [60, 150]}
+
+[volbot.limits]
+items = [
+  "1h bars: the order of high and low inside a bar is unknown; the bracket counts the stop first on two-sided bars",
+  "slippage is the movers model, not measured; a volatile coin in a moment may cost more",
+  "fills at the open of the decision hour assume the order goes out within a second of the bar close",
+  "halts and delistings exit at the last close before them; settlement prices aren't modelled",
+  "funding uses the last-trade price at the settlement hour, not the mark price; Vision funding gaps count as zero",
+  "no margin, liquidation, position limits or price bands; 1x notional with margin assumed sufficient",
+  "one model for all coins; no per-coin model, no order book, no liquidation feed (Vision has none for these coins)",
+  "the forward is computed after the fact from Vision daily files, not traded live; latency and outages aren't in it",
+]
+
+[volbot.disclosure]
+seen = """Before this file: the all-trades analysis of 29 Nov 2026 (research/all-trades-2026-11-29.md, commits a0cd05d,
+68f02fa, 3bd4d61), which read the committed results of every study here, including the movers and trend + ML test
+periods (2025-26) and the live R1-R5 paper trades. R5's trades on EVAAUSDT (seconds-long fades of liquidation
+bursts, 27-29 Nov) and the owner's screenshots of the EVAA chart page (29 Nov, EVAA about +34% that day). Nothing in
+the movers panel was read for this study: no feature, universe count, prediction, trade or return of volbot exists.
+The movers and trend + ML code (loader, engine, GBT) was read for reuse."""
+design_origin = """The design is candidate D and exit E-b of the all-trades report, section 8, written before any volbot
+number. The thresholds (top 20, 20M USDT, 30 days, 2 x volatility, 4 x volume, 4 h, the 0.30% / 1.70% bracket, the
+grid, min_leaf) were set by this session from the owner's words and general knowledge, not from data. The idea came
+after seeing EVAA's pump and R5's losses; that is why 2025-26 counts as seen and only forward days can pass."""
+
+[amendments]
+# None yet.
+# 1. 29 Nov 2026, about 15:50 UTC, before any volbot number of a forward day was computed: the forward run is a
+#    demo by the owner's choice, not a test. The owner asked, about 15:36 UTC, to have it built sooner and shown on
+#    the live chart, and answered the question about the stop rule: a demo on the chart, not scored. The stop rule was reached at 15:38 UTC (R1's S2 stopped; CRITERIA.md amendment of then).
+#    - D_hold runs forward on the live chart from 2026-11-30, labelled "Demo, not scored" (E_bracket too, if shown,
+#      with the same label). The model, rows, trade rule and costs are the ones registered above.
+#    - [volbot.forward] scoring, [volbot.pass_bar] and the five forward checks don't apply: no pass, fail or
+#      inconclusive. It counts neither as a test nor toward the stop rule, isn't registered with lmap paper-register
+#      as a scored run, and gets no forward entry in research/ledger.toml (a demo has no pass chance).
+#    - How the demo runs (daily from the movers forward files or hourly from public REST klines) is recorded by
+#      the session that builds it. A scored forward test would need a new registration, after the return to research.
+forward_status = "demo, not scored"

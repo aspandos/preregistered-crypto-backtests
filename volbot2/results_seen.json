@@ -1,0 +1,2656 @@
+{
+ "label": "seen, not evidence",
+ "registered_in": "9583aeb",
+ "run": {
+  "utc": "2026-11-29T17:05:49Z",
+  "event": "started",
+  "git_head": "4842a87",
+  "dirty": false,
+  "rerun_reason": null,
+  "seconds": 1164
+ },
+ "model": "d3_t300",
+ "corr": {
+  "4": {
+   "2025": 0.0643373084712555,
+   "2026": 0.021177147856691794
+  },
+  "12": {
+   "2025": 0.1088321282397788,
+   "2026": 0.023941126152369274
+  },
+  "24": {
+   "2025": 0.0785967189133601,
+   "2026": 0.03311810236085073
+  }
+ },
+ "fits": {
+  "4": [
+   {
+    "cutoff_T": 36528,
+    "fit_rows": 881636,
+    "predict_rows": 228489,
+    "fit_pred_sd": 0.11856574940831724,
+    "importances": {
+     "r1": 0.026042756485809185,
+     "r4": 0.03328458908811553,
+     "r24": 0.06898992436359173,
+     "r72": 0.06743453769557427,
+     "log_sigma": 0.0641618681898716,
+     "rv4": 0.03395137295587725,
+     "rv24": 0.06556848002342498,
+     "vsurge1": 0.021612675195762487,
+     "vsurge4": 0.025090152645427497,
+     "tb1": 0.0047510105637998895,
+     "tb4": 0.017193113427912677,
+     "fund_last_bp": 0.022490503269713663,
+     "fund_change_bp": 0.00913733608361244,
+     "dist_hi7": 0.012078848257191122,
+     "dist_lo7": 0.041630208320247074,
+     "btc_r1": 0.11679652521379459,
+     "btc_r4": 0.12822272731257106,
+     "hour": 0.21024998979434537,
+     "moment": 0.00012209157083654557,
+     "top20": 0.023056304146285907,
+     "log_v7": 0.008134985396235197
+    }
+   },
+   {
+    "cutoff_T": 45288,
+    "fit_rows": 1110049,
+    "predict_rows": 178213,
+    "fit_pred_sd": 0.11370039992980306,
+    "importances": {
+     "r1": 0.02789024556426152,
+     "r4": 0.03569566363715369,
+     "r24": 0.07063029824514355,
+     "r72": 0.06150650960674555,
+     "log_sigma": 0.12334168346460278,
+     "rv4": 0.02895899035087734,
+     "rv24": 0.034046829419132105,
+     "vsurge1": 0.023473966801435805,
+     "vsurge4": 0.025829665744160835,
+     "tb1": 0.003945372590990323,
+     "tb4": 0.01402120806925845,
+     "fund_last_bp": 0.020059075390370495,
+     "fund_change_bp": 0.008327559280491914,
+     "dist_hi7": 0.017739115269744907,
+     "dist_lo7": 0.04013834854659628,
+     "btc_r1": 0.06898990611047646,
+     "btc_r4": 0.1887469164584647,
+     "hour": 0.18510136774030236,
+     "moment": 0.0006560077544914395,
+     "top20": 0.010732923482141289,
+     "log_v7": 0.010168346473157945
+    }
+   }
+  ],
+  "12": [
+   {
+    "cutoff_T": 36528,
+    "fit_rows": 881255,
+    "predict_rows": 228489,
+    "fit_pred_sd": 0.11955387882861612,
+    "importances": {
+     "r1": 0.0167668303341987,
+     "r4": 0.04546914636376105,
+     "r24": 0.08314359850709231,
+     "r72": 0.07635815571775331,
+     "log_sigma": 0.11324074396533977,
+     "rv4": 0.05237959718412123,
+     "rv24": 0.045568733881705493,
+     "vsurge1": 0.028105019427802087,
+     "vsurge4": 0.036547475695359884,
+     "tb1": 0.0008307845287804525,
+     "tb4": 0.026077784450079793,
+     "fund_last_bp": 0.053143964563741417,
+     "fund_change_bp": 0.019960241220663894,
+     "dist_hi7": 0.032741197668255326,
+     "dist_lo7": 0.05141142871005312,
+     "btc_r1": 0.06690173839574043,
+     "btc_r4": 0.09328911109635898,
+     "hour": 0.10873961685769538,
+     "moment": 0.0021024489368224905,
+     "top20": 0.028837023805869725,
+     "log_v7": 0.018385358688805337
+    }
+   },
+   {
+    "cutoff_T": 45288,
+    "fit_rows": 1109498,
+    "predict_rows": 178213,
+    "fit_pred_sd": 0.12118046922493059,
+    "importances": {
+     "r1": 0.011443348291363363,
+     "r4": 0.04750441877363762,
+     "r24": 0.07224958518785143,
+     "r72": 0.0758928474250807,
+     "log_sigma": 0.13477078753691926,
+     "rv4": 0.034700367256885176,
+     "rv24": 0.06066592860118971,
+     "vsurge1": 0.02164069638171663,
+     "vsurge4": 0.0284129144208778,
+     "tb1": 0.0021935083091273416,
+     "tb4": 0.01931760077656172,
+     "fund_last_bp": 0.03372629254720483,
+     "fund_change_bp": 0.014076068713972536,
+     "dist_hi7": 0.034106308179468886,
+     "dist_lo7": 0.05280327231365429,
+     "btc_r1": 0.035226081573306825,
+     "btc_r4": 0.13521793034342117,
+     "hour": 0.14072448018090136,
+     "moment": 0.0013312794040399789,
+     "top20": 0.028727234710866734,
+     "log_v7": 0.015269049071952574
+    }
+   }
+  ],
+  "24": [
+   {
+    "cutoff_T": 36528,
+    "fit_rows": 880798,
+    "predict_rows": 228489,
+    "fit_pred_sd": 0.12096657667630221,
+    "importances": {
+     "r1": 0.009466821495787885,
+     "r4": 0.024531093351682267,
+     "r24": 0.09214916287515337,
+     "r72": 0.09682112378343997,
+     "log_sigma": 0.1390642158534113,
+     "rv4": 0.03682354653002346,
+     "rv24": 0.04167800862055521,
+     "vsurge1": 0.013545371087196946,
+     "vsurge4": 0.04830079880587246,
+     "tb1": 0.0015989882273760513,
+     "tb4": 0.03625866642453507,
+     "fund_last_bp": 0.06586818377526237,
+     "fund_change_bp": 0.012926747351131003,
+     "dist_hi7": 0.05476386356218209,
+     "dist_lo7": 0.04399495859221057,
+     "btc_r1": 0.04125060835125519,
+     "btc_r4": 0.10264347016868579,
+     "hour": 0.09168990807721182,
+     "moment": 0.0005216121145441553,
+     "top20": 0.01869883452783992,
+     "log_v7": 0.027404016424643025
+    }
+   },
+   {
+    "cutoff_T": 45288,
+    "fit_rows": 1108770,
+    "predict_rows": 178213,
+    "fit_pred_sd": 0.11678461841970042,
+    "importances": {
+     "r1": 0.008339977034948926,
+     "r4": 0.022972300757841953,
+     "r24": 0.09034600460288486,
+     "r72": 0.09705051528666787,
+     "log_sigma": 0.14927726435482946,
+     "rv4": 0.031191513574647934,
+     "rv24": 0.026460696858510015,
+     "vsurge1": 0.012010562185205942,
+     "vsurge4": 0.041504569881735454,
+     "tb1": 0.0015066164754997111,
+     "tb4": 0.028203855654775904,
+     "fund_last_bp": 0.07056672017805837,
+     "fund_change_bp": 0.010550204058217147,
+     "dist_hi7": 0.04839581758523512,
+     "dist_lo7": 0.043432874735327046,
+     "btc_r1": 0.03618801740437105,
+     "btc_r4": 0.13333689516207928,
+     "hour": 0.1038522165799278,
+     "moment": 0.0011300620714266166,
+     "top20": 0.021390241536359225,
+     "log_v7": 0.022293074021450296
+    }
+   }
+  ]
+ },
+ "rows": 406702,
+ "market": {
+  "hours": 16056,
+  "hours_with_zbar": 16056,
+  "rows_per_hour_median": 23.0,
+  "candidates": 32112,
+  "signals": 882,
+  "long": 466,
+  "short": 416,
+  "zbar_sd": 0.04925043085182979
+ },
+ "signals": {
+  "strong": {
+   "long": 34152,
+   "short": 58863
+  },
+  "dhold": {
+   "long": 76746,
+   "short": 129370
+  },
+  "h12": {
+   "long": 108829,
+   "short": 180536
+  },
+  "h24": {
+   "long": 125861,
+   "short": 198335
+  },
+  "mkt": {
+   "long": 466,
+   "short": 416
+  }
+ },
+ "versions": {
+  "mkt_taker": {
+   "signal": "mkt",
+   "execution": "taker",
+   "hold_h": 4,
+   "counts": {
+    "signals": 882,
+    "skipped_held": 374,
+    "skipped_entry_missing": 0,
+    "skipped_period_end": 0,
+    "attempts": 508,
+    "filled": 508,
+    "missed": 0
+   },
+   "y2025": {
+    "attempts": 414,
+    "trades": 414,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.5555555555555556,
+    "mean_minus_twin_bp": 27.281307914170434,
+    "ci_minus_twin_bp": [
+     -2.4817044366273433,
+     59.7936269844098
+    ],
+    "mean_twin_bp": -14.23549417915827,
+    "mean_outcome_per_attempt_bp": 13.045813735012159,
+    "ci_outcome_per_attempt_bp": [
+     -16.69278877939612,
+     45.54260697756887
+    ],
+    "mean_timing_twin_bp": -21.50229216431522,
+    "days": 365,
+    "trades_per_day": 1.1342465753424658,
+    "mean_net_bp": 13.045813735012159,
+    "ci_net_bp": [
+     -16.69278877939612,
+     45.54260697756887
+    ],
+    "se_boot_bp": 11.797530078867545,
+    "mde80_bp": 41.053971357723114,
+    "mean_gross_bp": 27.362793958623342,
+    "mean_fee_bp": 10.004684205912257,
+    "mean_slip_bp": 4.2304959510606945,
+    "mean_fund_bp": -0.08180006663823293,
+    "mean_cost_bp": 14.235180156972952,
+    "net_usdt": 540.0966886295033,
+    "win_rate": 0.5314009661835749,
+    "break_even_win_rate": 0.4832802371858325,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 8,
+    "max_drawdown_usdt": 307.2659512821112,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "ETHUSDT": 353.54245839691123,
+     "BTCUSDT": 186.55423023259212
+    },
+    "top5_coins_net_usdt": 540.0966886295033,
+    "worst5_coins": {
+     "ETHUSDT": 353.54245839691123,
+     "BTCUSDT": 186.55423023259212
+    },
+    "top5_trades_net_usdt": 371.001208682089,
+    "by_year": {
+     "2025": {
+      "attempts": 414,
+      "trades": 414,
+      "mean_minus_twin_bp": 27.281307914170434,
+      "mean_net_bp": 13.045813735012159,
+      "mean_gross_bp": 27.362793958623342,
+      "mean_cost_bp": 14.235180156972952,
+      "net_usdt": 540.0966886295033,
+      "win_rate": 0.5314009661835749
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 79,
+      "trades": 79,
+      "mean_minus_twin_bp": 37.82088256078312,
+      "mean_net_bp": 23.61445952311292,
+      "mean_gross_bp": 37.999480526046334,
+      "mean_cost_bp": 14.20515002045469,
+      "net_usdt": 186.55423023259206,
+      "win_rate": 0.5822784810126582
+     },
+     "ETHUSDT": {
+      "attempts": 335,
+      "trades": 335,
+      "mean_minus_twin_bp": 24.79585598258117,
+      "mean_net_bp": 10.55350622080332,
+      "mean_gross_bp": 24.854441006902697,
+      "mean_cost_bp": 14.242261890659348,
+      "net_usdt": 353.54245839691123,
+      "win_rate": 0.5194029850746269
+     }
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 94,
+    "trades": 94,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.4787234042553192,
+    "mean_minus_twin_bp": -0.4791569361393364,
+    "ci_minus_twin_bp": [
+     -46.74991739245759,
+     63.700208278185194
+    ],
+    "mean_twin_bp": -14.244383726399938,
+    "mean_outcome_per_attempt_bp": -14.723540662539278,
+    "ci_outcome_per_attempt_bp": [
+     -60.98967169298844,
+     49.45105471428489
+    ],
+    "mean_timing_twin_bp": 9.592598966587866,
+    "days": 304,
+    "trades_per_day": 0.3092105263157895,
+    "mean_net_bp": -14.723540662539278,
+    "ci_net_bp": [
+     -60.98967169298844,
+     49.45105471428489
+    ],
+    "se_boot_bp": 21.832091287084484,
+    "mde80_bp": 75.97302523387155,
+    "mean_gross_bp": -0.4213343643908439,
+    "mean_fee_bp": 10.006035530562666,
+    "mean_slip_bp": 4.238438401826848,
+    "mean_fund_bp": -0.057732365758917235,
+    "mean_cost_bp": 14.244473932389518,
+    "net_usdt": -138.40128222786922,
+    "win_rate": 0.35106382978723405,
+    "break_even_win_rate": 0.3986377715666633,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 10,
+    "max_drawdown_usdt": 255.9308974417238,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "BTCUSDT": 19.511175200982724,
+     "ETHUSDT": -157.9124574288519
+    },
+    "top5_coins_net_usdt": -138.40128222786916,
+    "worst5_coins": {
+     "BTCUSDT": 19.511175200982724,
+     "ETHUSDT": -157.9124574288519
+    },
+    "top5_trades_net_usdt": 262.5376084725308,
+    "by_year": {
+     "2026": {
+      "attempts": 94,
+      "trades": 94,
+      "mean_minus_twin_bp": -0.4791569361393364,
+      "mean_net_bp": -14.723540662539278,
+      "mean_gross_bp": -0.4213343643908439,
+      "mean_cost_bp": 14.244473932389518,
+      "net_usdt": -138.40128222786922,
+      "win_rate": 0.35106382978723405
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 28,
+      "trades": 28,
+      "mean_minus_twin_bp": 21.141009633078756,
+      "mean_net_bp": 6.96827685749383,
+      "mean_gross_bp": 21.24278134774643,
+      "mean_cost_bp": 14.172288474564342,
+      "net_usdt": 19.511175200982724,
+      "win_rate": 0.39285714285714285
+     },
+     "ETHUSDT": {
+      "attempts": 66,
+      "trades": 66,
+      "mean_minus_twin_bp": -9.651348813989427,
+      "mean_net_bp": -23.926129913462418,
+      "mean_gross_bp": -9.612171333176354,
+      "mean_cost_bp": 14.275098066012315,
+      "net_usdt": -157.91245742885195,
+      "win_rate": 0.3333333333333333
+     }
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 508,
+    "trades": 508,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.5413385826771654,
+    "mean_minus_twin_bp": 22.144528985176105,
+    "ci_minus_twin_bp": [
+     -5.905898532447956,
+     52.07839117161223
+    ],
+    "mean_twin_bp": -14.237139095380158,
+    "mean_outcome_per_attempt_bp": 7.907389889795947,
+    "ci_outcome_per_attempt_bp": [
+     -20.14598972834991,
+     37.8286089012896
+    ],
+    "mean_timing_twin_bp": -15.748513096785913,
+    "days": 669,
+    "trades_per_day": 0.7593423019431988,
+    "mean_net_bp": 7.907389889795947,
+    "ci_net_bp": [
+     -20.14598972834991,
+     37.8286089012896
+    ],
+    "se_boot_bp": 11.239128705411535,
+    "mde80_bp": 39.11080241992653,
+    "mean_gross_bp": 22.221636355545918,
+    "mean_fee_bp": 10.00493425417434,
+    "mean_slip_bp": 4.231965617147345,
+    "mean_fund_bp": -0.07734659442828082,
+    "mean_cost_bp": 14.236899871321684,
+    "net_usdt": 401.69540640163416,
+    "win_rate": 0.49803149606299213,
+    "break_even_win_rate": 0.4693066381943692,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 10,
+    "max_drawdown_usdt": 327.59813758359866,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "BTCUSDT": 206.06540543357485,
+     "ETHUSDT": 195.63000096805933
+    },
+    "top5_coins_net_usdt": 401.69540640163416,
+    "worst5_coins": {
+     "BTCUSDT": 206.06540543357485,
+     "ETHUSDT": 195.63000096805933
+    },
+    "top5_trades_net_usdt": 399.1488770336632,
+    "by_year": {
+     "2025": {
+      "attempts": 414,
+      "trades": 414,
+      "mean_minus_twin_bp": 27.281307914170434,
+      "mean_net_bp": 13.045813735012159,
+      "mean_gross_bp": 27.362793958623342,
+      "mean_cost_bp": 14.235180156972952,
+      "net_usdt": 540.0966886295033,
+      "win_rate": 0.5314009661835749
+     },
+     "2026": {
+      "attempts": 94,
+      "trades": 94,
+      "mean_minus_twin_bp": -0.4791569361393364,
+      "mean_net_bp": -14.723540662539278,
+      "mean_gross_bp": -0.4213343643908439,
+      "mean_cost_bp": 14.244473932389518,
+      "net_usdt": -138.40128222786922,
+      "win_rate": 0.35106382978723405
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 107,
+      "trades": 107,
+      "mean_minus_twin_bp": 33.45605600026234,
+      "mean_net_bp": 19.258449105941573,
+      "mean_gross_bp": 33.61454989994916,
+      "mean_cost_bp": 14.196550737417965,
+      "net_usdt": 206.06540543357482,
+      "win_rate": 0.5327102803738317
+     },
+     "ETHUSDT": {
+      "attempts": 401,
+      "trades": 401,
+      "mean_minus_twin_bp": 19.126241228033393,
+      "mean_net_bp": 4.878553640101232,
+      "mean_gross_bp": 19.1816319933236,
+      "mean_cost_bp": 14.247666348448117,
+      "net_usdt": 195.6300009680594,
+      "win_rate": 0.48877805486284287
+     }
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 508,
+      "trades": 508,
+      "mean_minus_twin_bp": 22.144259856260373,
+      "mean_net_bp": 12.139139189721469,
+      "mean_gross_bp": 22.221636355545918,
+      "mean_cost_bp": 10.005120666538899,
+      "net_usdt": 616.6682708378506,
+      "win_rate": 0.515748031496063
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 508,
+      "trades": 508,
+      "mean_minus_twin_bp": 22.144373853484897,
+      "mean_net_bp": 10.023244155510593,
+      "mean_gross_bp": 22.221636355545918,
+      "mean_cost_bp": 12.12103065401724,
+      "net_usdt": 509.1808030999381,
+      "win_rate": 0.5078740157480315
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 508,
+      "trades": 508,
+      "mean_minus_twin_bp": 22.144962652027928,
+      "mean_net_bp": 3.6758030953107856,
+      "mean_gross_bp": 22.221636355545918,
+      "mean_cost_bp": 18.468516563957337,
+      "net_usdt": 186.7307972417879,
+      "win_rate": 0.4862204724409449
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 508,
+      "trades": 508,
+      "mean_minus_twin_bp": 22.14449161317634,
+      "mean_net_bp": 9.908376740630816,
+      "mean_gross_bp": 22.221636355545918,
+      "mean_cost_bp": 12.23591302048682,
+      "net_usdt": 503.3455384240455,
+      "win_rate": 0.5078740157480315
+     }
+    }
+   }
+  },
+  "mkt_maker": {
+   "signal": "mkt",
+   "execution": "maker",
+   "hold_h": 4,
+   "counts": {
+    "signals": 882,
+    "skipped_held": 371,
+    "skipped_entry_missing": 0,
+    "skipped_period_end": 0,
+    "attempts": 511,
+    "filled": 500,
+    "missed": 11
+   },
+   "y2025": {
+    "attempts": 415,
+    "trades": 408,
+    "missed": 7,
+    "filled_share": 0.983132530120482,
+    "filled_share_long": 0.9913419913419913,
+    "filled_share_short": 0.9728260869565217,
+    "long_share": 0.5566265060240964,
+    "mean_minus_twin_bp": 26.70622740288492,
+    "ci_minus_twin_bp": [
+     -3.502905065708023,
+     59.53105348011811
+    ],
+    "mean_twin_bp": -10.336336481852609,
+    "mean_outcome_per_attempt_bp": 16.369890921032308,
+    "ci_outcome_per_attempt_bp": [
+     -14.142591660195805,
+     49.46763221486277
+    ],
+    "mean_timing_twin_bp": -12.57677451729424,
+    "days": 365,
+    "trades_per_day": 1.1178082191780823,
+    "mean_net_bp": 16.65074689271669,
+    "ci_net_bp": [
+     -14.4400461831762,
+     50.45913310463384
+    ],
+    "se_boot_bp": 12.149623888826227,
+    "mde80_bp": 42.27921503946356,
+    "mean_gross_bp": 25.85436548474135,
+    "mean_fee_bp": 7.005281231415403,
+    "mean_slip_bp": 2.115987709098141,
+    "mean_fund_bp": -0.08234965151111681,
+    "mean_cost_bp": 9.121268940513545,
+    "net_usdt": 679.3504732228411,
+    "win_rate": 0.5441176470588235,
+    "break_even_win_rate": 0.4830397118238956,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 7,
+    "max_drawdown_usdt": 287.9116729184529,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "ETHUSDT": 452.5695406095955,
+     "BTCUSDT": 226.78093261324548
+    },
+    "top5_coins_net_usdt": 679.350473222841,
+    "worst5_coins": {
+     "ETHUSDT": 452.5695406095955,
+     "BTCUSDT": 226.78093261324548
+    },
+    "top5_trades_net_usdt": 373.53886569231895,
+    "by_year": {
+     "2025": {
+      "attempts": 415,
+      "trades": 408,
+      "mean_minus_twin_bp": 26.70622740288492,
+      "mean_net_bp": 16.65074689271669,
+      "mean_gross_bp": 25.85436548474135,
+      "mean_cost_bp": 9.121268940513545,
+      "net_usdt": 679.3504732228411,
+      "win_rate": 0.5441176470588235
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 79,
+      "trades": 79,
+      "mean_minus_twin_bp": 37.82002553700868,
+      "mean_net_bp": 28.70644716623361,
+      "mean_gross_bp": 37.999480526046334,
+      "mean_cost_bp": 9.113111556204098,
+      "net_usdt": 226.7809326132455,
+      "win_rate": 0.5949367088607594
+     },
+     "ETHUSDT": {
+      "attempts": 336,
+      "trades": 329,
+      "mean_minus_twin_bp": 24.093161770159394,
+      "mean_net_bp": 13.75591308843755,
+      "mean_gross_bp": 22.93806126509669,
+      "mean_cost_bp": 9.12322770452706,
+      "net_usdt": 452.56954060959544,
+      "win_rate": 0.5319148936170213
+     }
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 96,
+    "trades": 92,
+    "missed": 4,
+    "filled_share": 0.9583333333333334,
+    "filled_share_long": 0.9347826086956522,
+    "filled_share_short": 0.98,
+    "long_share": 0.4791666666666667,
+    "mean_minus_twin_bp": -4.798848273944153,
+    "ci_minus_twin_bp": [
+     -49.25950185798771,
+     55.40540448485387
+    ],
+    "mean_twin_bp": -13.298379678831584,
+    "mean_outcome_per_attempt_bp": -18.097227952775725,
+    "ci_outcome_per_attempt_bp": [
+     -59.41933682325939,
+     37.06001096207394
+    ],
+    "mean_timing_twin_bp": -4.565934350925392,
+    "days": 304,
+    "trades_per_day": 0.3026315789473684,
+    "mean_net_bp": -18.884063950722503,
+    "ci_net_bp": [
+     -62.85457971798947,
+     40.02261902644584
+    ],
+    "se_boot_bp": 19.96031263206901,
+    "mde80_bp": 69.45946292232887,
+    "mean_gross_bp": -9.704086678172013,
+    "mean_fee_bp": 7.001853085145223,
+    "mean_slip_bp": 2.117187192586991,
+    "mean_fund_bp": -0.060936994818275574,
+    "mean_cost_bp": 9.119040277732214,
+    "net_usdt": -173.73338834664705,
+    "win_rate": 0.358695652173913,
+    "break_even_win_rate": 0.42322612729370274,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 10,
+    "max_drawdown_usdt": 284.18721415032775,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "BTCUSDT": 10.538335333773244,
+     "ETHUSDT": -184.27172368042028
+    },
+    "top5_coins_net_usdt": -173.73338834664705,
+    "worst5_coins": {
+     "BTCUSDT": 10.538335333773244,
+     "ETHUSDT": -184.27172368042028
+    },
+    "top5_trades_net_usdt": 259.0388473363311,
+    "by_year": {
+     "2026": {
+      "attempts": 96,
+      "trades": 92,
+      "mean_minus_twin_bp": -4.798848273944153,
+      "mean_net_bp": -18.884063950722503,
+      "mean_gross_bp": -9.704086678172013,
+      "mean_cost_bp": 9.119040277732214,
+      "net_usdt": -173.73338834664705,
+      "win_rate": 0.358695652173913
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 28,
+      "trades": 27,
+      "mean_minus_twin_bp": 16.994390782746205,
+      "mean_net_bp": 3.903087160656755,
+      "mean_gross_bp": 13.077469177071086,
+      "mean_cost_bp": 9.074346434057816,
+      "net_usdt": 10.53833533377324,
+      "win_rate": 0.37037037037037035
+     },
+     "ETHUSDT": {
+      "attempts": 68,
+      "trades": 65,
+      "mean_minus_twin_bp": -13.772534944346063,
+      "mean_net_bp": -28.34949595083389,
+      "mean_gross_bp": -19.167194494965297,
+      "mean_cost_bp": 9.137605412796963,
+      "net_usdt": -184.2717236804203,
+      "win_rate": 0.35384615384615387
+     }
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 511,
+    "trades": 500,
+    "missed": 11,
+    "filled_share": 0.9784735812133072,
+    "filled_share_long": 0.9819494584837545,
+    "filled_share_short": 0.9743589743589743,
+    "long_share": 0.5420743639921722,
+    "mean_minus_twin_bp": 20.787465631895508,
+    "ci_minus_twin_bp": [
+     -7.557737709118808,
+     51.233258382657326
+    ],
+    "mean_twin_bp": -10.892806436666662,
+    "mean_outcome_per_attempt_bp": 9.894659195228842,
+    "ci_outcome_per_attempt_bp": [
+     -17.560010441009393,
+     40.10655415271262
+    ],
+    "mean_timing_twin_bp": -11.07180258780029,
+    "days": 669,
+    "trades_per_day": 0.7473841554559043,
+    "mean_net_bp": 10.11234169752388,
+    "ci_net_bp": [
+     -17.819920602372186,
+     41.27267326669791
+    ],
+    "se_boot_bp": 11.441168029731394,
+    "mde80_bp": 39.813874722206045,
+    "mean_gross_bp": 19.311610286765294,
+    "mean_fee_bp": 7.004650452501689,
+    "mean_slip_bp": 2.1162084140600896,
+    "mean_fund_bp": -0.07840972267963403,
+    "mean_cost_bp": 9.12085886656178,
+    "net_usdt": 505.6170848761939,
+    "win_rate": 0.51,
+    "break_even_win_rate": 0.4731385100255808,
+    "exit_share": {
+     "time": 1.0
+    },
+    "worst_losing_streak": 10,
+    "max_drawdown_usdt": 310.98055938390877,
+    "peak_open_positions": 2,
+    "coins": 2,
+    "top5_coins": {
+     "ETHUSDT": 268.2978169291752,
+     "BTCUSDT": 237.31926794701872
+    },
+    "top5_coins_net_usdt": 505.6170848761939,
+    "worst5_coins": {
+     "ETHUSDT": 268.2978169291752,
+     "BTCUSDT": 237.31926794701872
+    },
+    "top5_trades_net_usdt": 401.6820332163963,
+    "by_year": {
+     "2025": {
+      "attempts": 415,
+      "trades": 408,
+      "mean_minus_twin_bp": 26.70622740288492,
+      "mean_net_bp": 16.65074689271669,
+      "mean_gross_bp": 25.85436548474135,
+      "mean_cost_bp": 9.121268940513545,
+      "net_usdt": 679.3504732228411,
+      "win_rate": 0.5441176470588235
+     },
+     "2026": {
+      "attempts": 96,
+      "trades": 92,
+      "mean_minus_twin_bp": -4.798848273944153,
+      "mean_net_bp": -18.884063950722503,
+      "mean_gross_bp": -9.704086678172013,
+      "mean_cost_bp": 9.119040277732214,
+      "net_usdt": -173.73338834664705,
+      "win_rate": 0.358695652173913
+     }
+    },
+    "by_coin": {
+     "BTCUSDT": {
+      "attempts": 107,
+      "trades": 106,
+      "mean_minus_twin_bp": 32.370326722809146,
+      "mean_net_bp": 22.388610183681013,
+      "mean_gross_bp": 31.651421031496035,
+      "mean_cost_bp": 9.10323742131778,
+      "net_usdt": 237.31926794701874,
+      "win_rate": 0.5377358490566038
+     },
+     "ETHUSDT": {
+      "attempts": 404,
+      "trades": 394,
+      "mean_minus_twin_bp": 17.71972766969808,
+      "mean_net_bp": 6.809589262161808,
+      "mean_gross_bp": 15.99176272600017,
+      "mean_cost_bp": 9.125599661475139,
+      "net_usdt": 268.2978169291752,
+      "win_rate": 0.5025380710659898
+     }
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 511,
+      "trades": 500,
+      "mean_minus_twin_bp": 20.77676577301262,
+      "mean_net_bp": 12.228451868219503,
+      "mean_gross_bp": 19.311610286765294,
+      "mean_cost_bp": 7.004748695866155,
+      "net_usdt": 611.4225934109752,
+      "win_rate": 0.514
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 511,
+      "trades": 500,
+      "mean_minus_twin_bp": 20.782115702454046,
+      "mean_net_bp": 11.170396782871665,
+      "mean_gross_bp": 19.311610286765294,
+      "mean_cost_bp": 8.062803781213992,
+      "net_usdt": 558.5198391435832,
+      "win_rate": 0.512
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 511,
+      "trades": 500,
+      "mean_minus_twin_bp": 20.79816549077843,
+      "mean_net_bp": 7.996231526828328,
+      "mean_gross_bp": 19.311610286765294,
+      "mean_cost_bp": 11.236969037257326,
+      "net_usdt": 399.8115763414164,
+      "win_rate": 0.502
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 511,
+      "trades": 500,
+      "mean_minus_twin_bp": 20.782465862917032,
+      "mean_net_bp": 11.113271788024216,
+      "mean_gross_bp": 19.311610286765294,
+      "mean_cost_bp": 8.119928776061442,
+      "net_usdt": 555.6635894012107,
+      "win_rate": 0.512
+     }
+    }
+   }
+  },
+  "xs_strong": {
+   "signal": "strong",
+   "execution": "taker",
+   "hold_h": 4,
+   "counts": {
+    "signals": 93015,
+    "skipped_held": 50349,
+    "skipped_entry_missing": 15,
+    "skipped_period_end": 7,
+    "attempts": 42644,
+    "filled": 42644,
+    "missed": 0
+   },
+   "y2025": {
+    "attempts": 24958,
+    "trades": 24958,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.4770814969148169,
+    "mean_minus_twin_bp": 10.294404685480348,
+    "ci_minus_twin_bp": [
+     -17.512635972002982,
+     52.58033834015281
+    ],
+    "mean_twin_bp": -23.40456385105949,
+    "mean_outcome_per_attempt_bp": -13.110159165579143,
+    "ci_outcome_per_attempt_bp": [
+     -41.199934981656774,
+     29.099934092355312
+    ],
+    "mean_timing_twin_bp": -20.157325069174952,
+    "days": 365,
+    "trades_per_day": 68.37808219178082,
+    "mean_net_bp": -13.110159165579143,
+    "ci_net_bp": [
+     -41.199934981656774,
+     29.099934092355312
+    ],
+    "se_boot_bp": 13.414255270681485,
+    "mde80_bp": 46.67997860452219,
+    "mean_gross_bp": 11.71285867005412,
+    "mean_fee_bp": 9.996768818692418,
+    "mean_slip_bp": 13.40501487709064,
+    "mean_fund_bp": -1.4212341398502053,
+    "mean_cost_bp": 23.401783695783056,
+    "net_usdt": -32720.335245452425,
+    "win_rate": 0.4979565670326148,
+    "break_even_win_rate": 0.513350235354541,
+    "exit_share": {
+     "time": 0.9994791249298822,
+     "gap": 0.0005208750701177979
+    },
+    "worst_losing_streak": 53,
+    "max_drawdown_usdt": 63549.30855344147,
+    "peak_open_positions": 163,
+    "coins": 509,
+    "top5_coins": {
+     "TROYUSDT": 1871.5631532946697,
+     "DOODUSDT": 1835.8585581772566,
+     "GRIFFAINUSDT": 1802.6052941749738,
+     "ZEREBROUSDT": 1792.2450148157825,
+     "MUBARAKUSDT": 1062.2763668087457
+    },
+    "top5_coins_net_usdt": 8364.548387271429,
+    "worst5_coins": {
+     "LIGHTUSDT": -3193.7169227487275,
+     "AIAUSDT": -3227.37175713022,
+     "HIFIUSDT": -3229.7870121027336,
+     "FARTCOINUSDT": -3380.998260793998,
+     "MYXUSDT": -7524.855566762361
+    },
+    "top5_trades_net_usdt": 5528.648908499849,
+    "by_year": {
+     "2025": {
+      "attempts": 24958,
+      "trades": 24958,
+      "mean_minus_twin_bp": 10.294404685480348,
+      "mean_net_bp": -13.110159165579143,
+      "mean_gross_bp": 11.71285867005412,
+      "mean_cost_bp": 23.401783695783056,
+      "net_usdt": -32720.335245452425,
+      "win_rate": 0.4979565670326148
+     }
+    },
+    "top20_rows": {
+     "attempts": 17315,
+     "trades": 17315,
+     "mean_minus_twin_bp": -5.463356470355044,
+     "mean_net_bp": -28.00023401578077,
+     "mean_gross_bp": -6.402118323746778,
+     "mean_cost_bp": 22.533653720636377,
+     "net_usdt": -48482.4051983244,
+     "win_rate": 0.4847819809413803
+    },
+    "moment_only_rows": {
+     "attempts": 7643,
+     "trades": 7643,
+     "mean_minus_twin_bp": 45.99316622064845,
+     "mean_net_bp": 20.62288362275545,
+     "mean_gross_bp": 52.75182591428577,
+     "mean_cost_bp": 25.36850756333045,
+     "net_usdt": 15762.069952871989,
+     "win_rate": 0.5278032186314274
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 17686,
+    "trades": 17686,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.30538278864638696,
+    "mean_minus_twin_bp": 15.29536335365341,
+    "ci_minus_twin_bp": [
+     -4.395875845616957,
+     33.25082792029545
+    ],
+    "mean_twin_bp": -25.787903851877406,
+    "mean_outcome_per_attempt_bp": -10.492540498223995,
+    "ci_outcome_per_attempt_bp": [
+     -30.89892976533962,
+     7.44648618534329
+    ],
+    "mean_timing_twin_bp": -16.37701362721486,
+    "days": 304,
+    "trades_per_day": 58.17763157894737,
+    "mean_net_bp": -10.492540498223995,
+    "ci_net_bp": [
+     -30.89892976533962,
+     7.44648618534329
+    ],
+    "se_boot_bp": 7.371247291768681,
+    "mde80_bp": 25.651045020773886,
+    "mean_gross_bp": 18.65603397024234,
+    "mean_fee_bp": 9.997702790608104,
+    "mean_slip_bp": 15.79261040702722,
+    "mean_fund_bp": -3.3582612708310142,
+    "mean_cost_bp": 25.790313197635324,
+    "net_usdt": -18557.107125158956,
+    "win_rate": 0.49615515096686647,
+    "break_even_win_rate": 0.5059227597489376,
+    "exit_share": {
+     "time": 0.9996607486147235,
+     "gap": 0.0003392513852764899
+    },
+    "worst_losing_streak": 27,
+    "max_drawdown_usdt": 20441.382007060234,
+    "peak_open_positions": 81,
+    "coins": 441,
+    "top5_coins": {
+     "ESPORTSUSDT": 2217.0702950129344,
+     "BEATUSDT": 2155.1484308588606,
+     "PLAYUSDT": 1833.0201202704407,
+     "INUSDT": 1760.2961324452008,
+     "MYXUSDT": 1448.458052850275
+    },
+    "top5_coins_net_usdt": 9413.993031437712,
+    "worst5_coins": {
+     "BANKUSDT": -1981.4027185902441,
+     "LABUSDT": -2372.41163136178,
+     "NFPUSDT": -2406.9574843810697,
+     "AINUSDT": -2498.6304098494716,
+     "BULLAUSDT": -3622.995922232045
+    },
+    "top5_trades_net_usdt": 4899.785377753686,
+    "by_year": {
+     "2026": {
+      "attempts": 17686,
+      "trades": 17686,
+      "mean_minus_twin_bp": 15.29536335365341,
+      "mean_net_bp": -10.492540498223995,
+      "mean_gross_bp": 18.65603397024234,
+      "mean_cost_bp": 25.790313197635324,
+      "net_usdt": -18557.107125158956,
+      "win_rate": 0.49615515096686647
+     }
+    },
+    "top20_rows": {
+     "attempts": 13986,
+     "trades": 13986,
+     "mean_minus_twin_bp": 21.937555939909267,
+     "mean_net_bp": -2.5389219046345435,
+     "mean_gross_bp": 22.803625592854143,
+     "mean_cost_bp": 24.477436736651427,
+     "net_usdt": -3550.936175821873,
+     "win_rate": 0.49907049907049905
+    },
+    "moment_only_rows": {
+     "attempts": 3700,
+     "trades": 3700,
+     "mean_minus_twin_bp": -9.81212462239372,
+     "mean_net_bp": -40.55721878199212,
+     "mean_gross_bp": 2.97813763676973,
+     "mean_cost_bp": 30.752986220154444,
+     "net_usdt": -15006.170949337085,
+     "win_rate": 0.4851351351351351
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 42644,
+    "trades": 42644,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.405871869430635,
+    "mean_minus_twin_bp": 12.36848204701559,
+    "ci_minus_twin_bp": [
+     -7.0303233047907145,
+     39.50137392626361
+    ],
+    "mean_twin_bp": -24.393020638754493,
+    "mean_outcome_per_attempt_bp": -12.024538591738903,
+    "ci_outcome_per_attempt_bp": [
+     -31.731333538895846,
+     15.15410868083018
+    ],
+    "mean_timing_twin_bp": -18.59026606795515,
+    "days": 669,
+    "trades_per_day": 63.742899850523166,
+    "mean_net_bp": -12.024538591738903,
+    "ci_net_bp": [
+     -31.731333538895846,
+     15.15410868083018
+    ],
+    "se_boot_bp": 8.657299660195115,
+    "mde80_bp": 30.126351016601348,
+    "mean_gross_bp": 14.592443098323722,
+    "mean_fee_bp": 9.997156170425388,
+    "mean_slip_bp": 14.39523658571221,
+    "mean_fund_bp": -2.224588933925024,
+    "mean_cost_bp": 24.3923927561376,
+    "net_usdt": -51277.442370611374,
+    "win_rate": 0.497209455022981,
+    "break_even_win_rate": 0.5099479552194944,
+    "exit_share": {
+     "time": 0.9995544508019886,
+     "gap": 0.00044554919801144356
+    },
+    "worst_losing_streak": 53,
+    "max_drawdown_usdt": 82452.87847592717,
+    "peak_open_positions": 163,
+    "coins": 586,
+    "top5_coins": {
+     "ESPORTSUSDT": 2348.522089909299,
+     "GRIFFAINUSDT": 1957.0965653716328,
+     "PLAYUSDT": 1874.2725250738333,
+     "TROYUSDT": 1871.5631532946697,
+     "DOODUSDT": 1824.9271567350631
+    },
+    "top5_coins_net_usdt": 9876.381490384498,
+    "worst5_coins": {
+     "FARTCOINUSDT": -3489.9302402650474,
+     "LIGHTUSDT": -3521.9615403249218,
+     "BULLAUSDT": -3710.0318646382393,
+     "NAORISUSDT": -3923.235731191779,
+     "MYXUSDT": -6076.397513912087
+    },
+    "top5_trades_net_usdt": 6383.405329672344,
+    "by_year": {
+     "2025": {
+      "attempts": 24958,
+      "trades": 24958,
+      "mean_minus_twin_bp": 10.294404685480348,
+      "mean_net_bp": -13.110159165579143,
+      "mean_gross_bp": 11.71285867005412,
+      "mean_cost_bp": 23.401783695783056,
+      "net_usdt": -32720.335245452425,
+      "win_rate": 0.4979565670326148
+     },
+     "2026": {
+      "attempts": 17686,
+      "trades": 17686,
+      "mean_minus_twin_bp": 15.29536335365341,
+      "mean_net_bp": -10.492540498223995,
+      "mean_gross_bp": 18.65603397024234,
+      "mean_cost_bp": 25.790313197635324,
+      "net_usdt": -18557.107125158956,
+      "win_rate": 0.49615515096686647
+     }
+    },
+    "top20_rows": {
+     "attempts": 31301,
+     "trades": 31301,
+     "mean_minus_twin_bp": 6.779995530218631,
+     "mean_net_bp": -16.623539623061973,
+     "mean_gross_bp": 6.647673517331161,
+     "mean_cost_bp": 23.402180261704924,
+     "net_usdt": -52033.34137414628,
+     "win_rate": 0.49116641640842146
+    },
+    "moment_only_rows": {
+     "attempts": 11343,
+     "trades": 11343,
+     "mean_minus_twin_bp": 27.789906402323844,
+     "mean_net_bp": 0.6664013078858356,
+     "mean_gross_bp": 36.5160288035735,
+     "mean_cost_bp": 27.124883392498113,
+     "net_usdt": 755.8990035349034,
+     "win_rate": 0.5138852155514414
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 42644,
+      "trades": 42644,
+      "mean_minus_twin_bp": 12.377109515160505,
+      "mean_net_bp": 2.3818302266168114,
+      "mean_gross_bp": 14.592443098323722,
+      "mean_cost_bp": 9.995279288543697,
+      "net_usdt": 10157.07681838473,
+      "win_rate": 0.5105759309633243
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 42644,
+      "trades": 42644,
+      "mean_minus_twin_bp": 12.374485507579548,
+      "mean_net_bp": -4.819648472926766,
+      "mean_gross_bp": 14.592443098323722,
+      "mean_cost_bp": 17.19213250821898,
+      "net_usdt": -20552.908947948905,
+      "win_rate": 0.5035409436263014
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 42644,
+      "trades": 42644,
+      "mean_minus_twin_bp": 12.346335428075923,
+      "mean_net_bp": -26.444665905419388,
+      "mean_gross_bp": 14.592443098323722,
+      "mean_cost_bp": 38.80324708821429,
+      "net_usdt": -112770.63328707044,
+      "win_rate": 0.4840774786605384
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 42644,
+      "trades": 42644,
+      "mean_minus_twin_bp": 12.368855781352055,
+      "mean_net_bp": -10.025107357653825,
+      "mean_gross_bp": 14.592443098323722,
+      "mean_cost_bp": 22.39296152205252,
+      "net_usdt": -42751.06781597897,
+      "win_rate": 0.49936685113966794
+     }
+    }
+   }
+  },
+  "xs_maker": {
+   "signal": "dhold",
+   "execution": "maker",
+   "hold_h": 4,
+   "counts": {
+    "signals": 206116,
+    "skipped_held": 125677,
+    "skipped_entry_missing": 22,
+    "skipped_period_end": 20,
+    "attempts": 80397,
+    "filled": 78955,
+    "missed": 1442
+   },
+   "y2025": {
+    "attempts": 46489,
+    "trades": 45532,
+    "missed": 957,
+    "filled_share": 0.979414485147024,
+    "filled_share_long": 0.9808374384236453,
+    "filled_share_short": 0.9783115048302723,
+    "long_share": 0.4366624362752479,
+    "mean_minus_twin_bp": 11.255156228045916,
+    "ci_minus_twin_bp": [
+     -4.846946295098915,
+     34.64472133975315
+    ],
+    "mean_twin_bp": -17.498418077299227,
+    "mean_outcome_per_attempt_bp": -6.243261849253318,
+    "ci_outcome_per_attempt_bp": [
+     -22.26259521865617,
+     16.732575609728055
+    ],
+    "mean_timing_twin_bp": -10.83688783917758,
+    "days": 365,
+    "trades_per_day": 124.74520547945205,
+    "mean_net_bp": -6.374483881883893,
+    "ci_net_bp": [
+     -22.724045048821154,
+     17.07467316120629
+    ],
+    "se_boot_bp": 7.54446913944059,
+    "mde80_bp": 26.253836005438792,
+    "mean_gross_bp": 8.184606899954222,
+    "mean_fee_bp": 6.9967021548154005,
+    "mean_slip_bp": 6.38222826709241,
+    "mean_fund_bp": -1.1801603599303054,
+    "mean_cost_bp": 13.378930421907812,
+    "net_usdt": -29024.300010993742,
+    "win_rate": 0.5013836422735658,
+    "break_even_win_rate": 0.5099538900080831,
+    "exit_share": {
+     "time": 0.9995387859088114,
+     "gap": 0.0004612140911886146
+    },
+    "worst_losing_streak": 37,
+    "max_drawdown_usdt": 60710.226466380205,
+    "peak_open_positions": 170,
+    "coins": 517,
+    "top5_coins": {
+     "ZEREBROUSDT": 2340.2287682601504,
+     "DOODUSDT": 1902.520770712059,
+     "1000SATSUSDT": 1755.9449121809466,
+     "CHILLGUYUSDT": 1723.3868721416948,
+     "GRIFFAINUSDT": 1665.2893303255594
+    },
+    "top5_coins_net_usdt": 9387.37065362041,
+    "worst5_coins": {
+     "ALCHUSDT": -2920.0983042847506,
+     "NAORISUSDT": -3292.6418796279845,
+     "LIGHTUSDT": -3731.9327833283023,
+     "FARTCOINUSDT": -4280.503304654698,
+     "MYXUSDT": -6808.336692325371
+    },
+    "top5_trades_net_usdt": 4529.681040214314,
+    "by_year": {
+     "2025": {
+      "attempts": 46489,
+      "trades": 45532,
+      "mean_minus_twin_bp": 11.255156228045916,
+      "mean_net_bp": -6.374483881883893,
+      "mean_gross_bp": 8.184606899954222,
+      "mean_cost_bp": 13.378930421907812,
+      "net_usdt": -29024.300010993742,
+      "win_rate": 0.5013836422735658
+     }
+    },
+    "top20_rows": {
+     "attempts": 32534,
+     "trades": 31805,
+     "mean_minus_twin_bp": 0.43252033791328814,
+     "mean_net_bp": -17.247891415922524,
+     "mean_gross_bp": -4.590352639022061,
+     "mean_cost_bp": 13.06975869332408,
+     "net_usdt": -54856.91864834159,
+     "win_rate": 0.4927212702405282
+    },
+    "moment_only_rows": {
+     "attempts": 13955,
+     "trades": 13727,
+     "mean_minus_twin_bp": 36.4865167475425,
+     "mean_net_bp": 18.818837792196295,
+     "mean_gross_bp": 37.7837609858536,
+     "mean_cost_bp": 14.095270979029223,
+     "net_usdt": 25832.618637347856,
+     "win_rate": 0.52145406862388
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 33908,
+    "trades": 33423,
+    "missed": 485,
+    "filled_share": 0.9856965907750384,
+    "filled_share_long": 0.9848227836800286,
+    "filled_share_short": 0.9861276258422513,
+    "long_share": 0.33033502418308364,
+    "mean_minus_twin_bp": 4.982048182477486,
+    "ci_minus_twin_bp": [
+     -6.581379976231134,
+     17.08491113943933
+    ],
+    "mean_twin_bp": -17.63385627495138,
+    "mean_outcome_per_attempt_bp": -12.651808092473901,
+    "ci_outcome_per_attempt_bp": [
+     -24.175146956467202,
+     -0.9981162124019355
+    ],
+    "mean_timing_twin_bp": -20.577420484892233,
+    "days": 304,
+    "trades_per_day": 109.94407894736842,
+    "mean_net_bp": -12.8353980432518,
+    "ci_net_bp": [
+     -24.511318444403067,
+     -1.0131393777149738
+    ],
+    "se_boot_bp": 4.469610939627171,
+    "mde80_bp": 15.55370304368265,
+    "mean_gross_bp": 4.315893343511207,
+    "mean_fee_bp": 6.997693101847565,
+    "mean_slip_bp": 7.588805999612188,
+    "mean_fund_bp": -2.5647922853032563,
+    "mean_cost_bp": 14.586499101459756,
+    "net_usdt": -42899.75087996049,
+    "win_rate": 0.490829668192562,
+    "break_even_win_rate": 0.5048444934189801,
+    "exit_share": {
+     "time": 0.9997008048349939,
+     "gap": 0.0002991951650061335
+    },
+    "worst_losing_streak": 38,
+    "max_drawdown_usdt": 43877.040661070496,
+    "peak_open_positions": 91,
+    "coins": 460,
+    "top5_coins": {
+     "ESPORTSUSDT": 4173.137583171662,
+     "BEATUSDT": 2643.9316407259325,
+     "LSKUSDT": 2552.943473119633,
+     "LYNUSDT": 1503.9205846530929,
+     "GTCUSDT": 1442.7227515238858
+    },
+    "top5_coins_net_usdt": 12316.656033194207,
+    "worst5_coins": {
+     "NFPUSDT": -2551.8493337492546,
+     "EVAAUSDT": -3117.4300386414047,
+     "SIRENUSDT": -3170.220572067823,
+     "AINUSDT": -3600.43963060423,
+     "BTWUSDT": -3821.3069091035727
+    },
+    "top5_trades_net_usdt": 6606.407808251487,
+    "by_year": {
+     "2026": {
+      "attempts": 33908,
+      "trades": 33423,
+      "mean_minus_twin_bp": 4.982048182477486,
+      "mean_net_bp": -12.8353980432518,
+      "mean_gross_bp": 4.315893343511207,
+      "mean_cost_bp": 14.586499101459756,
+      "net_usdt": -42899.75087996049,
+      "win_rate": 0.490829668192562
+     }
+    },
+    "top20_rows": {
+     "attempts": 26209,
+     "trades": 25865,
+     "mean_minus_twin_bp": 6.120739935941912,
+     "mean_net_bp": -10.948769327720436,
+     "mean_gross_bp": 3.94307006294634,
+     "mean_cost_bp": 14.171481202253089,
+     "net_usdt": -28318.99186614891,
+     "win_rate": 0.4925575101488498
+    },
+    "moment_only_rows": {
+     "attempts": 7699,
+     "trades": 7558,
+     "mean_minus_twin_bp": 1.1057042200733906,
+     "mean_net_bp": -19.291821928832473,
+     "mean_gross_bp": 5.591769785931194,
+     "mean_cost_bp": 16.006774037022122,
+     "net_usdt": -14580.759013811583,
+     "win_rate": 0.4849166446149775
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 80397,
+    "trades": 78955,
+    "missed": 1442,
+    "filled_share": 0.9820640073634589,
+    "filled_share_long": 0.9822545316021714,
+    "filled_share_short": 0.9819412630890052,
+    "long_share": 0.39181810266552236,
+    "mean_minus_twin_bp": 8.609428805267273,
+    "ci_minus_twin_bp": [
+     -3.4607039046994204,
+     23.488532465344587
+    ],
+    "mean_twin_bp": -17.5555400893891,
+    "mean_outcome_per_attempt_bp": -8.946111284121827,
+    "ci_outcome_per_attempt_bp": [
+     -20.866840152058497,
+     6.159945940555397
+    ],
+    "mean_timing_twin_bp": -14.943758761455646,
+    "days": 669,
+    "trades_per_day": 118.01943198804186,
+    "mean_net_bp": -9.109499194598728,
+    "ci_net_bp": [
+     -21.23413605132199,
+     6.276473429838435
+    ],
+    "se_boot_bp": 4.852492156876326,
+    "mde80_bp": 16.886083162341,
+    "mean_gross_bp": 6.5469143764028965,
+    "mean_fee_bp": 6.997121639618846,
+    "mean_slip_bp": 6.892993228830218,
+    "mean_fund_bp": -1.7662987025525605,
+    "mean_cost_bp": 13.890114868449063,
+    "net_usdt": -71924.05089095426,
+    "win_rate": 0.4969159647900703,
+    "break_even_win_rate": 0.5080715174377569,
+    "exit_share": {
+     "time": 0.9996073712874423,
+     "gap": 0.00039262871255778606
+    },
+    "worst_losing_streak": 38,
+    "max_drawdown_usdt": 104166.06932572632,
+    "peak_open_positions": 170,
+    "coins": 598,
+    "top5_coins": {
+     "ESPORTSUSDT": 4584.320151283024,
+     "BEATUSDT": 3740.142418649381,
+     "LSKUSDT": 2281.3766122889983,
+     "KOMAUSDT": 2145.2117044943443,
+     "1000SATSUSDT": 1933.2863899042873
+    },
+    "top5_coins_net_usdt": 14684.337276620035,
+    "worst5_coins": {
+     "BTWUSDT": -3821.3069091035727,
+     "LIGHTUSDT": -4071.6711502260523,
+     "FARTCOINUSDT": -4307.942755297193,
+     "NAORISUSDT": -4554.1526459962315,
+     "MYXUSDT": -6583.249023502039
+    },
+    "top5_trades_net_usdt": 6969.814061992359,
+    "by_year": {
+     "2025": {
+      "attempts": 46489,
+      "trades": 45532,
+      "mean_minus_twin_bp": 11.255156228045916,
+      "mean_net_bp": -6.374483881883893,
+      "mean_gross_bp": 8.184606899954222,
+      "mean_cost_bp": 13.378930421907812,
+      "net_usdt": -29024.300010993742,
+      "win_rate": 0.5013836422735658
+     },
+     "2026": {
+      "attempts": 33908,
+      "trades": 33423,
+      "mean_minus_twin_bp": 4.982048182477486,
+      "mean_net_bp": -12.8353980432518,
+      "mean_gross_bp": 4.315893343511207,
+      "mean_cost_bp": 14.586499101459756,
+      "net_usdt": -42899.75087996049,
+      "win_rate": 0.490829668192562
+     }
+    },
+    "top20_rows": {
+     "attempts": 58743,
+     "trades": 57670,
+     "mean_minus_twin_bp": 2.9703979989917526,
+     "mean_net_bp": -14.422734613228803,
+     "mean_gross_bp": -0.7631118173398559,
+     "mean_cost_bp": 13.56388133409829,
+     "net_usdt": -83175.9105144905,
+     "win_rate": 0.49264782382521244
+    },
+    "moment_only_rows": {
+     "attempts": 21654,
+     "trades": 21285,
+     "mean_minus_twin_bp": 23.906999076489353,
+     "mean_net_bp": 5.286285940115701,
+     "mean_gross_bp": 26.352843932106193,
+     "mean_cost_bp": 14.774018459053199,
+     "net_usdt": 11251.85962353627,
+     "win_rate": 0.5084801503406154
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 80397,
+      "trades": 78955,
+      "mean_minus_twin_bp": 8.59808601450624,
+      "mean_net_bp": -2.2156243386931065,
+      "mean_gross_bp": 6.5469143764028965,
+      "mean_cost_bp": 6.996240012543443,
+      "net_usdt": -17493.461966151423,
+      "win_rate": 0.5042492559052625
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 80397,
+      "trades": 78955,
+      "mean_minus_twin_bp": 8.603757409886757,
+      "mean_net_bp": -5.662561766645915,
+      "mean_gross_bp": 6.5469143764028965,
+      "mean_cost_bp": 10.44317744049625,
+      "net_usdt": -44708.75642855282,
+      "win_rate": 0.5007029320499018
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 80397,
+      "trades": 78955,
+      "mean_minus_twin_bp": 8.620771596028314,
+      "mean_net_bp": -16.003374050504338,
+      "mean_gross_bp": 6.5469143764028965,
+      "mean_cost_bp": 20.783989724354672,
+      "net_usdt": -126354.63981575698,
+      "win_rate": 0.48964600088658095
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 80397,
+      "trades": 78955,
+      "mean_minus_twin_bp": 8.607628795490754,
+      "mean_net_bp": -8.110074866674955,
+      "mean_gross_bp": 6.5469143764028965,
+      "mean_cost_bp": 12.890690540525295,
+      "net_usdt": -64033.09610983211,
+      "win_rate": 0.4982078399088088
+     }
+    }
+   }
+  },
+  "xs_hold12": {
+   "signal": "h12",
+   "execution": "taker",
+   "hold_h": 12,
+   "counts": {
+    "signals": 289365,
+    "skipped_held": 243907,
+    "skipped_entry_missing": 31,
+    "skipped_period_end": 127,
+    "attempts": 45300,
+    "filled": 45300,
+    "missed": 0
+   },
+   "y2025": {
+    "attempts": 26816,
+    "trades": 26816,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.4555862171837709,
+    "mean_minus_twin_bp": 31.92072111525818,
+    "ci_minus_twin_bp": [
+     -6.280192682800258,
+     80.29943888815146
+    ],
+    "mean_twin_bp": -22.261457428213728,
+    "mean_outcome_per_attempt_bp": 9.659263687044449,
+    "ci_outcome_per_attempt_bp": [
+     -28.547999560699278,
+     57.66376116665087
+    ],
+    "mean_timing_twin_bp": 11.070751463551192,
+    "days": 365,
+    "trades_per_day": 73.46849315068494,
+    "mean_net_bp": 9.659263687044449,
+    "ci_net_bp": [
+     -28.547999560699278,
+     57.66376116665087
+    ],
+    "se_boot_bp": 17.330491359280504,
+    "mde80_bp": 60.30800439777016,
+    "mean_gross_bp": 34.33282398110057,
+    "mean_fee_bp": 9.988626468468887,
+    "mean_slip_bp": 12.264689699944077,
+    "mean_fund_bp": -2.4202441256431606,
+    "mean_cost_bp": 22.253316168412965,
+    "net_usdt": 25902.281503178394,
+    "win_rate": 0.5057801312649165,
+    "break_even_win_rate": 0.49735721445186637,
+    "exit_share": {
+     "time": 0.9991050119331742,
+     "gap": 0.0008949880668257757
+    },
+    "worst_losing_streak": 72,
+    "max_drawdown_usdt": 26317.06099626134,
+    "peak_open_positions": 180,
+    "coins": 525,
+    "top5_coins": {
+     "ZEREBROUSDT": 4902.924738013861,
+     "HIPPOUSDT": 4163.756404615564,
+     "OMUSDT": 2046.1763243592168,
+     "AUCTIONUSDT": 2003.424020747127,
+     "DOODUSDT": 1958.0333751738362
+    },
+    "top5_coins_net_usdt": 15074.314862909607,
+    "worst5_coins": {
+     "AIAUSDT": -2607.9755337466104,
+     "TRADOORUSDT": -2990.91803719721,
+     "BASUSDT": -4031.1628061438923,
+     "ALPACAUSDT": -4850.216236860998,
+     "MYXUSDT": -9656.864873133254
+    },
+    "top5_trades_net_usdt": 7920.552899974775,
+    "by_year": {
+     "2025": {
+      "attempts": 26816,
+      "trades": 26816,
+      "mean_minus_twin_bp": 31.92072111525818,
+      "mean_net_bp": 9.659263687044449,
+      "mean_gross_bp": 34.33282398110057,
+      "mean_cost_bp": 22.253316168412965,
+      "net_usdt": 25902.281503178394,
+      "win_rate": 0.5057801312649165
+     }
+    },
+    "top20_rows": {
+     "attempts": 13837,
+     "trades": 13837,
+     "mean_minus_twin_bp": 2.961982605612114,
+     "mean_net_bp": -19.236658625833286,
+     "mean_gross_bp": 0.1611889074053785,
+     "mean_cost_bp": 22.190370949196616,
+     "net_usdt": -26617.764540565517,
+     "win_rate": 0.5014092650140927
+    },
+    "moment_only_rows": {
+     "attempts": 12979,
+     "trades": 12979,
+     "mean_minus_twin_bp": 62.79382880906913,
+     "mean_net_bp": 40.465402607091384,
+     "mean_gross_bp": 70.763436086403,
+     "mean_cost_bp": 22.320422493884614,
+     "net_usdt": 52520.04604374391,
+     "win_rate": 0.5104399414438708
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 18484,
+    "trades": 18484,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.30236961696602466,
+    "mean_minus_twin_bp": 10.643410907609693,
+    "ci_minus_twin_bp": [
+     -15.50991831924144,
+     38.98686603284809
+    ],
+    "mean_twin_bp": -24.56032767240354,
+    "mean_outcome_per_attempt_bp": -13.916916764793854,
+    "ci_outcome_per_attempt_bp": [
+     -40.07509969986926,
+     14.58514991119054
+    ],
+    "mean_timing_twin_bp": -6.36983103298413,
+    "days": 304,
+    "trades_per_day": 60.80263157894737,
+    "mean_net_bp": -13.916916764793854,
+    "ci_net_bp": [
+     -40.07509969986926,
+     14.58514991119054
+    ],
+    "se_boot_bp": 10.535964690594712,
+    "mde80_bp": 36.66387707783471,
+    "mean_gross_bp": 16.539812926006746,
+    "mean_fee_bp": 9.996818815552318,
+    "mean_slip_bp": 14.556248283659503,
+    "mean_fund_bp": -5.903662591588779,
+    "mean_cost_bp": 24.553067099211823,
+    "net_usdt": -25724.028948044957,
+    "win_rate": 0.5060592945249945,
+    "break_even_win_rate": 0.5162075268772802,
+    "exit_share": {
+     "time": 0.9992966890283489,
+     "gap": 0.0007033109716511577
+    },
+    "worst_losing_streak": 33,
+    "max_drawdown_usdt": 34216.44648467345,
+    "peak_open_positions": 103,
+    "coins": 465,
+    "top5_coins": {
+     "LYNUSDT": 2950.5195863273093,
+     "COTIUSDT": 2092.628578284219,
+     "BLESSUSDT": 1992.108704530039,
+     "INUSDT": 1947.9001947324643,
+     "BEATUSDT": 1823.3774216828485
+    },
+    "top5_coins_net_usdt": 10806.53448555688,
+    "worst5_coins": {
+     "AKEUSDT": -2304.0477288983234,
+     "LSKUSDT": -2467.4332343301558,
+     "BTWUSDT": -3073.846339631844,
+     "NFPUSDT": -4217.376156747686,
+     "SIRENUSDT": -5224.7269855446675
+    },
+    "top5_trades_net_usdt": 6492.8959624638765,
+    "by_year": {
+     "2026": {
+      "attempts": 18484,
+      "trades": 18484,
+      "mean_minus_twin_bp": 10.643410907609693,
+      "mean_net_bp": -13.916916764793854,
+      "mean_gross_bp": 16.539812926006746,
+      "mean_cost_bp": 24.553067099211823,
+      "net_usdt": -25724.028948044957,
+      "win_rate": 0.5060592945249945
+     }
+    },
+    "top20_rows": {
+     "attempts": 11431,
+     "trades": 11431,
+     "mean_minus_twin_bp": 19.176381939087502,
+     "mean_net_bp": -5.262966379850208,
+     "mean_gross_bp": 20.74339970702663,
+     "mean_cost_bp": 24.43290701850628,
+     "net_usdt": -6016.096868806773,
+     "win_rate": 0.5108914355699414
+    },
+    "moment_only_rows": {
+     "attempts": 7053,
+     "trades": 7053,
+     "mean_minus_twin_bp": -3.1862207187653104,
+     "mean_net_bp": -27.9426231096529,
+     "mean_gross_bp": 9.72693890164289,
+     "mean_cost_bp": 24.747813998764503,
+     "net_usdt": -19707.93207923819,
+     "win_rate": 0.49822770452289805
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 45300,
+    "trades": 45300,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.39306843267108166,
+    "mean_minus_twin_bp": 23.238827034062272,
+    "ci_minus_twin_bp": [
+     -1.8281346313455242,
+     56.63064593327866
+    ],
+    "mean_twin_bp": -23.19947768414319,
+    "mean_outcome_per_attempt_bp": 0.03934934991908328,
+    "ci_outcome_per_attempt_bp": [
+     -25.062273479506306,
+     33.41623917433828
+    ],
+    "mean_timing_twin_bp": 3.955958104968562,
+    "days": 669,
+    "trades_per_day": 67.71300448430493,
+    "mean_net_bp": 0.03934934991908328,
+    "ci_net_bp": [
+     -25.062273479506306,
+     33.41623917433828
+    ],
+    "se_boot_bp": 11.281418734754755,
+    "mde80_bp": 39.2579665841005,
+    "mean_gross_bp": 27.0726470199007,
+    "mean_fee_bp": 9.991969235433348,
+    "mean_slip_bp": 13.199726540151492,
+    "mean_fund_bp": -3.8416018943967765,
+    "mean_cost_bp": 23.191695775584844,
+    "net_usdt": 178.2525551334473,
+    "win_rate": 0.5058940397350994,
+    "break_even_win_rate": 0.5058622657246308,
+    "exit_share": {
+     "time": 0.9991832229580574,
+     "gap": 0.0008167770419426049
+    },
+    "worst_losing_streak": 72,
+    "max_drawdown_usdt": 48158.06374420721,
+    "peak_open_positions": 180,
+    "coins": 598,
+    "top5_coins": {
+     "ZEREBROUSDT": 4218.544981321667,
+     "HIPPOUSDT": 4135.891800370096,
+     "INUSDT": 3230.2893565024387,
+     "PTBUSDT": 2919.104599775622,
+     "LYNUSDT": 2709.968835021073
+    },
+    "top5_coins_net_usdt": 17213.799572990898,
+    "worst5_coins": {
+     "BASUSDT": -4193.2065031131115,
+     "NFPUSDT": -4217.376156747686,
+     "ALPACAUSDT": -4850.216236860998,
+     "SIRENUSDT": -5716.371955363158,
+     "MYXUSDT": -10147.62097299488
+    },
+    "top5_trades_net_usdt": 8362.414667505507,
+    "by_year": {
+     "2025": {
+      "attempts": 26816,
+      "trades": 26816,
+      "mean_minus_twin_bp": 31.92072111525818,
+      "mean_net_bp": 9.659263687044449,
+      "mean_gross_bp": 34.33282398110057,
+      "mean_cost_bp": 22.253316168412965,
+      "net_usdt": 25902.281503178394,
+      "win_rate": 0.5057801312649165
+     },
+     "2026": {
+      "attempts": 18484,
+      "trades": 18484,
+      "mean_minus_twin_bp": 10.643410907609693,
+      "mean_net_bp": -13.916916764793854,
+      "mean_gross_bp": 16.539812926006746,
+      "mean_cost_bp": 24.553067099211823,
+      "net_usdt": -25724.028948044957,
+      "win_rate": 0.5060592945249945
+     }
+    },
+    "top20_rows": {
+     "attempts": 25268,
+     "trades": 25268,
+     "mean_minus_twin_bp": 10.297220803370429,
+     "mean_net_bp": -12.915094748049821,
+     "mean_gross_bp": 9.47238297304059,
+     "mean_cost_bp": 23.20487268294202,
+     "net_usdt": -32633.861409372286,
+     "win_rate": 0.5056989077093557
+    },
+    "moment_only_rows": {
+     "attempts": 20032,
+     "trades": 20032,
+     "mean_minus_twin_bp": 39.563133455643815,
+     "mean_net_bp": 16.379849223495267,
+     "mean_gross_bp": 49.27329957261941,
+     "mean_cost_bp": 23.17507466460735,
+     "net_usdt": 32812.11396450572,
+     "win_rate": 0.5061401757188498
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 45300,
+      "trades": 45300,
+      "mean_minus_twin_bp": 23.24562582679788,
+      "mean_net_bp": 13.25534810606319,
+      "mean_gross_bp": 27.0726470199007,
+      "mean_cost_bp": 9.990277720734692,
+      "net_usdt": 60046.72692046625,
+      "win_rate": 0.5153863134657837
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 45300,
+      "trades": 45300,
+      "mean_minus_twin_bp": 23.243504889047152,
+      "mean_net_bp": 6.648637712738518,
+      "mean_gross_bp": 27.0726470199007,
+      "mean_cost_bp": 16.58970131231899,
+      "net_usdt": 30118.32883870549,
+      "win_rate": 0.5107947019867549
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 45300,
+      "trades": 45300,
+      "mean_minus_twin_bp": 23.221799709141845,
+      "mean_net_bp": -13.187033402632771,
+      "mean_gross_bp": 27.0726470199007,
+      "mean_cost_bp": 36.403469318770576,
+      "net_usdt": -59737.26131392645,
+      "win_rate": 0.49690949227373066
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 45300,
+      "trades": 45300,
+      "mean_minus_twin_bp": 23.23916403995508,
+      "mean_net_bp": 2.037743197005752,
+      "mean_gross_bp": 27.0726470199007,
+      "mean_cost_bp": 21.193301928498173,
+      "net_usdt": 9230.976682436058,
+      "win_rate": 0.5078145695364238
+     }
+    }
+   }
+  },
+  "xs_hold24": {
+   "signal": "h24",
+   "execution": "taker",
+   "hold_h": 24,
+   "counts": {
+    "signals": 324196,
+    "skipped_held": 294010,
+    "skipped_entry_missing": 33,
+    "skipped_period_end": 291,
+    "attempts": 29862,
+    "filled": 29862,
+    "missed": 0
+   },
+   "y2025": {
+    "attempts": 18124,
+    "trades": 18124,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.46043919664533217,
+    "mean_minus_twin_bp": 34.19713511244699,
+    "ci_minus_twin_bp": [
+     -15.40684938793218,
+     88.75462528860902
+    ],
+    "mean_twin_bp": -21.93782808203637,
+    "mean_outcome_per_attempt_bp": 12.259307030410625,
+    "ci_outcome_per_attempt_bp": [
+     -37.13605716318988,
+     66.50416312231175
+    ],
+    "mean_timing_twin_bp": -20.55807593057708,
+    "days": 365,
+    "trades_per_day": 49.654794520547945,
+    "mean_net_bp": 12.259307030410625,
+    "ci_net_bp": [
+     -37.13605716318988,
+     66.50416312231175
+    ],
+    "se_boot_bp": 19.929236903740804,
+    "mde80_bp": 69.35132316322864,
+    "mean_gross_bp": 40.004362068180356,
+    "mean_fee_bp": 9.982445053680436,
+    "mean_slip_bp": 11.937835093791534,
+    "mean_fund_bp": -5.824774890297767,
+    "mean_cost_bp": 21.920280147471974,
+    "net_usdt": 22218.76806191622,
+    "win_rate": 0.4993930699624807,
+    "break_even_win_rate": 0.49109258633523034,
+    "exit_share": {
+     "time": 0.9986757890090487,
+     "gap": 0.0013242109909512249
+    },
+    "worst_losing_streak": 52,
+    "max_drawdown_usdt": 29280.480266304156,
+    "peak_open_positions": 191,
+    "coins": 523,
+    "top5_coins": {
+     "AIAUSDT": 7152.876050493665,
+     "FARTCOINUSDT": 3898.1909321515004,
+     "ZEREBROUSDT": 3295.7443170017614,
+     "JELLYJELLYUSDT": 3254.9696193443183,
+     "HIPPOUSDT": 3043.9620952017294
+    },
+    "top5_coins_net_usdt": 20645.743014192976,
+    "worst5_coins": {
+     "ALCHUSDT": -2825.6877116343326,
+     "LIGHTUSDT": -3678.17805781383,
+     "PIPPINUSDT": -4110.805271609193,
+     "ALPACAUSDT": -5140.309406497615,
+     "MYXUSDT": -12627.446830989995
+    },
+    "top5_trades_net_usdt": 13407.291006454812,
+    "by_year": {
+     "2025": {
+      "attempts": 18124,
+      "trades": 18124,
+      "mean_minus_twin_bp": 34.19713511244699,
+      "mean_net_bp": 12.259307030410625,
+      "mean_gross_bp": 40.004362068180356,
+      "mean_cost_bp": 21.920280147471974,
+      "net_usdt": 22218.76806191622,
+      "win_rate": 0.4993930699624807
+     }
+    },
+    "top20_rows": {
+     "attempts": 7174,
+     "trades": 7174,
+     "mean_minus_twin_bp": 33.79671267975669,
+     "mean_net_bp": 11.762716652876199,
+     "mean_gross_bp": 31.280696640905795,
+     "mean_cost_bp": 22.01248588786771,
+     "net_usdt": 8438.572926773386,
+     "win_rate": 0.49944243100083635
+    },
+    "moment_only_rows": {
+     "attempts": 10950,
+     "trades": 10950,
+     "mean_minus_twin_bp": 34.45947580031185,
+     "mean_net_bp": 12.58465309145464,
+     "mean_gross_bp": 45.71975711615002,
+     "mean_cost_bp": 21.859870651435525,
+     "net_usdt": 13780.19513514283,
+     "win_rate": 0.4993607305936073
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 11738,
+    "trades": 11738,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.28343840517975805,
+    "mean_minus_twin_bp": 1.010475367855558,
+    "ci_minus_twin_bp": [
+     -48.68493748066172,
+     47.72520553093805
+    ],
+    "mean_twin_bp": -24.22877315982002,
+    "mean_outcome_per_attempt_bp": -23.218297791964456,
+    "ci_outcome_per_attempt_bp": [
+     -73.0934903219784,
+     23.322933922200022
+    ],
+    "mean_timing_twin_bp": -53.792606009648374,
+    "days": 304,
+    "trades_per_day": 38.61184210526316,
+    "mean_net_bp": -23.218297791964456,
+    "ci_net_bp": [
+     -73.0934903219784,
+     23.322933922200022
+    ],
+    "se_boot_bp": 18.028373960449926,
+    "mde80_bp": 62.73655106202355,
+    "mean_gross_bp": 13.420458555660623,
+    "mean_fee_bp": 9.9945174800204,
+    "mean_slip_bp": 14.213006169298435,
+    "mean_fund_bp": -12.431232698306252,
+    "mean_cost_bp": 24.207523649318833,
+    "net_usdt": -27253.63794820788,
+    "win_rate": 0.5109899471800988,
+    "break_even_win_rate": 0.5239333152021586,
+    "exit_share": {
+     "time": 0.9987220991651048,
+     "gap": 0.0012779008348952122
+    },
+    "worst_losing_streak": 27,
+    "max_drawdown_usdt": 33879.02291383188,
+    "peak_open_positions": 107,
+    "coins": 467,
+    "top5_coins": {
+     "GUAUSDT": 3221.4219519148223,
+     "BRUSDT": 3040.7147875980313,
+     "MYXUSDT": 2815.8671800535158,
+     "STOUSDT": 2614.6262386140666,
+     "HEIUSDT": 1903.1538960655373
+    },
+    "top5_coins_net_usdt": 13595.784054245974,
+    "worst5_coins": {
+     "SYNUSDT": -2899.962123064493,
+     "HUSDT": -2985.2112922806605,
+     "SIRENUSDT": -4044.8549621983752,
+     "RAVEUSDT": -4821.951747381516,
+     "AKEUSDT": -6039.531655152745
+    },
+    "top5_trades_net_usdt": 8498.092120783609,
+    "by_year": {
+     "2026": {
+      "attempts": 11738,
+      "trades": 11738,
+      "mean_minus_twin_bp": 1.010475367855558,
+      "mean_net_bp": -23.218297791964456,
+      "mean_gross_bp": 13.420458555660623,
+      "mean_cost_bp": 24.207523649318833,
+      "net_usdt": -27253.63794820788,
+      "win_rate": 0.5109899471800988
+     }
+    },
+    "top20_rows": {
+     "attempts": 5909,
+     "trades": 5909,
+     "mean_minus_twin_bp": -13.62292394298944,
+     "mean_net_bp": -37.880330755285044,
+     "mean_gross_bp": -9.729442706332811,
+     "mean_cost_bp": 24.238849583266166,
+     "net_usdt": -22383.487443297934,
+     "win_rate": 0.5137925198849214
+    },
+    "moment_only_rows": {
+     "attempts": 5829,
+     "trades": 5829,
+     "mean_minus_twin_bp": 15.844710490137794,
+     "mean_net_bp": -8.35503603518604,
+     "mean_gross_bp": 36.888080198673,
+     "mean_cost_bp": 24.17576778318488,
+     "net_usdt": -4870.150504909944,
+     "win_rate": 0.5081489106193172
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 29862,
+    "trades": 29862,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.390864644029201,
+    "mean_minus_twin_bp": 21.15229511237954,
+    "ci_minus_twin_bp": [
+     -14.315138425628897,
+     60.62989150659355
+    ],
+    "mean_twin_bp": -22.838340885030963,
+    "mean_outcome_per_attempt_bp": -1.6860457726514182,
+    "ci_outcome_per_attempt_bp": [
+     -36.970114320791545,
+     37.56566392268975
+    ],
+    "mean_timing_twin_bp": -33.62260754705862,
+    "days": 669,
+    "trades_per_day": 44.63677130044843,
+    "mean_net_bp": -1.6860457726514182,
+    "ci_net_bp": [
+     -36.970114320791545,
+     37.56566392268975
+    ],
+    "se_boot_bp": 13.815918861372605,
+    "mde80_bp": 48.07771910083261,
+    "mean_gross_bp": 29.55489922476878,
+    "mean_fee_bp": 9.98719042037987,
+    "mean_slip_bp": 12.83214753382569,
+    "mean_fund_bp": -8.421607043214637,
+    "mean_cost_bp": 22.81933795420556,
+    "net_usdt": -5034.869886291664,
+    "win_rate": 0.5039515102806242,
+    "break_even_win_rate": 0.5050047167905187,
+    "exit_share": {
+     "time": 0.9986939923648784,
+     "gap": 0.0013060076351215592
+    },
+    "worst_losing_streak": 52,
+    "max_drawdown_usdt": 40936.0718803116,
+    "peak_open_positions": 191,
+    "coins": 598,
+    "top5_coins": {
+     "AIAUSDT": 7362.363396745453,
+     "FARTCOINUSDT": 4016.8957025751124,
+     "JELLYJELLYUSDT": 3553.909620509562,
+     "GUAUSDT": 3221.4219519148223,
+     "STOUSDT": 3113.2896421420005
+    },
+    "top5_coins_net_usdt": 21267.88031388695,
+    "worst5_coins": {
+     "RAVEUSDT": -4821.951747381516,
+     "ALPACAUSDT": -5140.309406497615,
+     "AKEUSDT": -5463.149048262585,
+     "PIPPINUSDT": -6140.597117649925,
+     "MYXUSDT": -9811.579650936479
+    },
+    "top5_trades_net_usdt": 13409.849248777688,
+    "by_year": {
+     "2025": {
+      "attempts": 18124,
+      "trades": 18124,
+      "mean_minus_twin_bp": 34.19713511244699,
+      "mean_net_bp": 12.259307030410625,
+      "mean_gross_bp": 40.004362068180356,
+      "mean_cost_bp": 21.920280147471974,
+      "net_usdt": 22218.76806191622,
+      "win_rate": 0.4993930699624807
+     },
+     "2026": {
+      "attempts": 11738,
+      "trades": 11738,
+      "mean_minus_twin_bp": 1.010475367855558,
+      "mean_net_bp": -23.218297791964456,
+      "mean_gross_bp": 13.420458555660623,
+      "mean_cost_bp": 24.207523649318833,
+      "net_usdt": -27253.63794820788,
+      "win_rate": 0.5109899471800988
+     }
+    },
+    "top20_rows": {
+     "attempts": 13083,
+     "trades": 13083,
+     "mean_minus_twin_bp": 12.379405272907592,
+     "mean_net_bp": -10.658804950335973,
+     "mean_gross_bp": 12.758269567388025,
+     "mean_cost_bp": 23.018033780255507,
+     "net_usdt": -13944.914516524555,
+     "win_rate": 0.5059237178017274
+    },
+    "moment_only_rows": {
+     "attempts": 16779,
+     "trades": 16779,
+     "mean_minus_twin_bp": 27.992733623006615,
+     "mean_net_bp": 5.310235788922395,
+     "mean_gross_bp": 42.651645503302205,
+     "mean_cost_bp": 22.66440991962594,
+     "net_usdt": 8910.044630232886,
+     "win_rate": 0.5024137314500268
+    }
+   },
+   "sensitivity": {
+    "slip_x0": {
+     "pooled_2025_26": {
+      "attempts": 29862,
+      "trades": 29862,
+      "mean_minus_twin_bp": 21.158663313684524,
+      "mean_net_bp": 11.173051910305237,
+      "mean_gross_bp": 29.55489922476878,
+      "mean_cost_bp": 9.985611403379286,
+      "net_usdt": 33364.9676145535,
+      "win_rate": 0.511050833835644
+     }
+    },
+    "slip_x0.5": {
+     "pooled_2025_26": {
+      "attempts": 29862,
+      "trades": 29862,
+      "mean_minus_twin_bp": 21.156678084928135,
+      "mean_net_bp": 4.744712238640586,
+      "mean_gross_bp": 29.55489922476878,
+      "mean_cost_bp": 16.401272901943504,
+      "net_usdt": 14168.659687028518,
+      "win_rate": 0.5078025584354698
+     }
+    },
+    "slip_x2": {
+     "pooled_2025_26": {
+      "attempts": 29862,
+      "trades": 29862,
+      "mean_minus_twin_bp": 21.136335021812357,
+      "mean_net_bp": -14.5548876720842,
+      "mean_gross_bp": 29.55489922476878,
+      "mean_cost_bp": 35.66274932243003,
+      "net_usdt": -43463.80556637784,
+      "win_rate": 0.497521934230795
+     }
+    },
+    "fee_0.0004": {
+     "pooled_2025_26": {
+      "attempts": 29862,
+      "trades": 29862,
+      "mean_minus_twin_bp": 21.15260967009134,
+      "mean_net_bp": 0.311392311424556,
+      "mean_gross_bp": 29.55489922476878,
+      "mean_cost_bp": 20.821899870129588,
+      "net_usdt": 929.8797203760092,
+      "win_rate": 0.5055254169178219
+     }
+    }
+   }
+  },
+  "D_hold_taker": {
+   "signal": "dhold",
+   "execution": "taker",
+   "hold_h": 4,
+   "counts": {
+    "signals": 206116,
+    "skipped_held": 126510,
+    "skipped_entry_missing": 22,
+    "skipped_period_end": 19,
+    "attempts": 79565,
+    "filled": 79565,
+    "missed": 0
+   },
+   "y2025": {
+    "attempts": 45942,
+    "trades": 45942,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.4361151016499064,
+    "mean_minus_twin_bp": 12.324835602302116,
+    "ci_minus_twin_bp": [
+     -3.772596356715304,
+     35.60788459333109
+    ],
+    "mean_twin_bp": -22.75130446069625,
+    "mean_outcome_per_attempt_bp": -10.42646885839414,
+    "ci_outcome_per_attempt_bp": [
+     -26.488442012033417,
+     12.804971746144869
+    ],
+    "mean_timing_twin_bp": -17.749043478280075,
+    "days": 365,
+    "trades_per_day": 125.86849315068493,
+    "mean_net_bp": -10.42646885839414,
+    "ci_net_bp": [
+     -26.488442012033417,
+     12.804971746144869
+    ],
+    "se_boot_bp": 7.474339929813965,
+    "mde80_bp": 26.00979487614272,
+    "mean_gross_bp": 13.524512479174378,
+    "mean_fee_bp": 9.996923129822271,
+    "mean_slip_bp": 12.753468982010451,
+    "mean_fund_bp": -1.200589225735791,
+    "mean_cost_bp": 22.75039211183272,
+    "net_usdt": -47901.28322923435,
+    "win_rate": 0.495254886596143,
+    "break_even_win_rate": 0.5092700531113546,
+    "exit_share": {
+     "time": 0.999564668495059,
+     "gap": 0.00043533150494101257
+    },
+    "worst_losing_streak": 37,
+    "max_drawdown_usdt": 73928.66094502973,
+    "peak_open_positions": 174,
+    "coins": 517,
+    "top5_coins": {
+     "CHILLGUYUSDT": 2279.0381793723022,
+     "ZEREBROUSDT": 2244.5109666940725,
+     "TROYUSDT": 1833.7803088443832,
+     "DOODUSDT": 1754.1197405014366,
+     "1000SATSUSDT": 1623.1481898323364
+    },
+    "top5_coins_net_usdt": 9734.597385244531,
+    "worst5_coins": {
+     "NAORISUSDT": -3352.456092246457,
+     "ALCHUSDT": -3441.1045279182204,
+     "LIGHTUSDT": -3717.9066130812835,
+     "FARTCOINUSDT": -4245.121735555873,
+     "MYXUSDT": -6648.872033485978
+    },
+    "top5_trades_net_usdt": 4518.232658009828,
+    "by_year": {
+     "2025": {
+      "attempts": 45942,
+      "trades": 45942,
+      "mean_minus_twin_bp": 12.324835602302116,
+      "mean_net_bp": -10.42646885839414,
+      "mean_gross_bp": 13.524512479174378,
+      "mean_cost_bp": 22.75039211183272,
+      "net_usdt": -47901.28322923435,
+      "win_rate": 0.495254886596143
+     }
+    },
+    "top20_rows": {
+     "attempts": 32114,
+     "trades": 32114,
+     "mean_minus_twin_bp": 1.042359357200768,
+     "mean_net_bp": -21.088449034575397,
+     "mean_gross_bp": 0.6435327078431732,
+     "mean_cost_bp": 22.12929085049144,
+     "net_usdt": -67723.44522963543,
+     "win_rate": 0.486423366755932
+    },
+    "moment_only_rows": {
+     "attempts": 13828,
+     "trades": 13828,
+     "mean_minus_twin_bp": 38.52713833119889,
+     "mean_net_bp": 14.334800405265472,
+     "mean_gross_bp": 43.43916278120867,
+     "mean_cost_bp": 24.19283106950656,
+     "net_usdt": 19822.162000401095,
+     "win_rate": 0.5157651142609199
+    }
+   },
+   "y2026_jan_oct": {
+    "attempts": 33623,
+    "trades": 33623,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.3296850370282247,
+    "mean_minus_twin_bp": 5.042960989107297,
+    "ci_minus_twin_bp": [
+     -6.763857017182161,
+     16.390678554164563
+    ],
+    "mean_twin_bp": -25.15966730846843,
+    "mean_outcome_per_attempt_bp": -20.116706319361132,
+    "ci_outcome_per_attempt_bp": [
+     -32.013565146201195,
+     -8.892263122992778
+    ],
+    "mean_timing_twin_bp": -23.34133697301685,
+    "days": 304,
+    "trades_per_day": 110.60197368421052,
+    "mean_net_bp": -20.116706319361132,
+    "ci_net_bp": [
+     -32.013565146201195,
+     -8.892263122992778
+    ],
+    "se_boot_bp": 4.463010503560451,
+    "mde80_bp": 15.530734328076916,
+    "mean_gross_bp": 7.589384547310867,
+    "mean_fee_bp": 9.998579977018903,
+    "mean_slip_bp": 15.163177919127088,
+    "mean_fund_bp": -2.5443329705260083,
+    "mean_cost_bp": 25.16175789614599,
+    "net_usdt": -67638.40165758794,
+    "win_rate": 0.4833893465782351,
+    "break_even_win_rate": 0.5053439511287353,
+    "exit_share": {
+     "time": 0.9996728429943789,
+     "gap": 0.0003271570056211522
+    },
+    "worst_losing_streak": 45,
+    "max_drawdown_usdt": 68513.51855537338,
+    "peak_open_positions": 92,
+    "coins": 460,
+    "top5_coins": {
+     "LSKUSDT": 2479.5128614198698,
+     "ESPORTSUSDT": 1982.0902154311805,
+     "BEATUSDT": 1709.9209035591418,
+     "LYNUSDT": 1490.6271310515824,
+     "DAMUSDT": 1316.442632880098
+    },
+    "top5_coins_net_usdt": 8978.593744341872,
+    "worst5_coins": {
+     "NFPUSDT": -2635.1740802657914,
+     "EVAAUSDT": -3345.379440638546,
+     "SIRENUSDT": -3739.0882056790256,
+     "AINUSDT": -3796.3841842498696,
+     "BTWUSDT": -4144.268888523114
+    },
+    "top5_trades_net_usdt": 6597.010590534146,
+    "by_year": {
+     "2026": {
+      "attempts": 33623,
+      "trades": 33623,
+      "mean_minus_twin_bp": 5.042960989107297,
+      "mean_net_bp": -20.116706319361132,
+      "mean_gross_bp": 7.589384547310867,
+      "mean_cost_bp": 25.16175789614599,
+      "net_usdt": -67638.40165758794,
+      "win_rate": 0.4833893465782351
+     }
+    },
+    "top20_rows": {
+     "attempts": 25996,
+     "trades": 25996,
+     "mean_minus_twin_bp": 5.837685461253598,
+     "mean_net_bp": -18.502616331590215,
+     "mean_gross_bp": 6.535975532568405,
+     "mean_cost_bp": 24.341057544986533,
+     "net_usdt": -48099.401415601926,
+     "win_rate": 0.48442068010463146
+    },
+    "moment_only_rows": {
+     "attempts": 7627,
+     "trades": 7627,
+     "mean_minus_twin_bp": 2.3342082189597524,
+     "mean_net_bp": -25.618198822585562,
+     "mean_gross_bp": 11.17984223018028,
+     "mean_cost_bp": 27.959047305971758,
+     "net_usdt": -19539.000241986007,
+     "win_rate": 0.47987413137537693
+    }
+   },
+   "pooled_2025_26": {
+    "attempts": 79565,
+    "trades": 79565,
+    "missed": 0,
+    "filled_share": 1.0,
+    "filled_share_long": 1.0,
+    "filled_share_short": 1.0,
+    "long_share": 0.391139320052787,
+    "mean_minus_twin_bp": 9.247622378906783,
+    "ci_minus_twin_bp": [
+     -2.4978829323253877,
+     23.56208281802835
+    ],
+    "mean_twin_bp": -23.769043215558867,
+    "mean_outcome_per_attempt_bp": -14.521420836652078,
+    "ci_outcome_per_attempt_bp": [
+     -26.241526716312865,
+     -0.1361602914851761
+    ],
+    "mean_timing_twin_bp": -20.111793279992593,
+    "days": 669,
+    "trades_per_day": 118.93124065769805,
+    "mean_net_bp": -14.521420836652078,
+    "ci_net_bp": [
+     -26.241526716312865,
+     -0.1361602914851761
+    ],
+    "se_boot_bp": 4.83646277256404,
+    "mde80_bp": 16.830302852391437,
+    "mean_gross_bp": 11.01641461638236,
+    "mean_fee_bp": 9.997623289104522,
+    "mean_slip_bp": 13.771776574452764,
+    "mean_fund_bp": -1.7684355894771533,
+    "mean_cost_bp": 23.76939986355729,
+    "net_usdt": -115539.68488682226,
+    "win_rate": 0.49024068371771506,
+    "break_even_win_rate": 0.5080206477733503,
+    "exit_share": {
+     "time": 0.9996103814491296,
+     "gap": 0.00038961855087035757
+    },
+    "worst_losing_streak": 45,
+    "max_drawdown_usdt": 142028.7160628381,
+    "peak_open_positions": 174,
+    "coins": 598,
+    "top5_coins": {
+     "BEATUSDT": 2775.049348915851,
+     "ESPORTSUSDT": 2341.2385089375125,
+     "CHILLGUYUSDT": 2279.0381793723022,
+     "LSKUSDT": 2152.7209532800357,
+     "TROYUSDT": 1833.7803088443832
+    },
+    "top5_coins_net_usdt": 11381.827299350085,
+    "worst5_coins": {
+     "BTWUSDT": -4144.268888523114,
+     "FARTCOINUSDT": -4216.914036364389,
+     "LIGHTUSDT": -4227.794196352399,
+     "NAORISUSDT": -4804.216970584034,
+     "MYXUSDT": -6740.2398549558075
+    },
+    "top5_trades_net_usdt": 6956.439050175611,
+    "by_year": {
+     "2025": {
+      "attempts": 45942,
+      "trades": 45942,
+      "mean_minus_twin_bp": 12.324835602302116,
+      "mean_net_bp": -10.42646885839414,
+      "mean_gross_bp": 13.524512479174378,
+      "mean_cost_bp": 22.75039211183272,
+      "net_usdt": -47901.28322923435,
+      "win_rate": 0.495254886596143
+     },
+     "2026": {
+      "attempts": 33623,
+      "trades": 33623,
+      "mean_minus_twin_bp": 5.042960989107297,
+      "mean_net_bp": -20.116706319361132,
+      "mean_gross_bp": 7.589384547310867,
+      "mean_cost_bp": 25.16175789614599,
+      "net_usdt": -67638.40165758794,
+      "win_rate": 0.4833893465782351
+     }
+    },
+    "top20_rows": {
+     "attempts": 58110,
+     "trades": 58110,
+     "mean_minus_twin_bp": 3.187589049180761,
+     "mean_net_bp": -19.93165490367189,
+     "mean_gross_bp": 3.279566844335294,
+     "mean_cost_bp": 23.118743388610433,
+     "net_usdt": -115822.84664523735,
+     "win_rate": 0.48552744794355535
+    },
+    "moment_only_rows": {
+     "attempts": 21455,
+     "trades": 21455,
+     "mean_minus_twin_bp": 25.660977624321806,
+     "mean_net_bp": 0.13197937935916262,
+     "mean_gross_bp": 31.971353979405198,
+     "mean_cost_bp": 25.531676617654785,
+     "net_usdt": 283.1617584150834,
+     "win_rate": 0.5030062922395712
+    }
+   }
+  }
+ }
+}

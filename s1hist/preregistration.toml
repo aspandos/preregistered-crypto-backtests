@@ -1,0 +1,240 @@
+# S1 history backtest: candidate versions of the live paper rule S1 on Binance 1m klines. Pre-registration.
+# Written 28 Nov 2026, about 13:50 UTC, before any 1m kline file was downloaded and before anyone computed an
+# S1-style return on historical data. What had been seen at that moment is listed in [s1hist.disclosure].
+#
+# Why this study exists: the live paper rule S1 (preregistration.toml [paper.rules.S1_flow_momentum]) was
+# losing its fees with about zero gross edge. The owner asked to edit the rules; the advice was not to retune on a
+# few dozen live trades but to test cost-motivated versions on history first, and the owner agreed
+# to backtest first. The live runs R1 (BTC S1 + S2), R2 (ETH S1) and R3 (SOL S1) keep running untouched: this study changes
+# nothing in paper.py, preregistration.toml or paper_runs.toml.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report (s1hist/report.md).
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[s1hist]
+symbol = "BTCUSDT"
+venue = "Binance USD-M perpetual BTCUSDT, taker (market) fills"
+method = "copied from the day-trade backtest (daytrade/preregistration.toml, CRITERIA.md section 5) wherever it applies"
+capital_usdt = 10000
+notional_usdt = 10000            # 1x: every trade has the same notional; no compounding, no sizing
+one_position_per_variant = true  # each variant is its own book and is scored on its own
+cooldown_s = 60                  # as live S1: no new signal until 60 s after the last exit
+timezone = "UTC for every clock time below"
+
+[s1hist.costs]
+taker_fee = 0.0005               # per side, VIP0, no BNB discount (same as [paper], carry and day-trade)
+slippage_bps = 1.0               # per side, adverse, on top of the fee (same as day-trade)
+round_trip = "2 x (5 bp + 1 bp) = 12 bp of notional"
+# Funding: charged or paid at every Binance settlement time F with entry_time < F < exit_time, where entry_time is
+# the start of the entry bar and exit_time is the end of the exit bar. Amount = direction x rate x mark / entry fill,
+# with mark = the open of the 5m mark-price bar starting at F (already on disk); if that bar is missing, the perp
+# 1m open at F; if that is missing too, the entry fill. A long pays when rate > 0.
+funding = "applied at each settlement strictly inside the holding interval"
+# Reported next to the scored numbers, never scored.
+sensitivity = ["slippage_bps = 0", "slippage_bps = 2", "taker_fee = 0.0004",
+               "target first when the stop and the target are both inside one bar"]
+
+[s1hist.signal]
+# Per 1m perp bar t: net_t = taker buy base volume - taker sell base volume = 2 x taker_buy_volume_t - volume_t (BTC).
+# z_t = (net_t - mean(net over bars t-30 .. t-1)) / sample sd (ddof 1) of the same 30 bars.
+# The value exists only when bars t-30 .. t all exist and the sd is > 0. It is known at the close of bar t.
+net = "2 * taker_buy_volume - volume, per 1m bar, base units"
+window_bars = 30
+z = "(net_t - mean(net[t-30:t])) / std(net[t-30:t], ddof=1)"
+direction = "sign(z_t): follow the burst"
+# Differences from live S1 that history forces, each disclosed in the report:
+# 1. Live checks every second on a sliding 60 s window; history only has fixed 1m boundaries, so a burst that
+#    straddles two minutes can be missed and the history version fires less often.
+# 2. Live also requires the sign of the top-10 book imbalance to agree. Binance Vision has no top-10 book history,
+#    so no variant here has a book condition.
+# 3. Live fills at the best bid/ask after a 200 ms latency; history fills at the next 1m open plus 1 bp slippage.
+live_differences = ["1m fixed windows instead of a 60 s window checked every second", "no book-imbalance condition", "next-bar open fill instead of bid/ask after latency"]
+
+[s1hist.fills]
+# A signal at the close of bar t enters at the OPEN of bar t+1 (the entry bar e), moved 1 bp against the trade:
+# entry fill pe = open_e x (1 + direction x 0.0001). The fee is charged on both fill notionals.
+entry = "open of the next 1m bar after the signal bar, 1 bp adverse"
+# Exit levels are measured from the entry fill, as live S1 does: target = pe x (1 + direction x take_profit),
+# stop = pe x (1 - direction x stop_loss). From the entry bar e onward, each 1m bar's high and low are checked:
+# - stop touched (low <= stop for a long, high >= stop for a short): exit at the stop level, or at the bar's open
+#   if the bar opened beyond it (a gap);
+# - else target touched: exit at the target level (never better, even after a gap);
+# - both touched in the same bar: the stop counts (conservative);
+# - else at the time stop: exit at the CLOSE of the bar that ends hold_min after the entry (bar e + hold - 1).
+# Every exit fill is moved 1 bp against the trade. A TP or SL exit is taken as happening at the end of its bar
+# (for funding and the cooldown).
+exits = "1m high/low; stop before target in the same bar; time stop at the close of bar e + hold - 1"
+# Missing 1m bars: no signal at bar t unless bars t-30 .. t+1 exist (for V3 and V4 also the other market's
+# t-30 .. t). During a hold, a missing bar can't trigger anything; if the time-stop bar is missing, the trade
+# exits at the OPEN of the first existing bar after it. Counts of missing bars and affected trades are reported.
+missing_bars = "checked on the bars that exist; a missing time-stop bar exits at the next existing open"
+
+[s1hist.data]
+# New download, Binance Vision monthly zips 2020-11 .. 2026-10 (one month of warm-up before train), each checked
+# against its .CHECKSUM, read in memory, never extracted. Listed at about 13:47 UTC on 28 Nov 2026 (names and sizes
+# only): 288 files, 543.1 MB. Folders are new (data/raw/s1hist_*); no other study's folder is written.
+#   s1hist_btc_perp_1m  futures/um/monthly/klines/BTCUSDT/1m   72 files  135.3 MB   all variants
+#   s1hist_btc_spot_1m  spot/monthly/klines/BTCUSDT/1m         72 files  156.0 MB   V4
+#   s1hist_eth_perp_1m  futures/um/monthly/klines/ETHUSDT/1m   72 files  136.7 MB   V3
+#   s1hist_sol_perp_1m  futures/um/monthly/klines/SOLUSDT/1m   72 files  115.1 MB   V3
+# Already on disk, no download: BTC funding (carry_funding_early + funding) and BTC mark 5m (carry_mark_5m_early
+# + mark_5m), as in the day-trade study.
+download_mb = 543.1
+needs_owner_yes = "over the ~300 MB line, so the download waits for the owner's yes"
+
+[s1hist.periods]
+# Same split as the day-trade study. A trade belongs to the period of its entry bar's UTC date. No entry is taken
+# whose longest possible hold (the time stop) would end after the period's last minute; this depends on the clock
+# only. The z window's warm-up uses bars before the period start.
+train = ["2020-12-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+# The train run loads no bar or funding after 2024-12-31 23:59:59 UTC. The test period is scored once, for all
+# variants together. Every scoring run is appended to out/s1hist_test_runs.jsonl and listed in s1hist/report.md.
+train_use = "code checks only: trade counts, the twin nets minus the costs, the no-lookahead test, cost and funding arithmetic, missing-bar counts. No parameter is chosen on train; any change is an amendment and a new counted variant."
+
+# ---------------------------------------------------------------------------------------------
+# Variants: 6, the maximum the brief allowed (V0 to V4 plus one combination). Parameters are fixed here.
+# Every variant: one position at a time, cooldown 60 s, direction sign(z), costs and fills as above.
+
+[s1hist.variants.V0_replication]
+idea = "live S1 as close as 1m history allows; expected near zero gross, like live"
+z_min = 3.0
+take_profit = 0.0030
+stop_loss = 0.0020
+hold_min = 10
+
+[s1hist.variants.V1_strong_burst]
+idea = "fewer, stronger bursts: if a burst carries information, a stronger one should move price further against the same fixed 12 bp cost"
+z_min = 4.0
+take_profit = 0.0030
+stop_loss = 0.0020
+hold_min = 10
+
+[s1hist.variants.V2_long_hold]
+idea = "a bigger bracket and a longer hold: the 12 bp round trip is about half of the 25 bp mean bracket width of S1 (30 and 20 bp); doubling the bracket halves that share"
+z_min = 3.0
+take_profit = 0.0060
+stop_loss = 0.0040
+hold_min = 60
+
+[s1hist.variants.V3_cross_asset]
+idea = "a market-wide burst: BTC, ETH and SOL perp flow all bursting the same way in the same minute is less likely to be one order being absorbed"
+z_min = 3.0
+other_markets = ["ETHUSDT perp", "SOLUSDT perp"]
+other_rule = "each other market's own z (same formula on its own 1m bars) has the same sign as BTC's and |z| >= 3, in the same minute t"
+take_profit = 0.0030
+stop_loss = 0.0020
+hold_min = 10
+
+[s1hist.variants.V4_spot_agrees]
+idea = "spot-perp agreement (the spot-vs-perp taker flow idea from the CoinGlass indicator list): a perp burst that spot buyers or sellers join"
+z_min = 3.0
+other_markets = ["BTCUSDT spot"]
+other_rule = "spot z (same formula on Binance spot BTCUSDT 1m bars) has the same sign as the perp z and |z| >= 3, in the same minute t"
+why_not_bare_sign = "during a perp burst the spot flow sign almost always agrees, so a bare sign check would hardly filter anything"
+take_profit = 0.0030
+stop_loss = 0.0020
+hold_min = 10
+
+[s1hist.variants.V5_strong_and_long]
+idea = "the one combination: V1 and V2 together, the two purely cost-motivated changes (fewer, larger trades)"
+z_min = 4.0
+take_profit = 0.0060
+stop_loss = 0.0040
+hold_min = 60
+
+# ---------------------------------------------------------------------------------------------
+[s1hist.baseline]
+# No-skill twin, as in the day-trade study: a random direction with the same entry bar, the same exit time and the
+# same raw exit price as the variant's trade. Its expected value over the random draw (the mean of the long and the
+# short version) is used, so no seed is needed. It is about minus the costs (12 bp) on every trade.
+twin = "expected value of a random direction, same entry, same exit time and raw exit price"
+# Also reported, not scored: the bracket twin, a random direction with its OWN target, stop and time stop from the
+# same entry bar (the live S1 twin works this way), as the mean of its long and short versions.
+bracket_twin = "reported only, for comparison with the live twin"
+
+[s1hist.scoring]
+unit = "net return per trade in bp of notional, after fees, slippage and funding"
+# Inference: trades are grouped by the UTC day they're entered. Moving-block bootstrap over calendar days of the
+# period (blocks of 7 consecutive days, 2000 reps, seed 0). Each replicate's statistic is sum(net) / trades.
+bootstrap = "moving block, 7 calendar days, 2000 reps, seed 0"
+# Six variants are tested once each, so each interval is 1 - 0.05 / 6 = 99.17% (two-sided 5% split over 6, Bonferroni).
+interval = 0.991667
+rule_minus_twin = "per trade: variant net - twin expected net, same bootstrap"
+per_year = "sum of net per calendar year (2025, and 2026 to 31 Oct), in USDT and % of capital"
+worst_month = "lowest calendar-month sum of net, USDT"
+max_drawdown = "largest fall of equity from its running peak; equity = capital + realized net + open position marked at each 1m perp close (exit cost included at the mark), within the period"
+# Power check, per variant and period: the smallest true net edge this test would detect 80% of the time at its
+# interval, from the bootstrap's own spread (so clustered bursts count): MDE80 = (z(1 - 0.05/12) + z(0.80)) x SE,
+# SE = sd of the 2000 bootstrap replicates of mean net per trade. About 3.48 x SE. It doesn't change the verdict.
+power = "MDE80 = (2.638 + 0.842) x bootstrap SE of mean net per trade"
+also_reported = ["trades, signals blocked by an open position or the cooldown, and trades per day",
+                 "exit shares: target, stop, time stop, and stop-and-target in the same bar",
+                 "hit rate", "mean gross, mean cost and mean funding per trade", "mean holding time", "long share",
+                 "the bracket twin", "the sensitivity costs", "missing-bar counts"]
+
+[s1hist.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026 (via the main session), before any result existed: the day-trade bar
+# (CRITERIA.md section 5) with the interval for 6 tests and a 30-trade floor. It becomes binding only as a CRITERIA.md
+# section, a dated amendment, after the owner's yes; this file then gets an amendment that says so.
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean net per trade > 0 and its 99.17% interval is above zero",
+  "2. Test: mean (variant - twin) per trade has its 99.17% interval above zero",
+  "3. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "4. Train: mean net per trade > 0 (point estimate)",
+  "5. Test: max drawdown < 20% of capital (2,000 USDT at 1x notional)",
+]
+min_test_trades = 30             # fewer test trades: inconclusive whatever the mean (too few to call)
+fail_if = "at least 30 test trades and test mean net per trade <= 0"
+inconclusive = "anything else: fewer than 30 test trades, or a positive test mean that misses one of 1-5"
+
+[s1hist.going_live]
+# A pass here changes nothing live by itself. paper.py hard-codes S1's z threshold (3) and has no spot, ETH or SOL
+# condition, and the bracket lives in preregistration.toml [paper.rules]. Going live would need, decided later by
+# the owner: a new paper.py version and rule parameters, registered with `lmap paper-register` as a new version
+# (it counts as a version tried under [paper.loop]); its own planned trade count, 60-day deadline and pass bar; and
+# no change while R1, R2 and R3 run unless the owner abandons them. The live book condition is untested here.
+note = "a historical pass is a reason for a new registered paper run, nothing more"
+
+[s1hist.disclosure]
+# What had been seen when the variants above were chosen (28 Nov 2026, before 13:50 UTC):
+live_seen = """The live paper run R1 on BTC, rule S1, interim: 28 trades at -34.49 USDT net, which is -6.56 USDT gross
+(about zero) minus 28.00 USDT of fees; 21 of 28 trades ended on the 10 min time stop; the random-direction twins made
++3.7 USDT gross (numbers as relayed by the main session). An earlier interim at 13:00 UTC: 26 trades at -1.09 USDT a
+trade, twins -0.90, 81% time stops. R2 (ETH) and R3 (SOL) had no trade reported to this session."""
+variant_origin = """The five ideas (a replication, a stronger burst, a longer hold with wider exits, cross-asset
+agreement, spot-perp agreement, and at most one combination) were set by the main session's brief after those live
+numbers were seen. They come from the cost structure: a 12 bp round trip against a 30/20 bp bracket held about
+10 min, plus the spot-vs-perp flow idea from the CoinGlass indicator list. The 21 of 28 time stops were seen, and
+they are one reason a longer hold is tested. No variant or parameter was chosen by looking at which live trades won
+or lost. This session fixed the exact parameters (z >= 4 rather than 5, 60 min with 0.6% / 0.4%, the |z| >= 3
+agreement rule for ETH, SOL and spot, the V1 + V2 combination) from the same cost argument, with no historical 1m
+number in hand."""
+history_seen = """No 1m kline had been downloaded or read by any study in this project. BTC perp 5m klines (which
+carry the taker-buy column) had been used by the map study (taker side split) and by the day-trade study, whose test
+period was scored at 11:42 UTC: rules D1-D3 had about zero gross edge on 5m bars in 2025-2026. Nobody had computed a
+flow-burst z-score or an S1-style return on history. The live chart replays S1 on the last 48 h of recorder data
+(late Nov 2026), outside both periods. The general BTC price path of 2025-2026 is public knowledge."""
+
+[amendments]
+# None yet.
+# 1. 28 Nov 2026, about 13:56 UTC: the owner approved the 543 MB
+# download and the pass bar as written. The question
+#    listed all six variants (V3 included), the day-trade bar at 99.17% intervals and the 30-test-trade floor.
+#    [s1hist.pass_bar] above is binding unchanged, the 20% drawdown check (5) included; it is CRITERIA.md section 6.
+#    At that moment no 1m file had been downloaded and no S1-style number on real data existed.
+#    Correction, nothing changed: the CRITERIA.md amendment committed with this file says "about 13:55 UTC";
+#    the commit (781333b) was at 13:49:55 UTC.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T13:56Z"
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = 0.20
+download_agreed_mb = 543.1
+# 2. 28 Nov 2026, about 14:15 UTC, after the test scoring: a correction only, nothing scored changes. [s1hist.signal]
+#    says live S1 fills "after a 200 ms latency"; preregistration.toml [paper] latency_ms is 250. No history fill
+#    used the latency.

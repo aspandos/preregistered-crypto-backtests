@@ -1,0 +1,2 @@
+{"utc": "2026-11-28T14:54:08Z", "event": "started", "git_head": "03ca57a", "dirty_files": [], "note": "first scoring, after the pass bar was agreed (91a5120) and code checks (03ca57a)"}
+{"utc": "2026-11-28T14:54:51Z", "event": "finished", "git_head": "03ca57a", "verdict": "fail", "mean_net_bp": -11.411964393171576}

@@ -1,0 +1,227 @@
+# Funding carry across coins (fundcarry): candidates A and B of research/all-trades-2026-11-29.md section 8.
+# Pre-registration, written 29 Nov 2026 between about 16:40 and 17:10 UTC, before any code of this study existed and
+# before any return of either rule was computed on real data. What had been seen is listed in [disclosure].
+#
+# Why this study exists: the owner asked about funding rates (29 Nov 2026). Funding is the only
+# steady positive source the project has found: spot-hedged carry made 2-4% a year on 2023-26 for BTC and ETH and
+# lost no calendar year, but missed the 5% bar. Unhedged funding trades lost the funding back on price. This study
+# asks whether the same hedge pays more when it is spread over coins by their funding:
+#   A. BTC, ETH and SOL, weighted each Monday by the trailing 7-day funding (a coin with funding <= 0 is closed);
+#   B. the 5 liquid alt perps with the highest trailing 7-day funding that have a Binance spot USDT pair.
+#
+# Honest odds, stated before any number: A is bounded by what per-coin carry gave (about 3-5% a year on 2023-26).
+# B collects more funding but carries basis, delisting and thin-spot risks that no BTC study had.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every version is listed in fundcarry/report.md and in research/ledger.toml.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens fundcarry/report.md and in the first screen sees, per calendar year, the return after all costs of A (and B once run) next to its twins and the 5% bar, with one line saying pass, fail or inconclusive and why.",
+  "2. A reader checks that nothing was tuned: this file's commit is older than every result file, A and B have no parameter chosen on data, 2025-Oct 2026 is labelled seen, and every run is logged in out/fundcarry_runs.jsonl.",
+  "3. A later session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_fundcarry.py` with no network and no real data, and the synthetic tests show that weights use only funding settled before Monday 00:00, that the hedge cancels price, the funding sign, and that the engine matches the carry study's book on one coin.",
+  "4. If a version passes, the four challenges in [challenge] are already written here, so nobody can soften them after seeing the number.",
+]
+
+[disclosure]
+# What had been seen before this file was written. Nothing of A's or B's own returns.
+seen = [
+  "Per-coin spot-hedged carry for BTC, ETH and SOL, always-on and on/off, every calendar year 2019/2020-2026 (carry/report.md, alt/report.md, research/all-trades-2026-11-29.md section 3). So every year of A's data has been seen through its single-coin parts; A's weighting rule has never been computed.",
+  "Mean BTC funding 16.4% a year on notional in 2019-22 and 7.2% in 2023-26 (carry study).",
+  "The crowd cross-section X1/X2 (unhedged fades of the top-50 funding extremes, 2020-12..2026-10): +11 to +30 bp of funding per trade on train, +32/+81 bp on test, lost on price. It mostly shorted meme perps with high funding (FARTCOIN, TRUMP, PIPPIN, POPCAT).",
+  "The all-trades analysis read the 2025-01-01..2026-10-31 period in aggregate for every study, so that period is seen for any rule designed now.",
+  "No spot data for alts has been downloaded or looked at. No hedged alt book has been computed.",
+]
+
+[common]
+venue = "Binance spot (long leg) + Binance USD-M perpetual of the same coin (short leg)"
+capital_usdt = 10000
+leverages = [1, 2, 3]            # short-leg leverage; one book per leverage, same prices
+scored_leverage = 2
+reserve_frac = 0.25              # USDT pool target = 0.25 x total spot notional (shared by all coins of a book)
+spot_taker = 0.0010              # VIP0, as carry/preregistration.toml
+perp_taker = 0.0005
+timezone = "UTC for every clock time"
+decision = "the period start, then every Monday 00:00 UTC"
+# Trailing funding of a coin at decision time D: the sum of the rates settled in [D - 7 d, D), strictly before D.
+# The settlement at D itself is paid to the position held before the decision and is not in the weights.
+# It is a sum, so a coin on a 4 h or 1 h funding interval counts every settlement it had.
+trailing_funding = "sum of settled rates with settlement time in [D - 7 days, D)"
+# One book: a USDT pool plus, per coin, spot qty qs, an isolated short of qp (same coin units, so 1:1 hedge),
+# its average entry and its isolated wallet. NAV = liquidation value: spot sold at the close minus slippage and the
+# spot fee, each short bought back at the close plus slippage and the perp fee, plus wallets and the pool. Every
+# return is on the whole capital and includes the cost of getting out.
+nav = "liquidation value incl. exit fees and slippage, carry/preregistration.toml [carry.scoring]"
+# At a decision: V = NAV at the fill bar before trading. Target per coin with weight w: q = w V / (P (1 + 1/L + r)),
+# P = that coin's mark close (A) or perp open (B). Coins that shrink or close trade first, then coins that grow or
+# open. Then each held short's margin is set to q P / L: topped up from the pool, or the surplus moved to the pool,
+# where only realized margin can leave (removable = min(wallet, equity) - q P / L when positive), so unrealized
+# profit stays on the short, as on Binance.
+targets = "q = w V / (P (1 + 1/L + reserve_frac)); shrink first, then grow; margin set to q P / L"
+# Between decisions, at every funding settlement T of a held coin (the carry rule, carry/preregistration.toml
+# [carry.rebalance]): 1. pay qp x price(T) x rate into the coin's wallet; 2. liquidation test on that bar's high;
+# 3. if lev >= L + 1, top up from the pool to lev = L; if the pool can't, resize every coin to the week's weights at
+# that bar (V re-measured); if the coin's short was liquidated since its last check, the same resize re-opens it.
+# Liquidation at (wallet + qp avg) / (qp (1 + mmr)) on every bar's mark (A) or last-price (B) high; the margin left
+# is lost and the spot stays unhedged until the next check.
+checks = "the carry study's top-up, resize and re-open rule, at each coin's own funding settlements"
+
+[a]
+idea = "spot-hedged carry in BTC, ETH and SOL, weighted by trailing 7-day funding; a coin with funding <= 0 is closed"
+coins = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+weights = "w_i = F_i / sum of F_j over coins with F_j > 0, for F_i > 0; else 0. All F <= 0: the whole book is USDT."
+# A coin is eligible at D when its first funding settlement on record is at or before D - 7 d and its carry start has
+# passed: BTC and ETH 2020-01-01 00:00; SOL the alt study's rule (alt/preregistration.toml [carry_study]
+# start_SOLUSDT). Ineligible coins get w = 0 in A1 and in the twins.
+eligibility = "first settlement <= D - 7 d and the coin's carry start <= D"
+data = "on disk, no download: BTC data/raw/{carry_spot_5m, carry_perp_5m_early + klines_5m, carry_mark_5m_early + mark_5m, carry_funding_early + funding}; ETH and SOL data/alt/<SYM>/raw/{carry_spot_5m, klines_5m, mark_5m, funding}. Loaded with lmap.carry.data.load_market (ETH and SOL through lmap.alt.patched), unchanged."
+bars = "5m; fills at the close of the 5m bar that opens at D (spot and perp closes, 1 bp slippage per leg per trade, carry's hist_slippage_bps); funding at the bar's mark open; liquidation on every 5m mark high"
+maintenance_margin = 0.004       # carry's BTC tier 1, used for ETH and SOL as the alt carry study did
+version = "A1"
+
+[a.twins]
+EQ = "the same engine and decisions with w_i = 1 / (number of eligible coins), every eligible coin on whatever its funding"
+BTC = "the carry study's variant (a), always on, BTC only: lmap.carry.backtest.simulate unchanged, no Monday trades"
+
+[b]
+idea = "spot-hedged carry on the 5 liquid perps with the highest positive trailing 7-day funding that have a Binance spot USDT pair"
+universe = "at Monday D, the top 50 of lmap.trendml.data.build's order (28-day median quote volume, >= 10M USDT, 80 of 91 days, not stable; delisted coins included), unchanged, intersected with the coins that have an eligible spot pair"
+# Spot pair: first the identical symbol on Binance spot (k = 1, e.g. 1000SATSUSDT); else the perp symbol with a
+# leading multiplier removed: 1000000 (k = 1e6), 100000 (1e5), 10000 (1e4), 1000 (1e3), 1M (1e6), e.g. 1000PEPEUSDT
+# -> PEPEUSDT with k = 1000. Otherwise no pair. The spot leg holds k x the perp quantity, so the notionals match.
+spot_pair = "identical symbol first, else the multiplier-stripped symbol with k; no other renames"
+# Eligible spot pair at D, from spot 1h bars closed before D: at least 20 of the 24 bars in [D - 24 h, D) exist, and
+# the median over those hours of perp close / (k x spot close) is inside [0.95, 1.05] (guards name clashes and
+# redenominations). Exclusions by the ratio guard are counted and listed.
+spot_eligible = ">= 20 of the last 24 spot 1h bars and median perp/(k spot) in [0.95, 1.05]"
+pick = "the eligible coins with F > 0, the 5 highest F, ties by name; fewer than 5 positive -> fewer held, the rest of the book in USDT"
+K = 5
+weights = "1/5 of V per pick (equal notional)"
+fill = "the open of the 01:00 bar on D (spot open for spot, perp open for perp); a pick whose spot or perp 01:00 bar is missing is skipped for the week and counted"
+data = "perp 1h klines and funding: the movers panel (lmap.movers.data.load, data/raw/movers_k1h, movers_funding), unchanged. Spot 1h klines: Binance Vision data/spot/monthly/klines/<SPOT>/1h, NOT on disk; downloaded only after the owner's yes with the exact size, into data/raw/fundcarry_spot_1h, checksummed, read in memory, never extracted."
+slippage = "per leg per trade, the movers model on that leg's own 1h bars before D: s = 0.0002 + sigma24 x sqrt(1000 / V7) (movers/preregistration.toml)"
+funding = "every settlement in the hold, at the perp 1h open of the settlement hour (previous close if missing), as lmap.trendml.data.unit_returns"
+maintenance_margin = 0.02        # alts' tier-1 rates run 0.5-2.5%; 2% is on the safe side
+liquidation = "the perp 1h last-price high (the panel has no mark klines; it spikes at least as far, so this is conservative)"
+delisting = "a coin whose perp or spot stops trading during the week: both legs close at the last existing close of the leg that stopped and the same hour's close of the other leg (its last close if missing), flagged; the slot is USDT until the next Monday"
+version = "B1"
+
+[b.twins]
+RANDOM = "each Monday 5 coins drawn uniformly from the same eligible universe (any funding sign), same sizing, hedge and costs; 100 seeds (0..99); the twin's weekly return is the mean over seeds"
+BTC = "the B engine holding BTCUSDT alone at full weight every week (BTCUSDT spot 1h is part of the download)"
+
+[periods]
+a_train = ["2020-01-01T00:00:00Z", "2024-12-31T23:55:00Z"]      # loads from 2019-12-01 for the trailing window; no bar or settlement after 2024-12-31 23:59:59
+b_train = ["2021-01-01T00:00:00Z", "2024-12-31T23:00:00Z"]      # the movers grid starts 2020-11-01; the universe needs 84 days
+seen = ["2025-01-01T00:00:00Z", "2026-10-31T23:55:00Z"]
+# Train: one continuous book from the period start. Seen: a fresh book opened 2025-01-01 00:00 (A) or at the first
+# Monday 01:00 (B) and closed at the end. The seen read is run once per version, after its train run, whatever the
+# train verdict, labelled "seen, not evidence"; it can't change the verdict. Logged in out/fundcarry_runs.jsonl.
+seen_status = "seen, not evidence"
+years = "calendar years from one continuous book: NAV(last bar of year) / NAV(previous year end, or start) - 1"
+
+[scoring]
+# Weekly return: NAV after the trades of decision w to NAV after the trades of decision w + 1; the stub weeks at the
+# start and end are left out of the bootstrap and kept in every yearly and total return.
+weekly = "NAV after trades at decision w -> after trades at decision w + 1, whole Monday-to-Monday weeks"
+bootstrap = "moving block over weeks, blocks of 8 weeks (funding regimes last months), 10,000 reps, seed 0"
+# Two versions in the family (A1, B1): 1 - 0.05 / 2 = 97.5% two-sided intervals (Bonferroni).
+interval = 0.975
+mde = "MDE80 = (z(1 - 0.05/4) + z(0.80)) x bootstrap SE = 3.08 x SE, next to every interval"
+cagr = "(NAV_end / capital) ** (365.25 / days) - 1 on total capital, 2x book"
+also_reported = [
+  "returns by calendar year for the version and its twins; CAGR; worst month; max drawdown with its date",
+  "funding received, fees and slippage, price and basis (the rest), by coin and in all; turnover (traded notional / mean NAV per year)",
+  "average weight per coin; weeks each coin was held; weeks fully in USDT; top-ups, resizes and liquidations at 1x, 2x and 3x",
+  "the version minus each twin: mean weekly difference with its interval and MDE",
+  "B: picks per week, coins ever picked, skipped picks, ratio-guard exclusions, delistings during a hold, the top-5 coins' share of the net",
+  "the ledger total next to every result",
+]
+power = "before data (research/all-trades-2026-11-29.md section 8): A's gain over BTC-only is plausibly 0.5-1% a year against yearly swings of about 1-19%, so 5 train years will likely leave A1 - BTC inconclusive; B's 210 train weeks detect about 8-15 bp a week if the weekly SD is 40-80 bp. The MDE from the bootstrap SE is reported next to every result."
+sensitivity = ["slippage x 0", "slippage x 2", "perp taker 0.04%", "bootstrap blocks of 1, 4 and 26 weeks"]
+sensitivity_use = "reported, never scored"
+
+[gate]
+# Per version, on its train period, 2x book. These decide whether a forward run is proposed; no backtest number is
+# evidence of an edge here, because every year has been seen through single-coin carry (A) or the cross-section (B).
+a_checks = [
+  "1. train CAGR >= 5% a year on total capital (the carry bar, CRITERIA.md sections 3 and 4)",
+  "2. positive in at least 4 of the 5 calendar years 2020-2024",
+  "3. no liquidation at 2x",
+  "4. A1 - BTC twin: the 97.5% interval of the mean weekly difference is above zero",
+]
+a_verdict = "pass: all four. fail: 1, 2 or 3 missed, or check 4's interval entirely below zero. inconclusive: anything else."
+b_checks = [
+  "1. train CAGR >= 5% a year on total capital",
+  "2. mean weekly return: 97.5% interval above zero",
+  "3. B1 - RANDOM twin: 97.5% interval of the mean weekly difference above zero",
+  "4. positive in each of 2021, 2022, 2023 and 2024",
+  "5. no liquidation at 2x",
+  "6. max drawdown under 20% of capital",
+]
+b_verdict = "pass: all six. fail: 1, 5 or 6 missed, or check 2's interval entirely below zero. inconclusive: anything else."
+also = "A1 - EQ and B1 - BTC are reported with their intervals and not scored."
+
+[forward]
+# The stop rule is reached (CRITERIA.md section 2: 5 paper tests without a pass, 29 Nov 2026 15:38 UTC), so a
+# forward run of A1 or B1 is an unscored demo unless the owner explicitly amends the rule. The owner is asked after
+# the train results. Nothing here starts a process, touches the VPS, the chart or the stopped carry trackers.
+rule = "no forward run without the owner's explicit yes, recorded as an amendment with their words"
+
+[challenge]
+# Every gate pass goes through these, in this order, before anyone calls it an edge (a pass by luck
+# gets challenged and checked; research/all-trades-2026-11-29.md section 8).
+steps = [
+  "1. The identical version (same commit and rule) runs again on fresh data after its registration, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free.",
+  "3. The pre-registered robustness reads: each cost sensitivity, each year, each coin, and the top-5 weeks' (B: top-5 coins') share of the net.",
+  "4. No change after a pass: any tweak is a new version, appended to research/ledger.toml.",
+]
+
+[tests]
+# Synthetic, no network, no real data (tests/test_fundcarry.py).
+list = [
+  "weights at D don't change when any rate settled at or after D, or any price after D's bar, changes; they do change when a rate settled at D - 8 h changes",
+  "the rate settled at D is paid to the position held before the D decision",
+  "NAV before time X doesn't change when prices or rates after X change",
+  "hedge: spot = perp on a random walk with zero funding loses exactly the trading costs, so price cancels",
+  "a constant positive rate on one coin and zero on the others gives that coin weight 1 and the expected funding income",
+  "rate > 0 credits the short, rate < 0 debits it",
+  "one coin, no reweighting: the engine's NAV equals lmap.carry.backtest.simulate on the same synthetic market",
+  "B (with B's code): picks use rates in [D - 7 d, D) and bars before D only; the 01:00 fill; the multiplier map and the ratio guard",
+]
+
+[ledger]
+# The train runs are train-screen entries (tries = 1 each); the seen reads are train-screen entries with tries = 0.
+# Twins are not versions. Appended with lmap.ledger.append in the commit that adds each result.
+entries = "fundcarry/A1/train, fundcarry/A1/seen, and later fundcarry/B1/train, fundcarry/B1/seen"
+
+[amendments]
+# None yet.
+# a1 and a2 below were added on 29 Nov 2026, after A1's runs and before any return of B1 or its twins was computed.
+
+[amendments.a1]
+utc = "2026-11-29 17:45"
+change = "Correction of the header's time window only. The file was finished by 16:43:07 UTC (commit fa7f629), so 'between about 16:40 and 17:10 UTC' overstates its end; git doesn't show when writing started. CRITERIA.md section 14 says the same and gets the same correction. No rule changes."
+
+[amendments.a2]
+utc = "2026-11-29 17:45"
+change = "Readings of points [b] leaves open, fixed in the code (src/lmap/fundcarry/b.py) before B1's train run; no rule changes and no B return had been computed."
+readings = [
+  "Grid: hourly instants. A leg's value at instant t is the open of its 1h bar starting at t, else the close of its last bar before t. Fills (01:00), funding and NAV use these values; the liquidation test at t uses the perp high of the hour that ends at t. Order at an instant: funding, liquidation test, delisting close, then the decision or the carry check, whose leverage uses the perp value at t (as the target's P does).",
+  "A settlement not on the hour is paid at the instant that starts its hour; the trailing window [D - 7 d, D) uses its exact time. Their count is reported.",
+  "A leg's slippage is estimated at each decision from its bars before D and applies to every trade and to the NAV's exit value until the next decision (resizes, delisting closes, the period end).",
+  "A leg 'stops trading during the week' when its bar in the hold's last hour (the hour before the next fill, or the period's last hour) is missing; both legs then close at the instant after that leg's last bar in the hold, at the [b] delisting prices. If both legs stop, the earlier stop counts. Each close is listed with whether the leg traded again later.",
+  "RANDOM: per seed one numpy default_rng(seed) stream; each decision draws min(5, n) of the week's eligible coins (sorted by name) without replacement, and a draw whose 01:00 bar is missing is skipped like a pick. Its weekly series is the mean over the 100 seeds; its years and CAGR are reported as the mean and spread over seeds.",
+  "BTC twin: weight 1 at every decision with the same 01:00 fill rule and no spot checks.",
+  "Gate check 6: the largest fall of the hourly NAV from its running peak, divided by the 10,000 USDT capital (CRITERIA.md section 2's paper-drawdown rule). The peak-relative drawdown is reported as well.",
+  "Weekly returns start at the Monday 01:00 decisions. The train book's opening stub (Fri 1 Jan 2021, fill 01:00) is left out of the bootstrap; the seen book opens on a Monday, so its first week counts.",
+  "Ends: the train book's last instant is 2024-12-31 23:00 and the seen book's is 2026-10-31 23:00 (the last hourly instants inside [periods]).",
+  "Spot bars with zero trades count as missing, as in the movers panel. The ratio is the median over the hours of [D - 24 h, D) that have both a spot and a perp bar.",
+  "B1 runs at 1x, 2x and 3x; the twins at 2x. Sensitivity (reported, never scored): slippage x 0 and x 2 scale the whole movers slippage (floor and impact), and perp taker 0.04%, each for B1, BTC and RANDOM at 2x; bootstrap blocks of 1, 4 and 26 weeks for B1 and B1 - RANDOM.",
+]

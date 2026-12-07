@@ -1,0 +1,64 @@
+# Assumptions about the data and about traders. Edit, then rerun `lmap all`.
+# What counts as a result (targets, thresholds, periods) is fixed in preregistration.toml.
+
+[data]
+symbol = "BTCUSDT"
+listing_url = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+download_url = "https://data.binance.vision"
+klines_start_month = "2020-08"     # one month of price history before the first OI file
+metrics_start = "2020-09-01"
+end_date = "2026-10-31"            # last day with complete monthly files (funding is monthly only)
+max_parallel = 4                   # polite: Vision Dataset Terms cl. 7 asks to respect rate limits
+
+[map]
+# Price grid for the map: log-spaced bins
+# 0.05%. Was 0.001 (0.1%) in commit 3b3be25; changed 27 Nov 2026 before any data was read, because the
+# pre-registered 0.25% bands need a whole number of bins (0.0025 / 0.001 = 2.5). docs/design.md already said 0.0005.
+bin_width_log = 0.0005
+price_min = 3000
+price_max = 400000
+# Liquidation price = entry * (1 - 1/L + mm) for longs, entry * (1 + 1/L - mm) for shorts
+maintenance_margin = 0.004         # Binance BTCUSDT tier 1
+entry_price = "vwap"               # each 5m bar's quote volume / volume
+liq_trigger = "mark"               # a level is cleared when the 5m mark-price high/low crosses it
+# Default assumption set. Every OI increase is new contracts; each contract has a long and a short.
+# The split decides how much of each side is leveraged (liquidatable) rather than hedged.
+leverage = [5, 10, 25, 50, 100]
+leverage_weights = [0.30, 0.30, 0.20, 0.12, 0.08]
+side_split = "taker"               # "even" = 50/50, "taker" = by the bar's taker buy share
+leveraged_share = 0.5              # share of new OI on each side that is leveraged at all (scales mass, not shape)
+
+# Sensitivity check: the verdicts must hold in all six sets.
+[[sensitivity]]
+name = "default_taker"
+leverage_weights = [0.30, 0.30, 0.20, 0.12, 0.08]
+side_split = "taker"
+
+[[sensitivity]]
+name = "default_even"
+leverage_weights = [0.30, 0.30, 0.20, 0.12, 0.08]
+side_split = "even"
+
+[[sensitivity]]
+name = "low_lev_taker"
+leverage_weights = [0.50, 0.30, 0.12, 0.05, 0.03]
+side_split = "taker"
+
+[[sensitivity]]
+name = "low_lev_even"
+leverage_weights = [0.50, 0.30, 0.12, 0.05, 0.03]
+side_split = "even"
+
+[[sensitivity]]
+name = "high_lev_taker"
+leverage_weights = [0.10, 0.20, 0.25, 0.25, 0.20]
+side_split = "taker"
+
+[[sensitivity]]
+name = "high_lev_even"
+leverage_weights = [0.10, 0.20, 0.25, 0.25, 0.20]
+side_split = "even"
+
+[live]
+# Binance's public REST address, no key: the carry study's download of 2019 funding reads it.
+rest_url = "https://fapi.binance.com"

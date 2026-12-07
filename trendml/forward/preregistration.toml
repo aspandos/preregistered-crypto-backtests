@@ -1,0 +1,207 @@
+# Trend + ML forward run: ML_LS exactly as scored in the backtest, on Binance data after 31 Oct 2026, paper only.
+# Pre-registration, written 28 Nov 2026 from about 23:35 UTC, before any 1h kline, funding or other market number of
+# any day after 31 Oct 2026 was read or computed for this study. What had been seen is in [forward.disclosure].
+#
+# Why: the backtest (trendml/report.md, 65a5a60) ended with no pass. ML_LS was inconclusive: +47.0 bp a week of
+# capital over 94 test weeks (98.75% interval -10.2 .. 118.9), almost all of it in 2025 (+83.4) with Jan-Oct 2026
+# flat (+2.0). Its test period is used up, so only new data can say more. The owner agreed to plan a forward paper run of
+# the ML long/short bot (28 Nov 2026 about 23:35 UTC).
+#
+# Change rule: never edit a line above [amendments]. A change is a dated block under [amendments] with the reason,
+# committed before the data it affects is read. Paper only: no exchange account, no API key, no orders, no live
+# process. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+status = "proposed: binding only after the owner's answers, recorded under [amendments]"
+backtest_prereg = "trendml/preregistration.toml (6c4e3b0, amendment 1 in 8373388)"
+backtest_report = "trendml/report.md and trendml/results_test.json (65a5a60; tests fixed in d15e7c3, no src change)"
+
+[forward.user_stories]
+stories = [
+  "1. Weekly check: the owner (or the main session's weekly status) runs one command and sees, from local files, the weeks scored so far, each week's positions, net, cumulative USDT and drawdown, next to TREND_LS and buy-and-hold on the same weeks, marked interim with no verdict. Done when it prints that in a few minutes at BelowNormal.",
+  "2. A reader checks the timing: this file's commit is older than every forward number and every file of the study; the code reproduces the backtest's 2026 ML_LS weeks exactly before it computes a forward week; every scoring run is logged in out/trendml_forward_runs.jsonl.",
+  "3. 27 Jan 2027: the main session runs one command and gets the demonstration report: every forward week through the 18 Jan decision, net, interval marked 'not a verdict', drawdown, the reported-only books, and the power caveat.",
+  "4. The verdict day (only if a verdict horizon is chosen): one command gives pass, fail or inconclusive for ML_LS by [forward.pass_bar], scored once.",
+]
+
+[forward.rule]
+# Exactly the backtest's ML_LS. Nothing is re-chosen, re-tuned or re-fitted outside the registered yearly refit.
+variant = "ML_LS"
+setting = "d3_t300 (max_depth 3, 300 trees; learning_rate 0.05, subsample 0.5, min_leaf 500, n_bins 32, seed 0)"
+code = "src/lmap/trendml/data.py, gbt.py, ml.py, book.py, score.py as at 65a5a60, imported unchanged; new code only loads the new days and scores them (src/lmap/trendml/forward/, written after the owner's yes)"
+unchanged = [
+  "universe: top 50 eligible coins by 28-day median daily quote volume (>= 10M USDT, 80 of 91 daily closes, c(t - 84 d) exists, sigma defined, not stable by price)",
+  "15 features, target, purge (sample day + 8 <= cutoff), signal s = clip(pred / sd_fit, -1, 1)",
+  "sizing: 200 USDT x s x min(1, 0.50 / sigma_ann), gross <= 1x of 10,000 USDT, quantities drift inside the week",
+  "decision Monday 00:00 UTC, fill at the open of the 01:00 bar, exit at the next Monday's 01:00 open, gap or delisting exit at the last close",
+  "costs 5 bp taker + 1 bp slippage per side on traded notional; every funding settlement in the hold, priced at the bar holding it",
+  "the random-direction and random-time twins, the 4-week moving-block bootstrap (2000 reps, seed 0), hourly-marked drawdown",
+]
+# The model in force on each decision day:
+model_2026 = "the backtest's 2026 fit: cutoff 2026-01-01, samples 2021-02-01 .. 2025-12-24. It decides every forward Monday in 2026 (2 or 30 Nov .. 28 Dec). It equals the test's 2026 model, which the code must reproduce before any forward week is computed."
+model_2027 = "the yearly refit is part of the rule, as in the backtest design: on 1 Jan 2027 a d3_t300 fit with cutoff 2027-01-01 on every sample from 2021-02-01 with sample day + 8 <= 2027-01-01, i.e. sample days through 2026-12-24 and label windows ending by 2026-12-31 01:00. It decides every Monday of 2027. Its sd_fit comes from its own fit sample. The forward weeks of Nov-Dec 2026 are in its training sample, as for a bot that refits each January."
+model_2028 = "only if the horizon reaches 2028: the same refit with cutoff 2028-01-01"
+
+[forward.universe]
+# The backtest's 676 symbols (movers/universe.json, delisted ones included) plus the symbols that the top-movers
+# forward test adds by its rule (movers/forward/preregistration.toml [forward.universe]: exchangeInfo snapshots,
+# the same classify()). A coin listed after 31 Oct 2026 can't be eligible before about 25 Jan 2027, because
+# c(t - 84 d) must exist, so the demonstration's decisions (through 18 Jan) are from the 676 alone.
+# For decisions after 26 Jan 2027 (a verdict horizon only): every USD-M symbol with a Vision 1h kline folder at
+# scoring time that passes movers/universe.py classify() with the latest contract metadata, which is the backtest's
+# own method (Vision keeps delisted folders, so it stays survivorship-free).
+source = "movers/universe.json + movers forward additions; for days after 2027-01-26, Vision's folder list at scoring time with the same classify()"
+
+[forward.period]
+# Monday decisions from `start`. A week counts if its exit fill (the next Monday 01:00 UTC) is at or before
+# 23:00 UTC of `data_end`. The start is the owner's answer, recorded as an amendment before any file of a day after
+# 31 Oct 2026 is read for this study:
+#   from 2 Nov 2026: 12 demonstration weeks (2 Nov .. 18 Jan);
+#   from 30 Nov 2026: 8 demonstration weeks (30 Nov .. 18 Jan).
+start_option_november = "2026-11-02"
+start_option_december = "2026-11-30"
+demo_data_end = "2027-01-26"                 # the same last day as the top-movers forward test
+demo_last_decision = "2027-01-18"
+# The horizon is the owner's answer too: one of
+#   demo_only:  the 27 Jan report only, no verdict, ever, on these weeks;
+#   verdict_52: the demo on 27 Jan, then a verdict on the first 52 forward weeks (last decision 25 Oct 2027 from
+#               2 Nov, 22 Nov 2027 from 30 Nov), scored once after that week's exit and its data are in;
+#   verdict_104: the same on the first 104 weeks (last decision 23 Oct 2028 or 20 Nov 2028).
+# The verdict uses every forward week from `start`, the demo weeks included. There is no early stop and no
+# extension. If the owner ends a verdict run early, it is recorded as stopped: interim numbers, no verdict, and it
+# counts toward the stop rule like a stopped paper test.
+horizon_options = ["demo_only", "verdict_52", "verdict_104"]
+
+[forward.data]
+# Public data only, no key. Raw files are untrusted: read in memory with python -I, never extracted.
+klines = "Vision daily 1h zips of the top-movers forward collector (data/raw/movers_fwd_k1h, already scheduled by the owner for that study) for 1 Nov 2026 .. 26 Jan 2027, read with its loader's steps; symbol-days Vision lacks are filled from REST /fapi/v1/klines and counted, as there. Before 1 Nov: the backtest's monthly files (data/raw/movers_k1h), as in every trendml run."
+funding = "Vision monthly fundingRate zips (data/raw/movers_fwd_funding) where published at the run; for months Vision hasn't published, REST /fapi/v1/fundingRate for every coin that is in U(t) on a forward Monday or held in a forward week, saved to data/trendml_fwd/rest_funding (counted per month)"
+after_demo = "a verdict horizon only: Vision monthly 1h klines and fundingRate files for Feb 2027 onward, downloaded at scoring time (checksummed, like the backtest), plus daily files and REST for the last unpublished month. About 130 MB for 52 weeks (estimate); asked again before it runs."
+reproduction_check = "before computing any forward week, the forward loader's panel must reproduce, from the same files, the committed test results of ML_LS and TREND_LS for every 2026 week (2026-01-05 .. 2026-10-19) and the 2026 fit's sd_fit, within 1e-9; otherwise the run refuses and logs why"
+licence = "derived numbers fall under CC BY-NC-SA 4.0 with credit to Binance Vision; raw files stay in data/"
+where = "the PC, after the fact, at BelowNormal. Every decision is a deterministic function of public data up to its Monday 00:00 UTC, and the fills are modelled at the 01:00 open from Vision bars as in the backtest, so a live process or a VPS deploy would add nothing that is scored. None is proposed."
+
+[forward.reported_only]
+# Computed on the same weeks with the same code, no verdict, for context.
+books = ["TREND_LS", "TREND_LF", "ML_LF", "BUY_AND_HOLD"]
+also = [
+  "per week: positions, long and short exposure, gross, funding, costs, net, cumulative USDT, drawdown",
+  "the result from 30 Nov if the start is 2 Nov",
+  "data health: symbols and days loaded, REST-filled symbol-days, funding source per month, universe size",
+  "ML: the 2027 refit's rows, sd_fit and split-gain importances",
+]
+
+[forward.scoring]
+unit = "net weekly return in bp of the 10,000 USDT capital, after fees, slippage and funding (as the backtest)"
+# One scored rule, so no multiple-test split: 95% intervals.
+interval = 0.95
+bootstrap = "moving blocks of 4 weeks over the forward weeks, 2000 reps, seed 0; statistic = mean weekly net"
+halves = "the forward weeks in date order: the first ceil(n/2) and the rest"
+demo = "on or after 2027-01-27 with every input through 2027-01-26: every week from start through the 18 Jan decision, mean net with its 95% interval labelled 'not a verdict', drawdown, the reported-only books. With 8-12 weeks the bootstrap has 2-3 blocks, so the interval is rough; no verdict is computed"
+interim = "the weekly status shows weeks, net, cumulative USDT and drawdown, marked interim; no interval and no verdict before the demo; nothing is stopped, changed or extended because of it"
+# Power, before any data: from the backtest's test spread of ML_LS (weekly sd about 260 bp; already scored, used
+# here only to size the test), at 95% with iid weeks (the 4-week blocks widen it further):
+#   weeks   MDE80 bp/week   annual Sharpe detected 80%   95% half-width   P(check 1) if true mean = 47 / 20 / 2 bp
+#     8         258               7.1                       +-181              0.07 / 0.04 / 0.03
+#    12         211               5.8                       +-147              0.09 / 0.05 / 0.03
+#    52         101               2.8                       +-71               0.25 / 0.08 / 0.03
+#   104          72               2.0                       +-50               0.45 / 0.12 / 0.03
+# 47 bp is the test mean; 2 bp is its Jan-Oct 2026 level. The chance of a forward mean at or below zero ("fail") at
+# 52 weeks is about 0.10 / 0.29 / 0.48 for those three. So the demonstration can't tell anything apart from luck,
+# and even a 52-week verdict passes only about 1 time in 4 if ML_LS really earns what its test showed.
+power_mde80_bp = {weeks_8 = 258, weeks_12 = 211, weeks_52 = 101, weeks_104 = 72}
+power_sharpe80 = {weeks_8 = 7.1, weeks_12 = 5.8, weeks_52 = 2.8, weeks_104 = 2.0}
+
+[forward.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026, before any forward number existed. Applies only to a verdict horizon.
+# The backtest's bar on forward data for one rule, at 95%. Dropped, with reasons: the random-direction twin (for a
+# long/short book, rule - twin is its gross after funding, so check 1 covers it; reported); each calendar year
+# positive (becomes each half positive); train and 2024 positive and the ML gate (met before this test, nothing to
+# check forward); ML above the baseline (reported: the question here is whether this one bot makes money).
+status = "proposed"
+pass_if_all = [
+  "1. Forward: mean weekly net > 0 and its 95% interval is above zero",
+  "2. Forward: mean (rule - random-time twin) has its 95% interval above zero (the timing part, without each coin's drift)",
+  "3. Forward: net is positive in the first half and in the second half of the forward weeks, each on its own",
+  "4. Forward: at least 30 weeks with a position open",
+]
+drawdown = "reported against 20% of capital (2,000 USDT), not scored, as the backtest; the owner may choose to score it"
+fail_if = "at least 30 forward weeks with a position and forward mean weekly net <= 0"
+inconclusive = "anything else"
+meaning = "a pass means only that this paper run passed this bar: no advice, no claim about real fills, slippage, margin or capacity"
+
+[forward.stop_rule]
+# docs/paper-loop.md: after 5 finished tests in a row without a pass, go back to research. The three S1 stops of
+# 28 Nov 2026 are 3 such tests, so 2 slots remain.
+counts = "a verdict horizon counts as one test toward the stop rule, finished on its verdict day (in late 2027 or 2028, after this experiment's 27 Jan 2027 window), or when the owner stops it. The demonstration alone counts for nothing: it can neither pass nor fail."
+why = "the stop rule guards against trying versions until one run looks good. ML_LS was picked for its backtest numbers, so its forward verdict is exactly such a try. It is one version: forward-testing any other ML or trend version in this experiment needs its own registration and is another test."
+not_in_paper_runs = "it doesn't run through paper.py, so it isn't in paper_runs.toml or `lmap paper-summary`; this file and CRITERIA.md record it"
+open_question_for_the_main_session = "CRITERIA.md doesn't say whether the top-movers forward test's 4 scored rules count toward the stop rule. If they do, they finish on 27 Jan 2027 and could fill the 2 remaining slots before this run finishes."
+
+[forward.reporting]
+weekly = "`.venv\\Scripts\\python.exe -I -X utf8 -m lmap.trendml.forward status`: builds the panel from local files through the last complete UTC day, runs the reproduction check, scores the completed forward weeks, writes data/trendml_fwd/status.md and prints it (interim; a few minutes at BelowNormal). The main session's weekly status gets one line: weeks, net USDT, drawdown, 'interim, no verdict'."
+demo = "`... -m lmap.trendml.forward demo`, on or after 2027-01-27: trendml/forward/results_demo.json and trendml/forward/report.md; each run logged as started / finished in out/trendml_forward_runs.jsonl (committed with git add -f)"
+verdict = "`... -m lmap.trendml.forward score`, only with a verdict horizon, after its last week's exit and data: trendml/forward/results.json, logged the same way; refuses before that day, on an uncommitted tree, after a finished scoring (an explained --rerun is logged), or if the reproduction check fails"
+chart = "a chart row can come later through the chart session; this study doesn't edit src/lmap/chart"
+
+[forward.limits]
+items = [
+  "every limit of the backtest (trendml/report.md, Limits): 1h bars, flat 1 bp slippage, no book history, delisting prices, no margin or liquidation, fixed capital, one rebalance time, one model family, 10,000 USDT only",
+  "short window: the demonstration has 8-12 weeks and decides nothing; a verdict needs a year or two and still has little power (see [forward.scoring])",
+  "the funding of the current month comes from REST until Vision publishes it; both are compared where both exist",
+  "contract metadata of new listings: the snapshot or scoring-time metadata, not a full history",
+]
+
+[forward.disclosure]
+seen = """Everything in trendml/report.md and trendml/results_*.json, including ML_LS's flat Jan-Oct 2026 and its
+best weeks (one of them the week of the 10 Oct 2025 liquidation cascade), and every other study and live interim of
+this project, as in the backtest's disclosure.
+November 2026 for this study: none. This session (Claude Opus 5.5) has read and computed no kline, funding, volume
+or price of any coin for any day after 31 Oct 2026, and no trendml number for any such day exists. The analyst's
+training data ends about mid-2026, so it holds nothing about November.
+What others may know: the top-movers forward test's disclosure lists the owner's two screenshots of Binance's 24 h
+top gainers and losers on 28 Nov, and the rolling S2 supervisor's November volume ranking. The live chart shows
+Binance BTC candles, so the owner and the main session may have seen BTC's November path. That matters here because
+ML_LS leans on the market's own 7- and 28-day trend (about 40% of split gain). The start date is the owner's answer.
+This session recommends 2 Nov for power (12 weeks against 8) and because the owner chose 1 Nov for the top-movers
+forward test, not from any November number. If the start is 2 Nov, the result from 30 Nov is reported too."""
+data_contact_before_this_file = "none for this study after 31 Oct 2026"
+
+[forward.going_live]
+note = "a forward pass would be a reason to talk about a longer paper run, nothing more. No real-money trading, live process or VPS deploy is part of this plan."
+
+[amendments]
+# None yet. The owner's answers (start, horizon, pass bar, data fetches) go here, dated, before any file of a day
+# after 31 Oct 2026 is read for this study.
+#
+# 1. 28 Nov 2026, about 23:49 UTC: the owner's four answers, given after
+#    d8994c1 (committed 23:44:39 UTC). At that moment no kline, funding or other market number of any day after
+#    31 Oct 2026 had been read or computed for this study, and no forward code existed.
+#    - The Monday it starts: from 2 Nov. start = 2026-11-02: 12 demonstration
+#      weeks (2 Nov .. 18 Jan). The result from 30 Nov is reported too.
+#    - How long the ML_LS forward run goes: a demonstration, then a 52-week verdict. The demonstration
+#      report on or after 27 Jan 2027, no verdict. Then one verdict on the first 52 forward weeks (decisions
+#      2 Nov 2026 .. 25 Oct 2027, last exit 1 Nov 2027 01:00 UTC), scored once after that and its data are in.
+#      The question said it passes about 1 time in 4 if the backtest edge is real, that about 130 MB of data comes
+#      at scoring (asked then), and that it uses one stop-rule slot.
+#    - The forward pass bar: yes, as written. [forward.pass_bar] checks 1-4 decide at
+#      95%. The drawdown is reported against 20% of capital and isn't scored.
+#    - Reusing the movers forward collector's Vision files and fetching small public REST data: yes.
+#      The REST funding fetches for unpublished months and any missing daily kline files, as in
+#      [forward.data]. The download for the verdict (Vision monthly files from Feb 2027) is asked again before it
+#      runs.
+#    Correction, nothing changed: the CRITERIA.md amendment committed with d8994c1 says "about 23:50 UTC"; that
+#    commit was at 23:44:39 UTC.
+start = "2026-11-02"
+start_owner_answer = "from 2 Nov"
+horizon = "verdict_52"
+horizon_owner_answer = "demo + 52-week verdict"
+verdict_weeks = 52
+verdict_last_decision = "2027-10-25"
+verdict_data_end = "2027-11-01"
+pass_bar_agreed = true
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = "none"
+data_fetches_agreed = true
+data_owner_answer = "yes"
+agreed_utc = "2026-11-28T23:49Z"

@@ -1,0 +1,9067 @@
+{
+ "listed_utc": "2026-11-28T16:27:20Z",
+ "months": [
+  "2020-11",
+  "2026-10"
+ ],
+ "vision_kline_folders": 1080,
+ "usdt_perpetual_names": 923,
+ "other_folders_not_usdt_perpetual": 157,
+ "universe_size": 676,
+ "universe_status": {
+  "TRADING": 515,
+  "SETTLING": 135,
+  "absent from exchangeInfo": 26
+ },
+ "delisted": 161,
+ "excluded_counts": {
+  "TradFi": 236,
+  "not a coin": 4,
+  "index contract": 3,
+  "stablecoin": 2,
+  "tokenized gold": 2
+ },
+ "download": {
+  "kline_files": 21430,
+  "kline_mb": 629.9,
+  "funding_files": 20159,
+  "funding_mb": 21.1,
+  "total_files": 41589,
+  "total_mb": 651.0
+ },
+ "excluded": {
+  "AAOIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AAPLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ABBVUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ACNUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ADBEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AGPUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AKAMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ALABUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ALLUSDT": "not a coin (INDEX)",
+  "AMATUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AMCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AMDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AMGNUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AMZNUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ANETUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ANTHROPICUSDT": "TradFi (TRADIFI_PERPETUAL, PREMARKET)",
+  "ANTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "APLDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "APPUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ARMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ASMLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ASTSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AVGOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "AXTIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BABAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BACUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BBXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BITOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BLUEBIRDUSDT": "index contract (delisted)",
+  "BMNRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BNCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BOTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BRKBUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BSPUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BTCDOMUSDT": "not a coin (INDEX)",
+  "BWETUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "BYDUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "BZUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "CATUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CBRSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CEGUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CIENUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CLUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "COHRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "COINUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "COPPERUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "COSTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRCLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRDOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRMLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRWDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CRWVUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CSCOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CSOPSAMSUNG2LUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "CSOPSKHYNIX2LUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "CVNAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "CXMTUSDT": "TradFi (TRADIFI_PERPETUAL, CN_EQUITY)",
+  "CYPHUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DDOGUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DEFIUSDT": "not a coin (INDEX)",
+  "DELLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DISUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DJTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DKNGUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "DOTECOUSDT": "index contract (delisted)",
+  "DRAMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EBAYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EIDOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EQTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EWJUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EWTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EWYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EWZSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "EWZUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "FLEXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "FLNCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "FOOTBALLUSDT": "index contract (delisted)",
+  "FRAXUSDT": "stablecoin",
+  "FWDIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GDXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GEVUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GIGADEVUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "GLWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GMEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GOOGLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GPROUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "GTLBUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HANMIUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "HDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HIMSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HK0625USDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "HK0700USDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "HK0992USDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "HK1810USDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "HOODUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HPEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HUTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "HYUNDAIUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "IBKRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "IBMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "INTCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "INTWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "IONQUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "IRENUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "IWMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "JPMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "KLACUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "KODEX200USDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "KORUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "KOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "KSTRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "KUAISHOUUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "LGELECTRONICSUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "LITEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "LLYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "LRCXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "LYTEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MARAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MCDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MDBUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MDTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MEITUANUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "MELIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "METAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MINIMAXUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "MOONSHOTUSDT": "TradFi (TRADIFI_PERPETUAL, PREMARKET)",
+  "MPUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MRKUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MRNAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MRVLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MSFTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MSTRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MSTUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MUUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "MVLLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NATGASUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "NAVERUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "NBISUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NETUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NFLXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NKEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NOKUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NOWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NVDAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NVDLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "NVOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "OKLOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ONDSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "OPENAIUSDT": "TradFi (TRADIFI_PERPETUAL, PREMARKET)",
+  "ORCLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "OURAUSDT": "TradFi (TRADIFI_PERPETUAL, PREMARKET)",
+  "OXYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PANWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PATHUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PAXGUSDT": "tokenized gold",
+  "PAYPUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PDDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PENGUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PFEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "PLTRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "POPMARTUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "PREDICTUSDT": "not a coin (PREMARKET)",
+  "PYPLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "QCOMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "QNTXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "QQQUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RAMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RDDTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RDWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RIVNUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RKLBUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "RUMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SAMSUNGEMUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "SAMSUNGUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "SECZUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SHAZUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SHOPUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SKDDUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SKHYNIXUSDT": "TradFi (TRADIFI_PERPETUAL, KR_EQUITY)",
+  "SKHYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SKUUUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SMCIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SMHUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SMRUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SNDKUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SNOWUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SNPSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SNXXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SOFIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SONYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SOXLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SOXSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SPCXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SPYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "SQQQUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "STMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "STRCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "STXXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TBTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TEAMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TEMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TENCENTUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "TERUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TMFUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TQQQUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TSLAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TSLLUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TSMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TTWOUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TWSTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TXNUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "TZAUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "UBERUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "UNHUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "UNITREEUSDT": "TradFi (TRADIFI_PERPETUAL, CN_EQUITY)",
+  "URNMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "USARUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "USDBRLUSDT": "TradFi (TRADIFI_PERPETUAL, FX)",
+  "USDCUSDT": "stablecoin",
+  "USDEXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "UVXYUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "VKTXUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "VRTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "VSTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "VUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "WDCUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "WENUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "WMTUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "XAGUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "XAUTUSDT": "tokenized gold",
+  "XAUUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "XBIUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "XLEUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "XOMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "XPDUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "XPTUSDT": "TradFi (TRADIFI_PERPETUAL, COMMODITY)",
+  "ZCSHUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ZHIPUUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "ZHONGJIUSDT": "TradFi (TRADIFI_PERPETUAL, HK_EQUITY)",
+  "ZMUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)",
+  "ZSUSDT": "TradFi (TRADIFI_PERPETUAL, EQUITY)"
+ },
+ "symbols": {
+  "0GUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "1000000BOBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "1000000MOGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "1000BONKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "1000BTTCUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2022-01",
+    "2022-04",
+    4
+   ],
+   "funding_months": [
+    "2022-01",
+    "2022-04",
+    4
+   ]
+  },
+  "1000CATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "1000CHEEMSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "1000FLOKIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ]
+  },
+  "1000LUNCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "1000PEPEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ]
+  },
+  "1000RATSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "1000SATSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "1000SHIBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-05",
+    "2026-10",
+    66
+   ],
+   "funding_months": [
+    "2021-05",
+    "2026-10",
+    66
+   ]
+  },
+  "1000WHYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-03",
+    17
+   ]
+  },
+  "1000XECUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ],
+   "funding_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ]
+  },
+  "1000XUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2025-11",
+    13
+   ]
+  },
+  "1INCHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ],
+   "funding_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ]
+  },
+  "1MBABYDOGEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "2ZUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "42USDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-01",
+    4
+   ]
+  },
+  "4USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "A2ZUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-03",
+    9
+   ]
+  },
+  "AAVEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ACEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "ACHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "ACTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "ACUUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "ACXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-08",
+    21
+   ]
+  },
+  "ADAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "AERGOUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2024-09",
+    "2026-06",
+    22
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-06",
+    22
+   ]
+  },
+  "AEROUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "AEVOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ]
+  },
+  "AGIXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2025-06",
+    29
+   ]
+  },
+  "AGLDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ],
+   "funding_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ]
+  },
+  "AGTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "AI16ZUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2025-11",
+    11
+   ]
+  },
+  "AIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "AIGENSYNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ],
+   "funding_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ]
+  },
+  "AINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "AIOTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "AIOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "AIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-04",
+    28
+   ]
+  },
+  "AIXBTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "AKEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "AKROUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-01",
+    "2022-05",
+    17
+   ],
+   "funding_months": [
+    "2021-01",
+    "2022-05",
+    17
+   ]
+  },
+  "AKTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "ALCHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "ALGOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ALICEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "ALLOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "ALPACAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2025-06",
+    11
+   ]
+  },
+  "ALPHAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-09",
+    59
+   ]
+  },
+  "ALPINEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "ALTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "AMBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2025-06",
+    28
+   ]
+  },
+  "ANCUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2022-03",
+    "2022-05",
+    3
+   ],
+   "funding_months": [
+    "2022-03",
+    "2022-05",
+    3
+   ]
+  },
+  "ANIMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "ANKRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ],
+   "funding_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ]
+  },
+  "APEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-03",
+    "2026-10",
+    56
+   ],
+   "funding_months": [
+    "2022-03",
+    "2026-10",
+    56
+   ]
+  },
+  "API3USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ],
+   "funding_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ]
+  },
+  "APRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "APTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-10",
+    "2026-10",
+    49
+   ],
+   "funding_months": [
+    "2022-10",
+    "2026-10",
+    49
+   ]
+  },
+  "ARBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ]
+  },
+  "ARCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "ARIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "ARKMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ],
+   "funding_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ]
+  },
+  "ARKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ],
+   "funding_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ]
+  },
+  "ARPAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-10",
+    "2026-10",
+    61
+   ],
+   "funding_months": [
+    "2021-10",
+    "2026-10",
+    61
+   ]
+  },
+  "ARUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ],
+   "funding_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ]
+  },
+  "ARXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "ASRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "ASTERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "ASTRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "ATAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ],
+   "funding_months": [
+    "2021-08",
+    "2026-05",
+    58
+   ]
+  },
+  "ATHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "ATOMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "AUCTIONUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "AUDIOUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-08",
+    "2024-05",
+    34
+   ],
+   "funding_months": [
+    "2021-08",
+    "2024-07",
+    36
+   ]
+  },
+  "AUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "AVAAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "AVAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "AVAXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "AVNTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "AWEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "AXLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ]
+  },
+  "AXSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "AZTECUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ],
+   "funding_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ]
+  },
+  "B2USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "B3USDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-04",
+    15
+   ]
+  },
+  "BABYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "BADGERUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2025-06",
+    20
+   ]
+  },
+  "BAKEUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-05",
+    "2026-10",
+    66
+   ],
+   "funding_months": [
+    "2021-05",
+    "2025-10",
+    54
+   ]
+  },
+  "BALUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "BANANAS31USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "BANANAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "BANDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BANKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "BANUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "BARDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "BASEDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "BASUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "BATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ],
+   "funding_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ]
+  },
+  "BCHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BDXNUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2025-06",
+    "2026-03",
+    10
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-03",
+    10
+   ]
+  },
+  "BEAMXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "BEATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "BELUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BERAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "BICOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ],
+   "funding_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ]
+  },
+  "BIDUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-01",
+    11
+   ]
+  },
+  "BIGTIMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "BILLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ],
+   "funding_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ]
+  },
+  "BIOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "BIRBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "BLESSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "BLUAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "BLURUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ],
+   "funding_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ]
+  },
+  "BLZUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "BMTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "BNBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BNTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2021-01",
+    "2026-10",
+    43
+   ]
+  },
+  "BNXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ],
+   "funding_months": [
+    "2023-02",
+    "2025-06",
+    29
+   ]
+  },
+  "BOBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-04",
+    6
+   ]
+  },
+  "BOMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ]
+  },
+  "BONDUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2025-06",
+    21
+   ]
+  },
+  "BRETTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "BREVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "BROCCOLI714USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "BROCCOLIF3BUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "BRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "BSBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "BSVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "BSWUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-09",
+    13
+   ]
+  },
+  "BTCSTUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-03",
+    "2026-06",
+    64
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-06",
+    63
+   ]
+  },
+  "BTCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "BTRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "BTSUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-02",
+    "2024-05",
+    40
+   ],
+   "funding_months": [
+    "2021-02",
+    "2024-08",
+    43
+   ]
+  },
+  "BTTUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-04",
+    "2022-01",
+    10
+   ],
+   "funding_months": [
+    "2021-04",
+    "2022-01",
+    10
+   ]
+  },
+  "BTWUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "BULLAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "BUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "BZRXUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2021-12",
+    14
+   ],
+   "funding_months": [
+    "2020-11",
+    "2021-12",
+    14
+   ]
+  },
+  "C98USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ],
+   "funding_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ]
+  },
+  "CAKEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "CAPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "CARVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "CATIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "CCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "CELOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ],
+   "funding_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ]
+  },
+  "CELRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "CETUSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "CFGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "CFXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "CGPTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "CHESSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-02",
+    19
+   ]
+  },
+  "CHILLGUYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "CHIPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ],
+   "funding_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ]
+  },
+  "CHRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "CHZUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ],
+   "funding_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ]
+  },
+  "CKBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "CLANKERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "CLOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "COAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "COCOSUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2023-02",
+    "2024-05",
+    16
+   ],
+   "funding_months": [
+    "2023-02",
+    "2024-07",
+    18
+   ]
+  },
+  "COLLECTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "COMBOUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-06",
+    "2026-10",
+    41
+   ],
+   "funding_months": [
+    "2023-06",
+    "2025-06",
+    25
+   ]
+  },
+  "COMMONUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-01",
+    4
+   ]
+  },
+  "COMPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "COOKIEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "COSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-06",
+    22
+   ]
+  },
+  "COTIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "COWUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "CROSSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "CRVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "CTKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "CTRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ],
+   "funding_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ]
+  },
+  "CTSIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-10",
+    "2026-10",
+    61
+   ],
+   "funding_months": [
+    "2021-10",
+    "2026-10",
+    61
+   ]
+  },
+  "CTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-10",
+    "2026-10",
+    1
+   ],
+   "funding_months": [
+    "2026-10",
+    "2026-10",
+    1
+   ]
+  },
+  "CUDISUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-01",
+    6
+   ]
+  },
+  "CUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "CVCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "CVXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "CYBERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ]
+  },
+  "CYSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "DAMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-04",
+    9
+   ]
+  },
+  "DARUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ],
+   "funding_months": [
+    "2022-04",
+    "2025-06",
+    39
+   ]
+  },
+  "DASHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "DATAIPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ],
+   "funding_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ]
+  },
+  "DEEPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "DEGENUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-04",
+    18
+   ]
+  },
+  "DEGOUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-04",
+    17
+   ]
+  },
+  "DENTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-04",
+    62
+   ]
+  },
+  "DEXEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "DFUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-02",
+    15
+   ]
+  },
+  "DGBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-04",
+    "2026-10",
+    67
+   ],
+   "funding_months": [
+    "2021-04",
+    "2025-06",
+    51
+   ]
+  },
+  "DIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "DMCUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-01",
+    8
+   ]
+  },
+  "DODOUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-02",
+    "2022-05",
+    16
+   ],
+   "funding_months": [
+    "2021-02",
+    "2022-05",
+    16
+   ]
+  },
+  "DODOXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ]
+  },
+  "DOGEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "DOGSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "DOLOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "DOODUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "DOSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-08",
+    "2026-10",
+    3
+   ],
+   "funding_months": [
+    "2026-08",
+    "2026-10",
+    3
+   ]
+  },
+  "DOTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "DRIFTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "DUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-06",
+    18
+   ]
+  },
+  "DUSKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-01",
+    "2026-10",
+    58
+   ],
+   "funding_months": [
+    "2022-01",
+    "2026-10",
+    58
+   ]
+  },
+  "DYDXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ],
+   "funding_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ]
+  },
+  "DYMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "EDENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "EDGEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "EDUUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ],
+   "funding_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ]
+  },
+  "EGLDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "EIGENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "ELSAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "ENAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "ENJUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ENSOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "ENSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-11",
+    "2026-10",
+    60
+   ],
+   "funding_months": [
+    "2021-11",
+    "2026-10",
+    60
+   ]
+  },
+  "EOSUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2025-05",
+    55
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "EPICUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "EPTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-01",
+    10
+   ]
+  },
+  "ERAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "ESPORTSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "ESPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ],
+   "funding_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ]
+  },
+  "ETCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ETHFIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ]
+  },
+  "ETHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ETHWUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "EULUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "EVAAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "FARTCOINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "FETUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ],
+   "funding_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ]
+  },
+  "FFUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "FHEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "FIDAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "FIGHTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "FILUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "FIOUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-04",
+    20
+   ]
+  },
+  "FISUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2025-12",
+    9
+   ]
+  },
+  "FLMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-11",
+    61
+   ]
+  },
+  "FLOCKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "FLOWUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ],
+   "funding_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ]
+  },
+  "FLUIDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "FLUXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "FOGOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "FOLKSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "FORMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "FORTHUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-03",
+    12
+   ]
+  },
+  "FRONTUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2023-09",
+    "2024-09",
+    13
+   ],
+   "funding_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ]
+  },
+  "FTMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "FTTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ],
+   "funding_months": [
+    "2022-04",
+    "2025-06",
+    39
+   ]
+  },
+  "FUNUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-04",
+    14
+   ]
+  },
+  "FUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "FXSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ],
+   "funding_months": [
+    "2023-01",
+    "2026-01",
+    37
+   ]
+  },
+  "GALAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ],
+   "funding_months": [
+    "2021-09",
+    "2026-10",
+    62
+   ]
+  },
+  "GALUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2022-05",
+    "2024-07",
+    27
+   ],
+   "funding_months": [
+    "2022-05",
+    "2024-08",
+    28
+   ]
+  },
+  "GASUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "GENIUSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ],
+   "funding_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ]
+  },
+  "GHSTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-02",
+    18
+   ]
+  },
+  "GIGGLEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "GLMRUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ],
+   "funding_months": [
+    "2023-09",
+    "2025-06",
+    22
+   ]
+  },
+  "GLMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "GMTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-03",
+    "2026-10",
+    56
+   ],
+   "funding_months": [
+    "2022-03",
+    "2026-10",
+    56
+   ]
+  },
+  "GMXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "GOATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "GPSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "GRAMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ],
+   "funding_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ]
+  },
+  "GRASSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "GRIFFAINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "GRTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ],
+   "funding_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ]
+  },
+  "GRVTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ],
+   "funding_months": [
+    "2026-07",
+    "2026-10",
+    4
+   ]
+  },
+  "GTCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-06",
+    "2026-10",
+    65
+   ],
+   "funding_months": [
+    "2021-06",
+    "2026-10",
+    65
+   ]
+  },
+  "GUAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "GUNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "GUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "GWEIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "HAEDALUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "HANAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "HBARUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "HEIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "HEMIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "HFTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ],
+   "funding_months": [
+    "2023-04",
+    "2026-08",
+    41
+   ]
+  },
+  "HIFIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-09",
+    "2026-10",
+    38
+   ],
+   "funding_months": [
+    "2023-09",
+    "2025-10",
+    26
+   ]
+  },
+  "HIGHUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-06",
+    41
+   ]
+  },
+  "HIPPOUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-04",
+    18
+   ]
+  },
+  "HIVEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "HMSTRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "HNTUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2024-05",
+    43
+   ],
+   "funding_months": [
+    "2020-11",
+    "2024-08",
+    46
+   ]
+  },
+  "HOLOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "HOMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "HOOKUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ],
+   "funding_months": [
+    "2023-01",
+    "2026-03",
+    39
+   ]
+  },
+  "HOTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "HUMAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "HUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "HYPERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "HYPEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "ICNTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "ICPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-05",
+    "2026-10",
+    66
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "ICXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-08",
+    70
+   ]
+  },
+  "IDEXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2025-06",
+    26
+   ]
+  },
+  "IDOLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "IDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ]
+  },
+  "ILVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "IMXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ],
+   "funding_months": [
+    "2022-02",
+    "2026-10",
+    57
+   ]
+  },
+  "INITUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "INJUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-08",
+    "2026-10",
+    51
+   ],
+   "funding_months": [
+    "2022-08",
+    "2026-10",
+    51
+   ]
+  },
+  "INUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "INXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "IOSTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "IOTAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "IOTXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ],
+   "funding_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ]
+  },
+  "IOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ],
+   "funding_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ]
+  },
+  "IPUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-06",
+    17
+   ]
+  },
+  "IRUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-04",
+    5
+   ]
+  },
+  "IRYSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "JASMYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ],
+   "funding_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ]
+  },
+  "JCTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "JELLYJELLYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "JOEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ]
+  },
+  "JSTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "JTOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "JUPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "KAIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "KAITOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "KASUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "KATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "KAVAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "KDAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-11",
+    15
+   ]
+  },
+  "KEEPUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-06",
+    "2022-02",
+    9
+   ],
+   "funding_months": [
+    "2021-06",
+    "2022-02",
+    9
+   ]
+  },
+  "KERNELUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "KEYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2025-06",
+    26
+   ]
+  },
+  "KGENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "KITEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "KLAYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-10",
+    "2026-10",
+    61
+   ],
+   "funding_months": [
+    "2021-10",
+    "2025-06",
+    45
+   ]
+  },
+  "KMNOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "KNCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "KOMAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "KSMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "LABUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "LAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "LAYERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "LDOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "LENDUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2020-11",
+    1
+   ],
+   "funding_months": null
+  },
+  "LEVERUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2025-09",
+    31
+   ]
+  },
+  "LIGHTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "LINAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2025-06",
+    52
+   ]
+  },
+  "LINEAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "LINKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "LISTAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ],
+   "funding_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ]
+  },
+  "LITUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ],
+   "funding_months": [
+    "2021-02",
+    "2026-10",
+    64
+   ]
+  },
+  "LOKAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-07",
+    11
+   ]
+  },
+  "LOOMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2025-06",
+    21
+   ]
+  },
+  "LPTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-11",
+    "2026-10",
+    60
+   ],
+   "funding_months": [
+    "2021-11",
+    "2026-10",
+    60
+   ]
+  },
+  "LQTYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ]
+  },
+  "LRCUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-03",
+    65
+   ]
+  },
+  "LSKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "LTCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "LUMIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "LUNA2USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "LUNAUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2021-01",
+    "2022-05",
+    17
+   ],
+   "funding_months": [
+    "2021-01",
+    "2022-05",
+    17
+   ]
+  },
+  "LYNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "MAGICUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ],
+   "funding_months": [
+    "2023-01",
+    "2026-10",
+    46
+   ]
+  },
+  "MAGMAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "MANAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "MANTAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "MANTRAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  },
+  "MARSCOINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ],
+   "funding_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ]
+  },
+  "MASKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ],
+   "funding_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ]
+  },
+  "MATICUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2024-09",
+    47
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "MAVIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "MAVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-06",
+    "2026-10",
+    41
+   ],
+   "funding_months": [
+    "2023-06",
+    "2026-10",
+    41
+   ]
+  },
+  "MBLUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2023-11",
+    "2024-05",
+    7
+   ],
+   "funding_months": [
+    "2023-11",
+    "2024-07",
+    9
+   ]
+  },
+  "MBOXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-06",
+    23
+   ]
+  },
+  "MEGAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "MELANIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "MEMEFIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2025-08",
+    5
+   ]
+  },
+  "MEMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "MERLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "METISUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ]
+  },
+  "METUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "MEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "MEWUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ],
+   "funding_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ]
+  },
+  "MILKUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2025-12",
+    8
+   ]
+  },
+  "MINAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "MIRAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "MITOUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "MKRUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-09",
+    59
+   ]
+  },
+  "MLNUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-05",
+    15
+   ]
+  },
+  "MMTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "MOCAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "MONUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "MOODENGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "MORPHOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "MOVEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "MOVRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ]
+  },
+  "MTLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "MUBARAKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "MUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "MYROUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2025-11",
+    21
+   ]
+  },
+  "MYXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "NAORISUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "NEARUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "NEIROETHUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-09",
+    13
+   ]
+  },
+  "NEIROUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "NEOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "NEWTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "NFPUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-12",
+    "2026-10",
+    35
+   ],
+   "funding_months": [
+    "2023-12",
+    "2026-07",
+    32
+   ]
+  },
+  "NIGHTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "NILUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "NKNUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-04",
+    "2026-10",
+    67
+   ],
+   "funding_months": [
+    "2021-04",
+    "2026-02",
+    59
+   ]
+  },
+  "NMRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-06",
+    "2026-10",
+    41
+   ],
+   "funding_months": [
+    "2023-06",
+    "2026-10",
+    41
+   ]
+  },
+  "NOMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "NOTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ],
+   "funding_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ]
+  },
+  "NTRNUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-03",
+    29
+   ]
+  },
+  "NULSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2025-06",
+    11
+   ]
+  },
+  "NXPCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "OBOLUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2025-12",
+    8
+   ]
+  },
+  "OCEANUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "OGNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-04",
+    "2026-10",
+    67
+   ],
+   "funding_months": [
+    "2021-04",
+    "2026-10",
+    67
+   ]
+  },
+  "OGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "OLUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-04",
+    11
+   ]
+  },
+  "OMGUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "OMNIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2025-09",
+    18
+   ]
+  },
+  "OMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-02",
+    25
+   ]
+  },
+  "ONDOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "ONEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ]
+  },
+  "ONGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "ONTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ONUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "OPENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "OPGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ],
+   "funding_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ]
+  },
+  "OPNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ],
+   "funding_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ]
+  },
+  "OPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-06",
+    "2026-10",
+    53
+   ],
+   "funding_months": [
+    "2022-06",
+    "2026-10",
+    53
+   ]
+  },
+  "ORBSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2025-06",
+    21
+   ]
+  },
+  "ORCAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "ORDERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "ORDIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "OUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "OXTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2023-08",
+    "2026-04",
+    33
+   ]
+  },
+  "PARTIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "PENDLEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ],
+   "funding_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ]
+  },
+  "PENGUUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "PEOPLEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-12",
+    "2026-10",
+    59
+   ],
+   "funding_months": [
+    "2021-12",
+    "2026-10",
+    59
+   ]
+  },
+  "PERPUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2025-11",
+    33
+   ]
+  },
+  "PHAROSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ],
+   "funding_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ]
+  },
+  "PHAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "PHBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-05",
+    40
+   ]
+  },
+  "PIEVERSEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "PIPPINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "PIXELUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "PLAYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "PLUMEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "PNUTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "POLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "POLYXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "PONKEUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2025-11",
+    13
+   ]
+  },
+  "PONSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ],
+   "funding_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ]
+  },
+  "POPCATUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "PORT3USDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2025-11",
+    6
+   ]
+  },
+  "PORTALUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "POWERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "POWRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "PRLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ],
+   "funding_months": [
+    "2026-04",
+    "2026-10",
+    7
+   ]
+  },
+  "PROMPTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "PROMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "PROVEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "PTBUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "PUFFERUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-04",
+    11
+   ]
+  },
+  "PUMPBTCUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "PUMPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "PUNDIXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "PYTHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "QNTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-10",
+    "2026-10",
+    49
+   ],
+   "funding_months": [
+    "2022-10",
+    "2026-10",
+    49
+   ]
+  },
+  "QTUMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "QUICKUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-11",
+    15
+   ]
+  },
+  "QUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "RADUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2025-06",
+    26
+   ]
+  },
+  "RAREUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "RAVEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "RAYSOLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "RAYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-08",
+    "2026-10",
+    63
+   ],
+   "funding_months": [
+    "2021-08",
+    "2025-06",
+    47
+   ]
+  },
+  "RDNTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ],
+   "funding_months": [
+    "2023-04",
+    "2026-03",
+    36
+   ]
+  },
+  "RECALLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "REDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "REEFUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ],
+   "funding_months": [
+    "2021-02",
+    "2025-06",
+    53
+   ]
+  },
+  "REIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-12",
+    16
+   ]
+  },
+  "RENDERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-07",
+    "2026-10",
+    28
+   ],
+   "funding_months": [
+    "2024-07",
+    "2026-10",
+    28
+   ]
+  },
+  "RENUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "RESOLVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "REUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "REZUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "RIFUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "RIVERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "RLCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "RLSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-04",
+    5
+   ]
+  },
+  "RNDRUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2023-02",
+    "2024-07",
+    18
+   ],
+   "funding_months": [
+    "2023-02",
+    "2024-08",
+    19
+   ]
+  },
+  "ROBOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ],
+   "funding_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ]
+  },
+  "RONINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "ROSEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-12",
+    "2026-10",
+    59
+   ],
+   "funding_months": [
+    "2021-12",
+    "2026-10",
+    59
+   ]
+  },
+  "RPLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ]
+  },
+  "RSRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "RUNEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "RVNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ],
+   "funding_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ]
+  },
+  "RVVUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-02",
+    5
+   ]
+  },
+  "SAFEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "SAGAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "SAHARAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "SANDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ],
+   "funding_months": [
+    "2021-01",
+    "2026-10",
+    70
+   ]
+  },
+  "SANTOSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "SAPIENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "SCRTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-08",
+    22
+   ]
+  },
+  "SCRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ]
+  },
+  "SCUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-04",
+    "2026-10",
+    67
+   ],
+   "funding_months": [
+    "2021-04",
+    "2025-06",
+    51
+   ]
+  },
+  "SEIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ]
+  },
+  "SENTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "SFPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ],
+   "funding_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ]
+  },
+  "SHELLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "SIGNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "SIRENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "SKATEUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2025-12",
+    7
+   ]
+  },
+  "SKLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ],
+   "funding_months": [
+    "2020-12",
+    "2026-10",
+    71
+   ]
+  },
+  "SKRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "SKYAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "SKYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "SLERFUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2025-10",
+    12
+   ]
+  },
+  "SLPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "SLXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "SNTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2025-06",
+    20
+   ]
+  },
+  "SNXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "SOLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "SOLVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "SOMIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "SONICUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "SOONUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "SOPHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "SPACEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "SPELLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ],
+   "funding_months": [
+    "2022-09",
+    "2026-10",
+    50
+   ]
+  },
+  "SPKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "SPORTFUNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "SPXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "SQDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "SRMUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2024-05",
+    43
+   ],
+   "funding_months": [
+    "2020-11",
+    "2024-07",
+    45
+   ]
+  },
+  "SSVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "STABLEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "STARUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ],
+   "funding_months": [
+    "2026-05",
+    "2026-10",
+    6
+   ]
+  },
+  "STBLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "STEEMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "STGUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2022-08",
+    "2026-10",
+    51
+   ],
+   "funding_months": [
+    "2022-08",
+    "2026-09",
+    50
+   ]
+  },
+  "STMXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2025-06",
+    52
+   ]
+  },
+  "STORJUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-08",
+    70
+   ]
+  },
+  "STOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "STPTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2025-06",
+    21
+   ]
+  },
+  "STRAXUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2025-06",
+    21
+   ]
+  },
+  "STRKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "STXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "SUIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ]
+  },
+  "SUNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "SUPERUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "SUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "SUSHIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "SWARMSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "SWELLUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2025-11",
+    13
+   ]
+  },
+  "SXPUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2026-05",
+    67
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-12",
+    62
+   ]
+  },
+  "SXTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "SYNUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ]
+  },
+  "SYRUPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ]
+  },
+  "SYSUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2026-05",
+    22
+   ]
+  },
+  "TACUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "TAGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "TAIKOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ],
+   "funding_months": [
+    "2025-06",
+    "2026-10",
+    17
+   ]
+  },
+  "TAKEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "TANSSIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-01",
+    7
+   ]
+  },
+  "TAOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "TAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "THETAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "THEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ],
+   "funding_months": [
+    "2024-11",
+    "2026-10",
+    24
+   ]
+  },
+  "TIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "TLMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2021-07",
+    "2026-10",
+    64
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ]
+  },
+  "TNSRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "TOKENUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2025-12",
+    26
+   ]
+  },
+  "TOMOUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2024-05",
+    43
+   ],
+   "funding_months": [
+    "2020-11",
+    "2024-08",
+    46
+   ]
+  },
+  "TONUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-06",
+    28
+   ]
+  },
+  "TOSHIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "TOWNSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "TRADOORUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "TRBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "TREEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "TRIAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ],
+   "funding_months": [
+    "2026-02",
+    "2026-10",
+    9
+   ]
+  },
+  "TROYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-10",
+    "2026-10",
+    25
+   ],
+   "funding_months": [
+    "2024-10",
+    "2025-06",
+    9
+   ]
+  },
+  "TRUMPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "TRUSTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "TRUTHUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "TRUUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2023-03",
+    "2026-10",
+    44
+   ],
+   "funding_months": [
+    "2023-03",
+    "2026-04",
+    38
+   ]
+  },
+  "TRXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "TSTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ],
+   "funding_months": [
+    "2025-02",
+    "2026-10",
+    21
+   ]
+  },
+  "TURBOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ],
+   "funding_months": [
+    "2024-05",
+    "2026-10",
+    30
+   ]
+  },
+  "TURTLEUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "TUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ],
+   "funding_months": [
+    "2023-02",
+    "2026-10",
+    45
+   ]
+  },
+  "TUTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "TWTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "UAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ],
+   "funding_months": [
+    "2025-11",
+    "2026-10",
+    12
+   ]
+  },
+  "UBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "UMAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ],
+   "funding_months": [
+    "2023-05",
+    "2026-10",
+    42
+   ]
+  },
+  "UNFIUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-02",
+    "2026-10",
+    69
+   ],
+   "funding_months": [
+    "2021-02",
+    "2025-06",
+    53
+   ]
+  },
+  "UNIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "USELESSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "USTCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ],
+   "funding_months": [
+    "2023-11",
+    "2026-10",
+    36
+   ]
+  },
+  "USUALUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "USUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "UXLINKUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-09",
+    "2026-10",
+    26
+   ],
+   "funding_months": [
+    "2024-09",
+    "2025-09",
+    13
+   ]
+  },
+  "VANAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "VANRYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-03",
+    "2026-10",
+    32
+   ],
+   "funding_months": [
+    "2024-03",
+    "2026-08",
+    30
+   ]
+  },
+  "VELODROMEUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "VELVETUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "VETUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "VFYUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-03",
+    7
+   ]
+  },
+  "VICUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-08",
+    18
+   ]
+  },
+  "VIDTUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2025-06",
+    11
+   ]
+  },
+  "VINEUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-04",
+    16
+   ]
+  },
+  "VIRTUALUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ],
+   "funding_months": [
+    "2024-12",
+    "2026-10",
+    23
+   ]
+  },
+  "VOXELUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2024-08",
+    "2026-10",
+    27
+   ],
+   "funding_months": [
+    "2024-08",
+    "2025-12",
+    17
+   ]
+  },
+  "VTHOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "VVVUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "WALUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ],
+   "funding_months": [
+    "2025-03",
+    "2026-10",
+    20
+   ]
+  },
+  "WAVESUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2025-06",
+    56
+   ]
+  },
+  "WAXPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ],
+   "funding_months": [
+    "2023-10",
+    "2026-10",
+    37
+   ]
+  },
+  "WCTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ]
+  },
+  "WETUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "WIFUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "WLDUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ],
+   "funding_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ]
+  },
+  "WLFIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "WOOUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ],
+   "funding_months": [
+    "2022-04",
+    "2026-10",
+    55
+   ]
+  },
+  "WUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ],
+   "funding_months": [
+    "2024-04",
+    "2026-10",
+    31
+   ]
+  },
+  "XAIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ],
+   "funding_months": [
+    "2024-01",
+    "2026-10",
+    34
+   ]
+  },
+  "XANUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "XCNUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-04",
+    "2026-10",
+    19
+   ],
+   "funding_months": [
+    "2025-04",
+    "2025-11",
+    8
+   ]
+  },
+  "XEMUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2021-03",
+    "2026-10",
+    68
+   ],
+   "funding_months": [
+    "2021-03",
+    "2025-06",
+    52
+   ]
+  },
+  "XLMUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "XMRUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "XNYUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "XPINUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "XPLUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ]
+  },
+  "XRPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "XTZUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "XVGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ],
+   "funding_months": [
+    "2023-07",
+    "2026-10",
+    40
+   ]
+  },
+  "XVSUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ],
+   "funding_months": [
+    "2023-04",
+    "2026-10",
+    43
+   ]
+  },
+  "YALAUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-08",
+    "2026-10",
+    15
+   ],
+   "funding_months": [
+    "2025-08",
+    "2026-02",
+    7
+   ]
+  },
+  "YBUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "YFIIUSDT": {
+   "status": "absent from exchangeInfo",
+   "kline_months": [
+    "2020-11",
+    "2022-04",
+    18
+   ],
+   "funding_months": [
+    "2020-11",
+    "2022-04",
+    18
+   ]
+  },
+  "YFIUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "YGGUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ],
+   "funding_months": [
+    "2023-08",
+    "2026-10",
+    39
+   ]
+  },
+  "ZAMAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "ZBTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "ZECUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ZENUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ZEREBROUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ],
+   "funding_months": [
+    "2025-01",
+    "2026-10",
+    22
+   ]
+  },
+  "ZESTUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ],
+   "funding_months": [
+    "2026-06",
+    "2026-10",
+    5
+   ]
+  },
+  "ZETAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ],
+   "funding_months": [
+    "2024-02",
+    "2026-10",
+    33
+   ]
+  },
+  "ZILUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "ZKCUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ],
+   "funding_months": [
+    "2025-09",
+    "2026-10",
+    14
+   ]
+  },
+  "ZKJUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-05",
+    "2026-10",
+    18
+   ],
+   "funding_months": [
+    "2025-05",
+    "2026-04",
+    12
+   ]
+  },
+  "ZKPUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ],
+   "funding_months": [
+    "2025-12",
+    "2026-10",
+    11
+   ]
+  },
+  "ZKUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ],
+   "funding_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ]
+  },
+  "ZORAUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ]
+  },
+  "ZRCUSDT": {
+   "status": "SETTLING",
+   "kline_months": [
+    "2025-07",
+    "2026-10",
+    16
+   ],
+   "funding_months": [
+    "2025-07",
+    "2026-01",
+    7
+   ]
+  },
+  "ZROUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ],
+   "funding_months": [
+    "2024-06",
+    "2026-10",
+    29
+   ]
+  },
+  "ZRXUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ],
+   "funding_months": [
+    "2020-11",
+    "2026-10",
+    72
+   ]
+  },
+  "\u54c8\u57fa\u7c73USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ],
+   "funding_months": [
+    "2026-09",
+    "2026-10",
+    2
+   ]
+  },
+  "\u5e01\u5b89\u4eba\u751fUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ],
+   "funding_months": [
+    "2025-10",
+    "2026-10",
+    13
+   ]
+  },
+  "\u6211\u8e0f\u9a6c\u6765\u4e86USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ],
+   "funding_months": [
+    "2026-01",
+    "2026-10",
+    10
+   ]
+  },
+  "\u725b\u6765USDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-08",
+    "2026-10",
+    3
+   ],
+   "funding_months": [
+    "2026-08",
+    "2026-10",
+    3
+   ]
+  },
+  "\u9f99\u867eUSDT": {
+   "status": "TRADING",
+   "kline_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ],
+   "funding_months": [
+    "2026-03",
+    "2026-10",
+    8
+   ]
+  }
+ }
+}

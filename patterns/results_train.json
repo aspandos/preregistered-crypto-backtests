@@ -1,0 +1,1081 @@
+{
+ "run_utc": "2026-11-28T14:03:38Z",
+ "git_head": "5bf53e6",
+ "dirty": false,
+ "period": [
+  "2020-12-01",
+  "2024-12-31"
+ ],
+ "data_qa": {
+  "grid": [
+   "2020-01-01",
+   "2024-12-31"
+  ],
+  "bars": 526176,
+  "perp_missing": 0,
+  "mark_missing": 2318,
+  "funding_rows": 5481,
+  "last_perp_bar_ms": 1735689300000,
+  "last_funding_ms": 1735660800000
+ },
+ "tests": {
+  "HS_4h": {
+   "family": "HS",
+   "timeframe": "4h",
+   "trades": 112,
+   "detections": 194,
+   "skipped_position_open": 41,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "mark_fallback": 5,
+   "types": {
+    "HS": 57,
+    "IHS": 55
+   },
+   "mean_net_bp": 12.496179162845808,
+   "ci_net_bp": [
+    -108.58399530652206,
+    127.68791038954302
+   ],
+   "mean_twin_dir_bp": -12.021441015823214,
+   "mean_rule_minus_twin_dir_bp": 24.517620178669024,
+   "ci_rule_minus_twin_dir_bp": [
+    -96.58895471020504,
+    139.77727537198535
+   ],
+   "twin_time_bp": {
+    "long": 29.08397077987229,
+    "short": -53.15624878924379
+   },
+   "mean_twin_time_bp": -12.770426679410006,
+   "mean_rule_minus_twin_time_bp": 25.266605842255817,
+   "ci_rule_minus_twin_time_bp": [
+    -94.67361923378996,
+    143.01488356566125
+   ],
+   "mean_gross_bp": 23.708604537773663,
+   "mean_cost_bp": 12.022519061661676,
+   "mean_funding_bp": -0.8100936867338221,
+   "sd_net_bp": 480.41342017440985,
+   "hit_rate": 0.5625,
+   "long_share": 0.49107142857142855,
+   "total_net_usdt": 1399.5720662387305,
+   "max_drawdown_usdt": 5617.549364576738,
+   "lmw_one_bar": {
+    "n": 153,
+    "mean_bp": 7.67751809376003,
+    "sd_bp": 120.57797353560211
+   },
+   "max_drawdown_frac": 0.5617549364576738,
+   "min_detectable_net_bp": 113.48700323923829,
+   "per_year_usdt": {
+    "2020": -1237.595640542062,
+    "2021": -3532.8690377540743,
+    "2022": 2642.751535281557,
+    "2023": 621.4619335044562,
+    "2024": 2905.823275748854
+   },
+   "worst_month": [
+    "2021-09",
+    -2120.2288278229685
+   ],
+   "months_positive": "28 of 45 months with a trade",
+   "first_trade_utc": "2020-12-23 12:00:00+00:00",
+   "last_exit_utc": "2024-12-17 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 14.501567070019858,
+    "slip_2bp": 10.490784756373053,
+    "fee_0.04%": 14.4993966169862
+   }
+  },
+  "DT_4h": {
+   "family": "DT",
+   "timeframe": "4h",
+   "trades": 147,
+   "detections": 254,
+   "skipped_position_open": 61,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "mark_fallback": 9,
+   "types": {
+    "DBOT": 79,
+    "DTOP": 68
+   },
+   "mean_net_bp": -95.56300907615538,
+   "ci_net_bp": [
+    -226.2348002732969,
+    30.47795286172317
+   ],
+   "mean_twin_dir_bp": -12.054696859033987,
+   "mean_rule_minus_twin_dir_bp": -83.50831221712143,
+   "ci_rule_minus_twin_dir_bp": [
+    -214.17194797639024,
+    42.53217212815398
+   ],
+   "twin_time_bp": {
+    "long": 29.08397077987229,
+    "short": -53.15624878924379
+   },
+   "mean_twin_time_bp": -8.959123986793657,
+   "mean_rule_minus_twin_time_bp": -86.60388508936173,
+   "ci_rule_minus_twin_time_bp": [
+    -216.30085301181282,
+    37.73544717392502
+   ],
+   "mean_gross_bp": -81.71555229602299,
+   "mean_cost_bp": 12.05566751563989,
+   "mean_funding_bp": 1.791789264492506,
+   "sd_net_bp": 562.108954122552,
+   "hit_rate": 0.46938775510204084,
+   "long_share": 0.5374149659863946,
+   "total_net_usdt": -14047.762334194842,
+   "max_drawdown_usdt": 15108.41736411632,
+   "lmw_one_bar": {
+    "n": 208,
+    "mean_bp": -2.555595980486061,
+    "sd_bp": 95.18917509364432
+   },
+   "max_drawdown_frac": 1.510841736411632,
+   "min_detectable_net_bp": 115.90491284876941,
+   "per_year_usdt": {
+    "2020": -1527.0335717360858,
+    "2021": -514.9155968784695,
+    "2022": -7039.702207171743,
+    "2023": -205.33344275455593,
+    "2024": -4760.777515653988
+   },
+   "worst_month": [
+    "2022-01",
+    -2550.2156988246215
+   ],
+   "months_positive": "16 of 47 months with a trade",
+   "first_trade_utc": "2020-12-01 12:00:00+00:00",
+   "last_exit_utc": "2024-12-29 20:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -93.54821174977243,
+    "slip_2bp": -97.57778009752377,
+    "fee_0.04%": -93.55505847556627
+   }
+  },
+  "TRI_4h": {
+   "family": "TRI",
+   "timeframe": "4h",
+   "trades": 50,
+   "detections": 73,
+   "skipped_position_open": 10,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "TBOT": 29,
+    "TTOP": 21
+   },
+   "mean_net_bp": -2.458743049961728,
+   "ci_net_bp": [
+    -208.67969498561175,
+    199.4823523095834
+   ],
+   "mean_twin_dir_bp": -12.042090961078635,
+   "mean_rule_minus_twin_dir_bp": 9.583347911116922,
+   "ci_rule_minus_twin_dir_bp": [
+    -196.6107061294594,
+    211.4862565653273
+   ],
+   "twin_time_bp": {
+    "long": 29.08397077987229,
+    "short": -53.15624878924379
+   },
+   "mean_twin_time_bp": -15.325747787450396,
+   "mean_rule_minus_twin_time_bp": 12.86700473748868,
+   "ci_rule_minus_twin_time_bp": [
+    -189.84962911207649,
+    214.83243040268493
+   ],
+   "mean_gross_bp": 7.2277063671911215,
+   "mean_cost_bp": 12.043326329004232,
+   "mean_funding_bp": -2.3568769118513906,
+   "sd_net_bp": 515.5366015489533,
+   "hit_rate": 0.54,
+   "long_share": 0.46,
+   "total_net_usdt": -122.93715249808643,
+   "max_drawdown_usdt": 3197.585721841575,
+   "lmw_one_bar": {
+    "n": 60,
+    "mean_bp": -1.626230149142686,
+    "sd_bp": 94.13527857432928
+   },
+   "max_drawdown_frac": 0.3197585721841575,
+   "min_detectable_net_bp": 182.26971345256604,
+   "per_year_usdt": {
+    "2020": 277.3084379877615,
+    "2021": -2154.898658219994,
+    "2022": 2107.0831881787817,
+    "2023": 952.0814647728307,
+    "2024": -1304.5115852174663
+   },
+   "worst_month": [
+    "2022-09",
+    -1149.4879475489458
+   ],
+   "months_positive": "15 of 31 months with a trade",
+   "first_trade_utc": "2020-12-07 00:00:00+00:00",
+   "last_exit_utc": "2024-12-11 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -0.44743631946971146,
+    "slip_2bp": -4.47008176614589,
+    "fee_0.04%": -0.45255130645110436
+   }
+  },
+  "RECT_4h": {
+   "family": "RECT",
+   "timeframe": "4h",
+   "trades": 17,
+   "detections": 22,
+   "skipped_position_open": 1,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "RTOP": 9,
+    "RBOT": 8
+   },
+   "mean_net_bp": -53.88197237907301,
+   "ci_net_bp": [
+    -492.47199135305084,
+    295.33990979326256
+   ],
+   "mean_twin_dir_bp": -12.10592317188579,
+   "mean_rule_minus_twin_dir_bp": -41.77604920718717,
+   "ci_rule_minus_twin_dir_bp": [
+    -480.2668328272015,
+    307.4341699072095
+   ],
+   "twin_time_bp": {
+    "long": 29.08397077987229,
+    "short": -53.15624878924379
+   },
+   "mean_twin_time_bp": -9.617309017358808,
+   "mean_rule_minus_twin_time_bp": -44.26466336171421,
+   "ci_rule_minus_twin_time_bp": [
+    -474.1827422334002,
+    301.0950662851208
+   ],
+   "mean_gross_bp": -38.34766647017168,
+   "mean_cost_bp": 12.107123675963294,
+   "mean_funding_bp": 3.427182232938016,
+   "sd_net_bp": 527.4247531004941,
+   "hit_rate": 0.4117647058823529,
+   "long_share": 0.5294117647058824,
+   "total_net_usdt": -915.9935304442413,
+   "max_drawdown_usdt": 2825.0967834555486,
+   "lmw_one_bar": {
+    "n": 18,
+    "mean_bp": 38.41140259696729,
+    "sd_bp": 118.14868910418765
+   },
+   "max_drawdown_frac": 0.28250967834555485,
+   "min_detectable_net_bp": 319.79823038215477,
+   "per_year_usdt": {
+    "2021": -345.71781551218777,
+    "2022": -1697.1906225941484,
+    "2023": 488.77001505166504,
+    "2024": 638.1448926104302
+   },
+   "worst_month": [
+    "2022-09",
+    -1328.356021846425
+   ],
+   "months_positive": "7 of 17 months with a trade",
+   "first_trade_utc": "2021-11-02 12:00:00+00:00",
+   "last_exit_utc": "2024-12-05 16:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -51.85267911702001,
+    "slip_2bp": -55.91124403900887,
+    "fee_0.04%": -51.866670564999104
+   }
+  },
+  "HS_1d": {
+   "family": "HS",
+   "timeframe": "1d",
+   "trades": 5,
+   "detections": 8,
+   "skipped_position_open": 2,
+   "skipped_exit_after_period": 1,
+   "skipped_missing_bar": 0,
+   "types": {
+    "IHS": 3,
+    "HS": 2
+   },
+   "mean_net_bp": -708.6647885470048,
+   "ci_net_bp": [
+    -2243.910516824667,
+    1216.2265775577368
+   ],
+   "mean_twin_dir_bp": -11.971394490602306,
+   "mean_rule_minus_twin_dir_bp": -696.6933940564024,
+   "ci_rule_minus_twin_dir_bp": [
+    -2233.4535668693984,
+    1229.1070152679417
+   ],
+   "twin_time_bp": {
+    "long": 251.74727431353756,
+    "short": -276.21531022647173
+   },
+   "mean_twin_time_bp": 40.56224049753385,
+   "mean_rule_minus_twin_time_bp": -749.2270290445385,
+   "ci_rule_minus_twin_time_bp": [
+    -2495.6577911382046,
+    964.4793032441994
+   ],
+   "mean_gross_bp": -626.4383441276644,
+   "mean_cost_bp": 11.979439397522894,
+   "mean_funding_bp": 70.24700502181744,
+   "sd_net_bp": 1259.8163609976193,
+   "hit_rate": 0.2,
+   "long_share": 0.6,
+   "total_net_usdt": -3543.3239427350245,
+   "max_drawdown_usdt": 6155.184588734944,
+   "lmw_one_bar": {
+    "n": 8,
+    "mean_bp": -92.16205883536041,
+    "sd_bp": 256.0798453480521
+   },
+   "max_drawdown_frac": 0.6155184588734943,
+   "min_detectable_net_bp": 1408.5175111785456,
+   "per_year_usdt": {
+    "2021": -1026.9470491653403,
+    "2022": -3290.343796916945,
+    "2023": 773.9669033472613
+   },
+   "worst_month": [
+    "2022-01",
+    -2243.910516824667
+   ],
+   "months_positive": "1 of 5 months with a trade",
+   "first_trade_utc": "2021-04-07 00:00:00+00:00",
+   "last_exit_utc": "2023-10-01 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -706.6789896850169,
+    "slip_2bp": -710.6505341901932,
+    "fee_0.04%": -706.6677296975431
+   }
+  },
+  "DT_1d": {
+   "family": "DT",
+   "timeframe": "1d",
+   "trades": 7,
+   "detections": 10,
+   "skipped_position_open": 2,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "DBOT": 5,
+    "DTOP": 2
+   },
+   "mean_net_bp": 52.70853544099147,
+   "ci_net_bp": [
+    -1235.8353632269009,
+    1057.2777300432042
+   ],
+   "mean_twin_dir_bp": -11.840884087488137,
+   "mean_rule_minus_twin_dir_bp": 64.54941952847959,
+   "ci_rule_minus_twin_dir_bp": [
+    -1224.6743395693438,
+    1069.7079381334456
+   ],
+   "twin_time_bp": {
+    "long": 251.74727431353756,
+    "short": -276.21531022647173
+   },
+   "mean_twin_time_bp": 100.90082158782063,
+   "mean_rule_minus_twin_time_bp": -48.19228614682918,
+   "ci_rule_minus_twin_time_bp": [
+    -1487.5826375404386,
+    1017.4809682598042
+   ],
+   "mean_gross_bp": 74.63454525192545,
+   "mean_cost_bp": 11.842912982222819,
+   "mean_funding_bp": 10.083096828711156,
+   "sd_net_bp": 1020.9425890486388,
+   "hit_rate": 0.7142857142857143,
+   "long_share": 0.7142857142857143,
+   "total_net_usdt": 368.95974808694024,
+   "max_drawdown_usdt": 4171.939815659009,
+   "lmw_one_bar": {
+    "n": 9,
+    "mean_bp": -43.10729770294909,
+    "sd_bp": 145.36576273326085
+   },
+   "max_drawdown_frac": 0.4171939815659009,
+   "min_detectable_net_bp": 964.7000691061119,
+   "per_year_usdt": {
+    "2022": 43.90047851226427,
+    "2023": -1148.3682837577605,
+    "2024": 1473.4275533324367
+   },
+   "worst_month": [
+    "2022-10",
+    -1410.7695221651813
+   ],
+   "months_positive": "5 of 7 months with a trade",
+   "first_trade_utc": "2022-02-13 00:00:00+00:00",
+   "last_exit_utc": "2024-09-30 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 54.66072773977726,
+    "slip_2bp": 50.75651704179459,
+    "fee_0.04%": 54.68608198310544
+   }
+  },
+  "TRI_1d": {
+   "family": "TRI",
+   "timeframe": "1d",
+   "trades": 2,
+   "detections": 4,
+   "skipped_position_open": 0,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "TBOT": 2
+   },
+   "mean_net_bp": -427.3603798835093,
+   "ci_net_bp": [
+    -1251.2292108237025,
+    396.5084510566837
+   ],
+   "mean_twin_dir_bp": -11.771839426107897,
+   "mean_rule_minus_twin_dir_bp": -415.58854045740145,
+   "ci_rule_minus_twin_dir_bp": [
+    -1240.05657236098,
+    408.87949144617716
+   ],
+   "twin_time_bp": {
+    "long": 251.74727431353756,
+    "short": -276.21531022647173
+   },
+   "mean_twin_time_bp": 251.74727431353756,
+   "mean_rule_minus_twin_time_bp": -679.1076541970469,
+   "ci_rule_minus_twin_time_bp": [
+    -1502.9764851372402,
+    144.7611767431462
+   ],
+   "mean_gross_bp": -311.00286641003726,
+   "mean_cost_bp": 11.7811354301121,
+   "mean_funding_bp": 104.57637804336,
+   "sd_net_bp": 1165.1264743320878,
+   "hit_rate": 0.5,
+   "long_share": 1.0,
+   "total_net_usdt": -854.7207597670186,
+   "max_drawdown_usdt": 2824.3492644580383,
+   "lmw_one_bar": {
+    "n": 2,
+    "mean_bp": 95.26615574596997,
+    "sd_bp": 74.09290058570025
+   },
+   "max_drawdown_frac": 0.2824349264458038,
+   "min_detectable_net_bp": 2059.672077350483,
+   "per_year_usdt": {
+    "2021": -1251.2292108237025,
+    "2023": 396.5084510566837
+   },
+   "worst_month": [
+    "2021-09",
+    -1251.2292108237025
+   ],
+   "months_positive": "1 of 2 months with a trade",
+   "first_trade_utc": "2021-09-03 00:00:00+00:00",
+   "last_exit_utc": "2024-01-10 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -425.4342006579965,
+    "slip_2bp": -429.28617395020933,
+    "fee_0.04%": -425.39167393071705
+   }
+  },
+  "RECT_1d": {
+   "family": "RECT",
+   "timeframe": "1d",
+   "trades": 1,
+   "detections": 1,
+   "skipped_position_open": 0,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "RTOP": 1
+   },
+   "mean_net_bp": 1195.7227705452822,
+   "ci_net_bp": [
+    1195.7227705452822,
+    1195.7227705452822
+   ],
+   "mean_twin_dir_bp": -12.891997624070589,
+   "mean_rule_minus_twin_dir_bp": 1208.6147681693528,
+   "ci_rule_minus_twin_dir_bp": [
+    1208.6147681693528,
+    1208.6147681693528
+   ],
+   "twin_time_bp": {
+    "long": 251.74727431353756,
+    "short": -276.21531022647173
+   },
+   "mean_twin_time_bp": 251.74727431353756,
+   "mean_rule_minus_twin_time_bp": 943.9754962317447,
+   "ci_rule_minus_twin_time_bp": [
+    943.9754962317445,
+    943.9754962317447
+   ],
+   "mean_gross_bp": 1285.2269120913995,
+   "mean_cost_bp": 12.8983047466435,
+   "mean_funding_bp": 76.6058367994738,
+   "sd_net_bp": null,
+   "hit_rate": 1.0,
+   "long_share": 1.0,
+   "total_net_usdt": 1195.7227705452822,
+   "max_drawdown_usdt": 1166.6787604032143,
+   "lmw_one_bar": {
+    "n": 1,
+    "mean_bp": 6.611640189251311,
+    "sd_bp": null
+   },
+   "max_drawdown_frac": 0.11666787604032143,
+   "min_detectable_net_bp": null,
+   "per_year_usdt": {
+    "2023": 1195.7227705452822
+   },
+   "worst_month": [
+    "2023-11",
+    1195.7227705452822
+   ],
+   "months_positive": "1 of 1 months with a trade",
+   "first_trade_utc": "2023-11-29 00:00:00+00:00",
+   "last_exit_utc": "2023-12-19 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 1197.9708012521999,
+    "slip_2bp": 1193.4751893546002,
+    "fee_0.04%": 1197.8510675545215
+   }
+  }
+ },
+ "shuffled_train": {
+  "HS_4h": {
+   "family": "HS",
+   "timeframe": "4h",
+   "trades": 93,
+   "detections": 143,
+   "skipped_position_open": 24,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "IHS": 50,
+    "HS": 43
+   },
+   "mean_net_bp": -6.01015297878404,
+   "ci_net_bp": [
+    -207.20634675260274,
+    186.15243121963334
+   ],
+   "mean_twin_dir_bp": -11.970633297205584,
+   "mean_rule_minus_twin_dir_bp": 5.960480318421532,
+   "ci_rule_minus_twin_dir_bp": [
+    -195.22793362854438,
+    198.20527998163746
+   ],
+   "twin_time_bp": {
+    "long": 46.04450339824625,
+    "short": -70.14027905807735
+   },
+   "mean_twin_time_bp": -7.675342253602307,
+   "mean_rule_minus_twin_time_bp": 1.6651892748182684,
+   "ci_rule_minus_twin_time_bp": [
+    -203.16741721435963,
+    195.38542831814343
+   ],
+   "mean_gross_bp": 6.2281259985983635,
+   "mean_cost_bp": 11.971953862536248,
+   "mean_funding_bp": 0.26632511484615956,
+   "sd_net_bp": 666.8272171144324,
+   "hit_rate": 0.4731182795698925,
+   "long_share": 0.5376344086021505,
+   "total_net_usdt": -558.9442270269158,
+   "max_drawdown_usdt": 5757.790788541095,
+   "lmw_one_bar": {
+    "n": 117,
+    "mean_bp": 4.248455351405737,
+    "sd_bp": 137.78268489124048
+   },
+   "max_drawdown_frac": 0.5757790788541095,
+   "min_detectable_net_bp": 172.866903219796,
+   "per_year_usdt": {
+    "2020": -404.5617103189728,
+    "2021": 2028.2477468921838,
+    "2022": -3350.12307736785,
+    "2023": 3220.215758284456,
+    "2024": -2052.7229445167327
+   },
+   "worst_month": [
+    "2024-09",
+    -2557.873769621563
+   ],
+   "months_positive": "17 of 44 months with a trade",
+   "first_trade_utc": "2020-12-01 16:00:00+00:00",
+   "last_exit_utc": "2024-12-29 20:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -4.019642758123817,
+    "slip_2bp": -8.000633166778,
+    "fee_0.04%": -4.014161735336802
+   }
+  },
+  "DT_4h": {
+   "family": "DT",
+   "timeframe": "4h",
+   "trades": 112,
+   "detections": 187,
+   "skipped_position_open": 48,
+   "skipped_exit_after_period": 1,
+   "skipped_missing_bar": 0,
+   "types": {
+    "DTOP": 64,
+    "DBOT": 48
+   },
+   "mean_net_bp": 4.766206740806025,
+   "ci_net_bp": [
+    -144.2242138066832,
+    168.0798634036382
+   ],
+   "mean_twin_dir_bp": -12.013979974009205,
+   "mean_rule_minus_twin_dir_bp": 16.780186714815233,
+   "ci_rule_minus_twin_dir_bp": [
+    -132.1983033720683,
+    180.05825311820954
+   ],
+   "twin_time_bp": {
+    "long": 46.04450339824625,
+    "short": -70.14027905807735
+   },
+   "mean_twin_time_bp": -20.346800862510104,
+   "mean_rule_minus_twin_time_bp": 25.113007603316124,
+   "ci_rule_minus_twin_time_bp": [
+    -127.6361772927124,
+    188.91030940513446
+   ],
+   "mean_gross_bp": 15.795869376608746,
+   "mean_cost_bp": 12.01531543455094,
+   "mean_funding_bp": -0.9856527987482262,
+   "sd_net_bp": 624.1120252048585,
+   "hit_rate": 0.5357142857142857,
+   "long_share": 0.42857142857142855,
+   "total_net_usdt": 533.8151549702748,
+   "max_drawdown_usdt": 5127.920010869675,
+   "lmw_one_bar": {
+    "n": 161,
+    "mean_bp": -12.102128967364411,
+    "sd_bp": 155.9330753227927
+   },
+   "max_drawdown_frac": 0.5127920010869675,
+   "min_detectable_net_bp": 147.43260794079742,
+   "per_year_usdt": {
+    "2020": 221.01887650925693,
+    "2021": 997.0545874507999,
+    "2022": 90.80944909846505,
+    "2023": -1162.715737876597,
+    "2024": 387.6479797883505
+   },
+   "worst_month": [
+    "2024-12",
+    -2890.714046908496
+   ],
+   "months_positive": "26 of 44 months with a trade",
+   "first_trade_utc": "2020-12-04 00:00:00+00:00",
+   "last_exit_utc": "2024-12-28 08:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 6.769537822880059,
+    "slip_2bp": 2.762818846764323,
+    "fee_0.04%": 6.768398699392596
+   }
+  },
+  "TRI_4h": {
+   "family": "TRI",
+   "timeframe": "4h",
+   "trades": 26,
+   "detections": 37,
+   "skipped_position_open": 3,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "TTOP": 14,
+    "TBOT": 12
+   },
+   "mean_net_bp": 38.24087800275724,
+   "ci_net_bp": [
+    -367.2591490999985,
+    500.5902676696008
+   ],
+   "mean_twin_dir_bp": -11.992193597419263,
+   "mean_rule_minus_twin_dir_bp": 50.2330716001765,
+   "ci_rule_minus_twin_dir_bp": [
+    -355.21751875641115,
+    512.7179832587468
+   ],
+   "twin_time_bp": {
+    "long": 46.04450339824625,
+    "short": -70.14027905807735
+   },
+   "mean_twin_time_bp": -25.45382426718367,
+   "mean_rule_minus_twin_time_bp": 63.69470226994094,
+   "ci_rule_minus_twin_time_bp": [
+    -336.7497992002919,
+    528.8579254257761
+   ],
+   "mean_gross_bp": 45.344060087361356,
+   "mean_cost_bp": 11.993423206814974,
+   "mean_funding_bp": -4.890241122210874,
+   "sd_net_bp": 790.0350363914885,
+   "hit_rate": 0.5,
+   "long_share": 0.38461538461538464,
+   "total_net_usdt": 994.2628280716883,
+   "max_drawdown_usdt": 3286.864745052859,
+   "lmw_one_bar": {
+    "n": 29,
+    "mean_bp": 2.7254266464113917,
+    "sd_bp": 116.07096723351674
+   },
+   "max_drawdown_frac": 0.3286864745052859,
+   "min_detectable_net_bp": 387.34654490213325,
+   "per_year_usdt": {
+    "2020": -339.4842180180841,
+    "2021": 1120.4834591704291,
+    "2022": 116.70133105364278,
+    "2023": 1379.1230365170302,
+    "2024": -1282.560780651329
+   },
+   "worst_month": [
+    "2024-01",
+    -1442.401686741476
+   ],
+   "months_positive": "10 of 21 months with a trade",
+   "first_trade_utc": "2020-12-28 04:00:00+00:00",
+   "last_exit_utc": "2024-12-13 08:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 40.23823474369052,
+    "slip_2bp": 36.24343054603067,
+    "fee_0.04%": 40.239944927580225
+   }
+  },
+  "RECT_4h": {
+   "family": "RECT",
+   "timeframe": "4h",
+   "trades": 7,
+   "detections": 8,
+   "skipped_position_open": 1,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "RTOP": 4,
+    "RBOT": 3
+   },
+   "mean_net_bp": -215.02678610920998,
+   "ci_net_bp": [
+    -1007.9653156840166,
+    533.1875429721324
+   ],
+   "mean_twin_dir_bp": -12.005947066756315,
+   "mean_rule_minus_twin_dir_bp": -203.02083904245367,
+   "ci_rule_minus_twin_dir_bp": [
+    -995.5749356879376,
+    545.5731267120931
+   ],
+   "twin_time_bp": {
+    "long": 46.04450339824625,
+    "short": -70.14027905807735
+   },
+   "mean_twin_time_bp": -20.346800862510097,
+   "mean_rule_minus_twin_time_bp": -194.6799852466999,
+   "ci_rule_minus_twin_time_bp": [
+    -968.6563630121342,
+    487.14303957388614
+   ],
+   "mean_gross_bp": -207.0304569951082,
+   "mean_cost_bp": 12.007332610959809,
+   "mean_funding_bp": -4.011003496858021,
+   "sd_net_bp": 585.498945327196,
+   "hit_rate": 0.5714285714285714,
+   "long_share": 0.42857142857142855,
+   "total_net_usdt": -1505.1875027644699,
+   "max_drawdown_usdt": 2546.7475383574856,
+   "lmw_one_bar": {
+    "n": 8,
+    "mean_bp": 27.773584317137974,
+    "sd_bp": 99.3183015645853
+   },
+   "max_drawdown_frac": 0.25467475383574856,
+   "min_detectable_net_bp": 553.24450079513,
+   "per_year_usdt": {
+    "2021": -730.0830270216494,
+    "2023": -530.8865495044124,
+    "2024": -244.2179262384082
+   },
+   "worst_month": [
+    "2023-08",
+    -1064.0740924765448
+   ],
+   "months_positive": "3 of 6 months with a trade",
+   "first_trade_utc": "2021-02-28 00:00:00+00:00",
+   "last_exit_utc": "2024-12-07 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -213.02574010933034,
+    "slip_2bp": -217.02789777323773,
+    "fee_0.04%": -213.02573391735024
+   }
+  },
+  "HS_1d": {
+   "family": "HS",
+   "timeframe": "1d",
+   "trades": 7,
+   "detections": 11,
+   "skipped_position_open": 1,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "IHS": 4,
+    "HS": 3
+   },
+   "mean_net_bp": 128.31910491923023,
+   "ci_net_bp": [
+    -1038.5043161127958,
+    1658.5201278406264
+   ],
+   "mean_twin_dir_bp": -12.335391654143951,
+   "mean_rule_minus_twin_dir_bp": 140.65449657337413,
+   "ci_rule_minus_twin_dir_bp": [
+    -1025.6997597032273,
+    1671.3103187633105
+   ],
+   "twin_time_bp": {
+    "long": 351.1433309259338,
+    "short": -375.7421103773289
+   },
+   "mean_twin_time_bp": 39.62099893882123,
+   "mean_rule_minus_twin_time_bp": 88.69810598040904,
+   "ci_rule_minus_twin_time_bp": [
+    -1014.9834728901475,
+    1595.0258647927888
+   ],
+   "mean_gross_bp": 193.78401080302723,
+   "mean_cost_bp": 12.348813754879762,
+   "mean_funding_bp": 53.116092128917224,
+   "sd_net_bp": 1328.7741083231801,
+   "hit_rate": 0.42857142857142855,
+   "long_share": 0.5714285714285714,
+   "total_net_usdt": 898.2337344346117,
+   "max_drawdown_usdt": 4839.457823826349,
+   "lmw_one_bar": {
+    "n": 8,
+    "mean_bp": -110.32265529746816,
+    "sd_bp": 185.09593353860495
+   },
+   "max_drawdown_frac": 0.4839457823826349,
+   "min_detectable_net_bp": 1255.5735140016914,
+   "per_year_usdt": {
+    "2020": 924.075849037489,
+    "2021": -742.7447120071909,
+    "2022": -1101.943773780024,
+    "2023": 3521.2630581103804,
+    "2024": -1702.4166869260425
+   },
+   "worst_month": [
+    "2022-06",
+    -1101.943773780024
+   ],
+   "months_positive": "3 of 7 months with a trade",
+   "first_trade_utc": "2020-12-30 00:00:00+00:00",
+   "last_exit_utc": "2024-12-02 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 130.405010770908,
+    "slip_2bp": 126.23326256405277,
+    "fee_0.04%": 130.36893082333992
+   }
+  },
+  "DT_1d": {
+   "family": "DT",
+   "timeframe": "1d",
+   "trades": 6,
+   "detections": 9,
+   "skipped_position_open": 0,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "DBOT": 4,
+    "DTOP": 2
+   },
+   "mean_net_bp": 194.7743983876463,
+   "ci_net_bp": [
+    -3999.101373507939,
+    4399.115807123129
+   ],
+   "mean_twin_dir_bp": -13.433381730033396,
+   "mean_rule_minus_twin_dir_bp": 208.20778011767993,
+   "ci_rule_minus_twin_dir_bp": [
+    -3984.2723598450157,
+    4414.20944652017
+   ],
+   "twin_time_bp": {
+    "long": 351.1433309259338,
+    "short": -375.7421103773289
+   },
+   "mean_twin_time_bp": 108.84818382484625,
+   "mean_rule_minus_twin_time_bp": 85.92621456280021,
+   "ci_rule_minus_twin_time_bp": [
+    -3623.3592631306105,
+    4047.9724761971956
+   ],
+   "mean_gross_bp": 237.69085051704442,
+   "mean_cost_bp": 13.441088789394271,
+   "mean_funding_bp": 29.47536334000373,
+   "sd_net_bp": 3125.9267319279033,
+   "hit_rate": 0.5,
+   "long_share": 0.6666666666666666,
+   "total_net_usdt": 1168.6463903258777,
+   "max_drawdown_usdt": 5806.722020372217,
+   "lmw_one_bar": {
+    "n": 6,
+    "mean_bp": -24.832805623323793,
+    "sd_bp": 272.31120275047516
+   },
+   "max_drawdown_frac": 0.5806722020372217,
+   "min_detectable_net_bp": 3190.385611062142,
+   "per_year_usdt": {
+    "2021": 3295.7583188070653,
+    "2023": -1337.9527170424394,
+    "2024": -789.1592114387477
+   },
+   "worst_month": [
+    "2024-05",
+    -3999.1013735079396
+   ],
+   "months_positive": "3 of 6 months with a trade",
+   "first_trade_utc": "2021-06-30 00:00:00+00:00",
+   "last_exit_utc": "2024-12-10 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": 197.1776967699026,
+    "slip_2bp": 192.3712418713102,
+    "fee_0.04%": 196.9802580152218
+   }
+  },
+  "TRI_1d": {
+   "family": "TRI",
+   "timeframe": "1d",
+   "trades": 7,
+   "detections": 8,
+   "skipped_position_open": 1,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {
+    "TTOP": 4,
+    "TBOT": 3
+   },
+   "mean_net_bp": -412.03192677688344,
+   "ci_net_bp": [
+    -1338.3617883554612,
+    907.9030497346777
+   ],
+   "mean_twin_dir_bp": -12.568115562450899,
+   "mean_rule_minus_twin_dir_bp": -399.46381121443255,
+   "ci_rule_minus_twin_dir_bp": [
+    -1325.415913567351,
+    920.7220659712003
+   ],
+   "twin_time_bp": {
+    "long": 351.1433309259338,
+    "short": -375.7421103773289
+   },
+   "mean_twin_time_bp": -64.2197783902163,
+   "mean_rule_minus_twin_time_bp": -347.81214838666705,
+   "ci_rule_minus_twin_time_bp": [
+    -1045.4644161693302,
+    674.0272423193641
+   ],
+   "mean_gross_bp": -402.2036073720376,
+   "mean_cost_bp": 12.571335264430646,
+   "mean_funding_bp": -2.7430158595848644,
+   "sd_net_bp": 1028.3596443489678,
+   "hit_rate": 0.2857142857142857,
+   "long_share": 0.42857142857142855,
+   "total_net_usdt": -2884.223487438184,
+   "max_drawdown_usdt": 4834.001597684755,
+   "lmw_one_bar": {
+    "n": 8,
+    "mean_bp": -105.58136413223437,
+    "sd_bp": 385.05006001895254
+   },
+   "max_drawdown_frac": 0.48340015976847556,
+   "min_detectable_net_bp": 971.7085276007848,
+   "per_year_usdt": {
+    "2021": -2384.822115467564,
+    "2022": 254.7038652013939,
+    "2024": -754.1052371720135
+   },
+   "worst_month": [
+    "2021-09",
+    -1615.973308944267
+   ],
+   "months_positive": "2 of 7 months with a trade",
+   "first_trade_utc": "2021-06-17 00:00:00+00:00",
+   "last_exit_utc": "2024-02-20 00:00:00+00:00",
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": -409.8715311499934,
+    "slip_2bp": -414.19239592592015,
+    "fee_0.04%": -409.9503022195171
+   }
+  },
+  "RECT_1d": {
+   "family": "RECT",
+   "timeframe": "1d",
+   "trades": 0,
+   "detections": 0,
+   "skipped_position_open": 0,
+   "skipped_exit_after_period": 0,
+   "skipped_missing_bar": 0,
+   "types": {},
+   "mean_net_bp": null,
+   "ci_net_bp": [
+    null,
+    null
+   ],
+   "mean_twin_dir_bp": null,
+   "mean_rule_minus_twin_dir_bp": null,
+   "ci_rule_minus_twin_dir_bp": [
+    null,
+    null
+   ],
+   "twin_time_bp": {
+    "long": 351.1433309259338,
+    "short": -375.7421103773289
+   },
+   "mean_twin_time_bp": null,
+   "mean_rule_minus_twin_time_bp": null,
+   "ci_rule_minus_twin_time_bp": [
+    null,
+    null
+   ],
+   "mean_gross_bp": null,
+   "mean_cost_bp": null,
+   "mean_funding_bp": null,
+   "sd_net_bp": null,
+   "hit_rate": null,
+   "long_share": null,
+   "total_net_usdt": 0.0,
+   "max_drawdown_usdt": 0.0,
+   "lmw_one_bar": {
+    "n": 0,
+    "mean_bp": null,
+    "sd_bp": null
+   },
+   "max_drawdown_frac": 0.0,
+   "min_detectable_net_bp": null,
+   "per_year_usdt": {},
+   "worst_month": null,
+   "months_positive": null,
+   "sensitivity_mean_net_bp": {
+    "slip_0bp": null,
+    "slip_2bp": null,
+    "fee_0.04%": null
+   }
+  }
+ }
+}

@@ -1,0 +1,195 @@
+# Funding-rate carry study, BTCUSDT on Binance: pre-registration.
+# Written 27 Nov 2026 ~22:15 UTC, before any carry code ran and before any carry number was computed.
+# At that moment: no carry backtest, no live carry tracker, no spot data downloaded. The perp funding files
+# 2020-08..2026-10 were already on disk for the liquidation-map study (a control variable there); nobody had
+# looked at them for carry.
+#
+# The pass bar is in CRITERIA.md sections 3 and 4 (committed 22:00 UTC). This file fixes everything the
+# numbers depend on: variants, fees, margin and rebalancing rule, data, periods, and how each number is computed.
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason,
+# committed before the data it affects is seen. The method in plain words: docs/carry.md.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+[carry]
+symbol = "BTCUSDT"
+venue = "Binance: spot BTCUSDT (long leg) + USDⓈ-M perpetual BTCUSDT (short leg)"
+capital_usdt = 10000              # paper capital per book; every return is on this total capital tied up
+leverages = [1, 2, 3]             # short-leg leverage; one book per leverage, same prices
+scored_leverage = 2               # pass/fail uses the 2x book; 1x and 3x are reported
+reserve_frac = 0.25               # USDT top-up reserve = 0.25 x spot notional at entry (kept in the spot wallet)
+# Sizing at entry: spend U USDT on spot so that U + perp margin (perp notional / L) + reserve (0.25 x U) = capital.
+# The perp short is the BTC the spot leg actually received (after the spot fee), so the hedge is 1:1 in BTC.
+
+[carry.fees]
+# Binance VIP0 (Regular user), checked 27 Nov 2026.
+# Spot: official fee page https://www.binance.com/en/fee/schedule, Regular User row "0.100% / 0.100%".
+# USDⓈ-M futures: the official table at https://www.binance.com/en/fee/futureFee did not render (it showed
+# "No records found"). The rates below are the Regular-user maker/taker
+# in Binance's futures fee FAQ (support/faq/detail/360033544231, updated 2026-05-01), which the FAQ calls
+# illustrative. 0.05% taker is also what the paper scalper's pre-registration uses. To be confirmed on the live
+# table; a different official number is an amendment, not a silent change.
+spot_maker = 0.0010
+spot_taker = 0.0010
+perp_maker = 0.0002
+perp_taker = 0.0005
+use = "taker on every trade, both legs (market orders); no BNB discount (holding BNB is an extra exposure)"
+transfer_fee = 0.0                # spot <-> USDⓈ-M wallet transfers on Binance are free and instant
+delivery_fee = 0.0005             # variant (c): settlement at expiry charged like a perp taker fill (conservative)
+# Historical fills (no historical quotes): each leg fills at its 5m bar close plus a 1 bp adverse slippage
+# per leg per trade, on top of the fee. Live fills: the real best bid/ask from the recorder, no extra slippage;
+# top-of-book size is logged next to each fill so a too-thin book can be seen.
+hist_slippage_bps = 1.0
+fee_schedule_note = "Today's VIP0 fees are used for every year 2019-2026. Past futures taker fees were at times lower (0.04%), so this is conservative."
+
+[carry.margin]
+# Short leg: isolated margin, Binance BTCUSDT tier 1 maintenance margin (notional far below tier 1's cap).
+maintenance_margin = 0.004
+# Liquidation price of the short: P_liq = (wallet + Q * avg_entry) / (Q * (1 + maintenance_margin)),
+# wallet = isolated margin incl. fees, funding and top-ups. Liquidated when the mark price reaches P_liq
+# (historical: any 5m mark-price HIGH; live: the 1 s mark price). A liquidation loses the whole remaining
+# isolated margin (Binance passes it to the insurance fund) and leaves the spot leg unhedged until the next check.
+liquidation_loss = "entire remaining isolated margin of the short"
+# Funding is paid to/charged from the short's isolated wallet: Q * mark price at the funding time * rate.
+# Rate > 0: longs pay shorts, so the carry book receives.
+funding_notional = "Q * mark price at the funding timestamp"
+alert_distance = 0.10             # dashboard alert line: mark within 10% of the liquidation price
+
+[carry.rebalance]
+# Checked at every funding timestamp (00:00, 08:00, 16:00 UTC; at Binance's actual timestamps if the interval
+# changes), after the payment. That is how often a person or a simple scheduled job would act. Liquidation is
+# tested on every 5m mark high (live: every second) between checks, so a fast spike between checks counts.
+check_times = "every funding timestamp"
+# lev = short notional at mark / short equity (wallet + unrealized PnL at mark).
+# 1. lev >= L + 1  ->  move USDT from the reserve into the short's margin until lev = L (free transfer).
+# 2. If the reserve can't bring lev back to L: resize the whole book to target weights at that check:
+#    total value V at execution prices; target spot Q* = V / (P * (1 + 1/L + reserve_frac)); sell Q - Q* spot,
+#    buy back Q - Q* of the short (fees + slippage on both), move cash so the short's equity = Q* * P / L,
+#    the rest refills the reserve.
+# 3. After a liquidation, the next check re-opens the short from the reserve (step 2 with short Q = 0).
+# 4. Price falls: no action. Excess equity stays on the short as a cushion (Binance doesn't let unrealized
+#    profit of an isolated position be withdrawn without closing it).
+top_up_trigger = "lev >= L + 1"
+top_up_target = "lev = L"
+resize_when = "reserve cannot restore lev = L, or the short was liquidated"
+on_price_fall = "no action"
+
+[carry.data]
+# Historical. Binance Vision monthly zips with SHA-256 checks; raw files stay local and unextracted.
+perp_funding = "data/futures/um/monthly/fundingRate/BTCUSDT (calc_time, last_funding_rate)"
+perp_klines = "data/futures/um/monthly/klines/BTCUSDT/5m (perp fills, basis)"
+perp_mark = "data/futures/um/monthly/markPriceKlines/BTCUSDT/5m (liquidation checks, funding notional)"
+spot_klines = "data/spot/monthly/klines/BTCUSDT/5m (spot fills, basis)"
+quarterly_klines = "data/futures/um/monthly/klines/BTCUSDT_YYMMDD/5m (variant c only; last-price high stands in for the mark high)"
+# Vision's perp files start in late Dec 2019. Sep-Dec 2019 perp data exists only through Binance's public REST
+# API (no checksum). If the owner approves that fetch, the study starts at the first funding on 10 Sep 2019 and
+# those rows are flagged "rest". If not, the study starts 1 Jan 2020 00:00 UTC and the tuning period is
+# 1 Jan 2020 - 31 Dec 2022. This choice is made by the owner's download answer, before any carry number exists.
+start_if_rest_approved = "2019-09-10T00:00:00Z"
+start_if_rest_declined = "2020-01-01T00:00:00Z"
+end = "2026-10-31T23:55:00Z"
+# Live: the recorder (src/lmap/live_record.py) adds spot btcusdt@bookTicker and writes data/live/latest.json
+# every second (perp bid/ask, mark, index, funding estimate, next funding time, spot bid/ask). The tracker reads
+# that file and opens no exchange connection of its own, except Binance's public REST funding history
+# (/fapi/v1/fundingRate), read after each funding time and after gaps.
+
+[carry.periods]
+tuning = ["start", "2022-12-31T23:59:59Z"]      # "start" = the start chosen in [carry.data]
+held_out = ["2023-01-01T00:00:00Z", "2026-10-31T23:55:00Z"]
+# Variant (b)'s threshold and N are chosen on the tuning period only. The held-out period is scored once for
+# all variants together; every scoring run is appended to out/carry_test_runs.jsonl and listed in the report.
+calendar_years_scored = [2020, 2021, 2022, 2023, 2024, 2025, 2026]   # 2026 runs to 31 Oct; 2019 is shown, not scored
+
+# ---------------------------------------------------------------------------------------------
+# Variants (at most 4; 3 are used).
+
+[carry.variants.a_always_on]
+description = "Always on, 1:1. Buy spot and short the perp at the start; hold; close at the end."
+entry = "historical: close of the first 5m bar of the period; live: the tracker's first fresh quotes"
+exit = "historical: close of the last 5m bar of the period; live: as if closed at the evaluation time (CRITERIA 4)"
+judged_on = "all years (nothing to tune), plus a fresh book opened at the held-out start and closed at its end"
+live = true
+
+[carry.variants.b_on_off]
+description = "On/off: enter when trailing funding clears a cost threshold, exit after N negative payments in a row."
+signal_window = 21                # trailing mean of the last 21 settled funding rates (7 days at 8 h), fixed
+# Decision at each funding timestamp t, using rates settled at or before t; trades fill at the close of the
+# 5m bar that starts at t (5 minutes later). When off, capital sits in USDT and earns nothing.
+enter_if = "off and trailing_mean_21 >= theta"
+exit_if = "on and the last N settled rates are all < 0"
+# theta is tied to cost: the trailing rate per 8 h that would repay a full round trip (both legs in and out,
+# fees + slippage) within H days. theta(H) = round_trip_cost / (3 * H); H = "inf" means theta = 0
+# (enter on any non-negative trailing mean).
+round_trip_cost = 0.0034          # per unit of notional: in (0.0010 + 0.0005 + 2 x 0.0001) + out (the same)
+theta_H_days = [7, 14, 30, 90, "inf"]
+N_grid = [1, 3, 9]
+# 15 combinations, all reported. Chosen: the highest CAGR on total capital, 2x book, tuning period.
+# Ties within 0.1 percentage point: the larger theta, then the larger N (fewer trades).
+select = "max CAGR, 2x, tuning period; ties -> larger theta, then larger N"
+live = "only after the tuning run has fixed theta and N, logged here as an amendment before it starts"
+
+[carry.variants.c_quarterly]
+description = "Spot + quarterly USDⓈ-M future, held to expiry: the basis is locked at entry."
+# Runs only if the owner approves the quarterly klines download; otherwise reported as "not run".
+contracts = "BTCUSDT_YYMMDD quarterlies on Binance Vision"
+entry = "after each quarterly expiry (or at the first quarterly listing), short the next contract with >= 60 days to expiry, at the close of the first 5m bar starting at or after 08:30 UTC on the expiry day; buy spot at the same bar"
+exit = "the future settles at expiry; spot is sold at the mean of the six 5m closes 07:30-08:00 UTC (Binance settles on the 30-min average index), with spot taker fee + slippage; delivery_fee on the future"
+margin = "same leverages, reserve and rebalance rule; checks at 00:00/08:00/16:00 UTC; liquidation from the 5m last-price high"
+judged_on = "all contracts that expire inside the study, and the held-out subset separately"
+live = false
+
+[carry.variants.d]
+unused = true
+
+# ---------------------------------------------------------------------------------------------
+[carry.scoring]
+# NAV(t) = value if both legs were closed at t: spot Q at bid (live) or 5m close - slippage (historical) less
+# the spot fee + short equity less the buy-back fee and slippage + reserve. NAV(start) = capital before entry,
+# so entry and exit costs are always inside every return.
+nav = "liquidation value incl. exit fees and spread/slippage"
+cagr = "(NAV_end / NAV_start) ** (365.25 / days) - 1, for periods of a year or more"
+annualized_short = "simple: (NAV_end / NAV_start - 1) * 365.25 / days, for the live window and 2-month windows"
+calendar_year_return = "NAV(last bar of year) / NAV(last bar of previous year, or start) - 1, continuous book from the study start"
+held_out_return = "a fresh book opened at 2023-01-01 00:00 and closed 2026-10-31 23:55, entry and exit costs included"
+worst_month = "lowest calendar-month NAV change, continuous book"
+max_drawdown = "largest fall of NAV from its running peak, NAV sampled at every 5m bar close"
+longest_negative_funding = "most consecutive settled rates < 0, in payments and in days"
+two_month_windows = "fresh books opened every day at 00:00 UTC in the held-out period, held 61 days, simple-annualized; the 10th and 90th percentiles feed the CRITERIA 4 agreement check"
+risk_events = "per leverage 1x/2x/3x: top-ups (count, USDT), resizes, liquidations with the extra margin that would have prevented each (worst shortfall below maintenance until the next check); and without any top-ups: the first liquidation date and the initial margin that would have survived the whole period"
+adl = "auto-deleveraging can close a profitable short in a crash, leaving the spot unhedged; not modelled, noted in the report"
+
+[carry.live]
+evaluation_time = "2027-01-27T00:01:00Z"    # first quotes at or after this time; includes the 00:00 payment
+start = "the tracker's first fresh quotes after this file is committed"
+seen_live = "a funding payment at T counts as seen live if the tracker had fresh data (latest.json age <= 10 s) at some moment in [T - 60 s, T] and in [T, T + 120 s]"
+settled_rate = "the official rate from /fapi/v1/fundingRate after T; the last streamed estimate is logged beside it"
+backfill = "payments with no live view are filled from /fapi/v1/fundingRate (rate and markPrice) and flagged backfill"
+uptime = "seconds with fresh data (spot and perp quotes <= 5 s old) / wall-clock seconds since the start; written per minute so PC sleep counts as down"
+dashboard = "http://127.0.0.1:8766, labelled PAPER, simulated"
+
+[amendments]
+# (none yet)
+
+# --- Amendment 1, 27 Nov 2026 ~22:30 UTC. Before any carry backtest run and before any of the carry data
+# (spot klines, early perp, REST 2019) was downloaded. The live tracker (variant a) has run since 22:20 UTC.
+# The owner's download answer: A (core data, 44.6
+# MB) yes, B (late 2019, ~5 MB) yes, C (quarterly klines) no.
+# 1. B approved: the study starts at the first funding on 10 Sep 2019 ([carry.data] start_if_rest_approved),
+#    so the tuning period is 10 Sep 2019 - 31 Dec 2022. The Sep-Dec 2019 rows come from public REST with no
+#    checksum; they are kept in data/raw/carry_rest_2019 and flagged in the report.
+# 2. C declined: variant (c) is dropped and not run. Scored variants: (a) and (b).
+# 3. The futures fees (0.02% maker / 0.05% taker from Binance's FAQ, flagged) were accepted by the owner.
+# Also: CRITERIA.md sections 3 and 4 became final when the owner accepted the proposed thresholds
+# (commit f300214, 22:03 UTC). Nothing in this file changes because of that.
+rest_2019 = "approved"
+variant_c = "dropped: quarterly data declined"
+futures_fees = "0.0002 / 0.0005 accepted by the owner"
+
+# --- Amendment 2, 27 Nov 2026 ~22:33 UTC. Variant (b)'s threshold and N, from the tuning run
+# (`lmap.carry backtest --period tuning`: data 10 Sep 2019 - 31 Dec 2022 only; output committed as carry/tuning.json).
+# Logged before the scoring run (`--period all`), which is the first time any carry number after 2022 is computed.
+# Best CAGR on the 2x book: 9.70% at H = 30 days (theta = 0.0034 / 90 per 8 h), N = 9. Within 0.1 pp:
+# H = inf / N = 9 (9.63%) and H = 90 / N = 9 (9.60%); the pre-registered tie rule (larger theta) keeps H = 30.
+# Variant (b) also starts live at 2x with these values.
+b_theta = 0.000037777777777777778
+b_N = 9

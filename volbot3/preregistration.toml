@@ -1,0 +1,341 @@
+# volbot3: does more Binance Vision data (open interest, long/short ratios, premium, order-book depth) make the
+# volatile-coin bot's D_hold pay after costs? A history study.
+# Pre-registration, written 29 Nov 2026 from about 18:15 UTC, before any volbot3 code existed, before any metrics,
+# bookDepth or premium file of the volatile coins was downloaded or opened, and before any volbot3 input, signal,
+# trade or return was computed. What had been seen is listed in [volbot3.disclosure]. The outline is volbot3/PLAN.md
+# (commit 50c15f2).
+#
+# Why this study exists. volbot's D_hold (volbot/preregistration.toml, c8c0fb4) beat its random-direction twin before
+# costs on train (net - twin +8.3 bp in 2022-23, +23.5 bp in 2024) but about 19 bp of costs a trade left a net of
+# -10.4 bp (2022-23) and +3.8 bp (2024); the seen read (2025 - Oct 2026) netted -14.5 bp. volbot2 (volbot2/report.md)
+# tried six cheaper ways to trade the same signal; none had a net above zero in both 2022-23 and 2024, so volbot3
+# builds on D_hold itself. The owner agreed (29 Nov 2026) to a bot version using more
+# Vision data, and (29 Nov 2026, shortly before 18:14 UTC) to this pre-registration after
+# reading the outline. The owner's goal stands: models that are profitable and hold up in the long run,
+# with every pass by luck challenged and checked.
+#
+# Honest odds, stated before any number: D_hold's gross was 8-24 bp against about 19 bp of costs, of which 10 bp is
+# the taker fee that nothing here changes. With no slippage at all its 2022-23 net is still about -1.8 bp (from
+# volbot/report.md's slip_x0 rows), so a cost filter alone can't clear the gate; the new inputs must raise the gross.
+# Open interest and the top-trader ratio didn't help on BTC, ETH or SOL (the crowd study). The likely answer is that
+# no version clears the gate.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every version ever run is listed in volbot3/report.md and research/ledger.toml.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[volbot3.user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens volbot3/report.md and in the first screen sees, for each of the 4 versions in 2023 and in 2024, the trades, gross, costs, funding, net and net - twin per trade with 98.75% intervals, whether it clears the gate, and one line saying whether the new data changed anything against base.",
+  "2. A reader checks that this file's commit is older than every volbot3 input cache and result file, that the 10 inputs, the thin-book rule and the coverage rule didn't change after a number, that 2025-26 is labelled seen, and that the 4 versions are in research/ledger.toml next to the project total.",
+  "3. A later Claude session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_volbot3.py` with no network and no real data, and the synthetic tests show that a metrics, premium or book value stamped at T or later changes no input, signal or trade; that the thin-book rule reads the trade side; that all four versions get the same coverage; and that a planted signal is found and pure noise does not pay.",
+  "4. If a version clears the gate, the owner is asked whether its forward run is a chart demo (not scored) or a scored test (which needs their explicit change to the stop rule), and the answer is recorded here as a dated amendment with their words before any forward day is computed.",
+]
+
+[volbot3]
+venue = "Binance USD-M USDT-margined perpetuals, taker (market) fills"
+notional_usdt = 1000             # per trade, no compounding (volbot, movers)
+timezone = "UTC for every clock time below"
+decision_time = "every hour on the hour, from data stamped before it (rules per source below)"
+fill = "the open of the 1h bar starting at the decision hour T (volbot)"
+# Index convention (the movers panel): row h is the 1h bar that starts at t0 + h hours. A decision at hour T reads
+# only rows < T (bars that closed at or before T) and funding settled strictly before T.
+base = "lmap.volbot unchanged: the loader (lmap.volbot.data.load), the rows, 21 inputs and 4 h target (lmap.volbot.features.build), the GBT walk-forward (lmap.volbot.model.walk_forward, FIXED, purge 24 h), the D_hold signal rule (lmap.volbot.book.signals) and the movers trade engine (lmap.movers.engine.trade); new code only in src/lmap/volbot3/"
+model = "volbot's chosen setting d3_t300 (max_depth 3, 300 trees, learning_rate 0.05, subsample 0.5, min_leaf 2000, 32 bins, seed 0), chosen by volbot on 2024 and not chosen again here; refit each 1 Jan on all rows from 2020-12-01, purged 24 h"
+
+[volbot3.data]
+# The 1h klines and funding of the 676 symbols of movers/universe.json are on disk (the movers download). The new
+# files come from the data-collection session's batches (docs/data-plan.md, 1dad6a7), each after the owner's yes:
+# b1 (premium 1h), b2 (metrics) and a bookDepth download covering every coin with a volbot row in 2023-24 (every
+# coin, or the coin-days with a volbot row plus the day before each; not the Oct 2026 top 50, which would pick coins
+# with hindsight). Files sit in data/raw/dp_<dataset>/ under their Vision names with a .zip.ok SHA-256 marker
+# (BTC, ETH and SOL metrics are hard-linked from the older folders). Every zip is read in memory with python -I,
+# never extracted, and a run opens no file dated after its period's last day.
+metrics = "data/raw/dp_metrics: daily files, 5-minute snapshots; columns create_time, sum_open_interest_value, sum_toptrader_long_short_ratio, count_long_short_ratio (others unused)"
+premium = "data/raw/dp_premium_1h: monthly 1h premiumIndexKlines (open_time, close); the close is a fraction, x 1e4 for bp"
+bookDepth = "data/raw/dp_bookDepth: daily files, a snapshot about every 30 s with depth and notional at 12 levels from -5% to +5% of the price (columns timestamp, percentage, depth, notional)"
+first_dates = "metrics from 2021-12-01 for most coins (BTC 2020-09-01); premium from 2020-01; bookDepth from 2023-01-01 (the plan's bucket listing)"
+# Load check, after the download and before any input is computed: per dataset the columns, the stamp format and
+# spacing, the percentage levels present, whether notional grows with |percentage| (cumulative or per band), the
+# share of volbot rows in 2023-24 inside the coverage below, and missing days. No input, signal, target or return.
+# If the +-1% or +-2% level is absent, a dated amendment changes the book rule before any signal is computed.
+load_check = "columns, stamps, levels, cumulative or per band, coverage share, missing days; no input, signal, target or return"
+
+[volbot3.inputs]
+# Ten inputs added to volbot's 21 for the metrics and all versions. Lags, at decision hour T:
+#   metrics: the snapshot stamped exactly t (create_time, on the 5-minute grid); a value "at T" is the snapshot
+#     stamped T - 5 min (the house rule of lmap.extra and the crowd study: the stamp's meaning is undocumented, so the
+#     last 5 minutes are left out); nothing stamped later than T - 5 min is read for T. A missing snapshot is NaN.
+#   premium: the 1h bar whose open time is T - 1 h (closed by T) and earlier bars; nothing later.
+# OIV = sum_open_interest_value (USDT); TT = sum_toptrader_long_short_ratio (top traders, positions); AL =
+# count_long_short_ratio (all accounts); P(h) = 1e4 x close of the premium bar starting at h; V7 = volbot's mean
+# daily quote volume over [T - 168 h, T).
+list = [
+  "oi_1h = ln(OIV(T - 5 min) / OIV(T - 65 min))",
+  "oi_24h = ln(OIV(T - 5 min) / OIV(T - 24 h - 5 min))",
+  "oi_lev = ln(OIV(T - 5 min) / V7)",
+  "tt_ls = ln(TT(T - 5 min))",
+  "tt_ls_24h = tt_ls(T - 5 min) - ln(TT(T - 24 h - 5 min))",
+  "al_ls = ln(AL(T - 5 min))",
+  "btc_oi_24h = oi_24h of BTCUSDT",
+  "prem_1 = P(T - 1 h)",
+  "prem_8 = mean of P(T - 8 h) .. P(T - 1 h), at least 6 of the 8",
+  "btc_prem_1 = prem_1 of BTCUSDT",
+]
+missing = "NaN, which the house GBT gives a bin of its own (volbot's rule); a ratio <= 0 is NaN"
+left_out = "sum_taker_long_short_vol_ratio (volbot already has the taker-buy share from the 1h bars); bookDepth as a model input (it would need a fit on 2023 alone, leaving 2024 as the only read, and depth within 1-2% is a minute-scale signal for a 4 h hold)"
+
+[volbot3.coverage]
+# All four versions trade only on the same coin-hours, so they differ only in their rule.
+# A (T, c) row is in the coverage when the coin has a metrics file and a bookDepth file for T's UTC day and for the
+# day before, and a premium file for T's month (BTCUSDT's metrics and premium files likewise for btc_ inputs).
+# Rows outside it are not traded by any version (counted per year). Fitting uses all volbot rows, as volbot.
+rule = "metrics and bookDepth files for T's day and the day before, premium for T's month; same rows for all four versions"
+
+[volbot3.versions.base]
+idea = "D_hold unchanged on the v3 coverage; counted, because the coverage alone could pass the gate if the covered coins are the cheaper ones"
+model = "volbot's 21 inputs"
+filter = "none"
+
+[volbot3.versions.metrics]
+idea = "D_hold's model with the 10 inputs of [volbot3.inputs] (31 in all), same setting, rows, refits, purge and trade rule"
+model = "volbot's 21 inputs + the 10 above"
+filter = "none"
+
+[volbot3.versions.book]
+idea = "base's signals, skipped when the book on the trade side is thin ([volbot3.book])"
+model = "volbot's 21 inputs"
+filter = "thin book"
+
+[volbot3.versions.all]
+idea = "metrics's signals, skipped when the book on the trade side is thin"
+model = "volbot's 21 inputs + the 10 above"
+filter = "thin book"
+
+[volbot3.book]
+# Trade side: the asks (positive percentages) for a long, which a taker buy lifts; the bids (negative) for a short.
+# D_p(t) for p = 1, 2: the notional on the trade side from the mid to the p% level (the value at +-p if the file is
+# cumulative, else the sum of the levels up to +-p; the load check says which), as the median over the snapshots
+# stamped in [t - 30 min, t - 1 min]; valid with at least 30 snapshots (about 58 exist at a 30 s spacing).
+# At T: D1 = D_1(T), D2 = D_2(T). Usual level U_p = the median of D_p(T - 30 min x j), j = 1 .. 48 (the last 24 h in
+# half-hours, none overlapping the window at T), valid with at least 36 valid values.
+# Thin: D1 < 0.5 x U1 or D2 < 0.5 x U2. In words: the side the trade would hit holds less than half of what it
+# held over the last day. Why relative and over one day: volbot's rows already need 20M USDT a day of volume, so
+# structurally thin coins are mostly out; the moments the rows chase are when books thin out; an absolute floor would
+# need depth numbers nobody has looked at; one day keeps the files to the coin-day and the day before.
+window = "snapshots stamped in [t - 30 min, t - 1 min], median, at least 30"
+usual = "median of the 48 half-hour values before T, at least 36"
+factor = 0.5
+thin = "D1 < 0.5 U1 or D2 < 0.5 U2"
+no_book = "D1, D2, U1 or U2 not valid: the book and all versions don't trade (counted apart from thin skips); base and metrics are unaffected"
+held = "a skipped signal holds nothing; the coin stays free for the next hour"
+reported_only = [
+  "the factor at 1/3 and 2/3 (same model and signals)",
+  "the skipped signals' gross, costs and net, had they been taken (thin and no-book apart)",
+  "the skip share by year and by slice (top-20 rows, moment rows)",
+  "a book-cost read: slippage per side = 0.0002 + 0.5 x (1000 / D1) x 0.01 in place of the movers model, same entries; bookDepth has no spread, so it is a sensitivity, never the bar",
+]
+
+[volbot3.costs]
+# volbot's costs, unchanged. Swapping in a cheaper cost model after costs were found to be the problem is the
+# tuning this project guards against.
+taker_fee = 0.0005               # per side, VIP0
+slippage = "the movers model per side, at T: s = 0.0002 + sigma24 x sqrt(1000 / V7) (volbot)"
+funding = "every settlement F in (T, exit], P&L = -d x rate x Q x P_F (lmap.movers.engine)"
+sensitivity = ["slippage x 0", "slippage x 0.5", "slippage x 2", "taker_fee = 0.0004", "book cost ([volbot3.book])"]
+# The sensitivities rerun the books with the same entries (the trade rule always uses the base costs).
+
+[volbot3.baseline]
+twin = "random direction: the mean of the long and the short version of the same trade (same coin, entry, exit rule and costs)"
+timing_twin = "same coin, direction and exit rule at a random row hour in the coverage on the same day, seed 0; reported only"
+
+[volbot3.rules]
+one_position = "each version holds at most one position per coin; a signal on a held coin is skipped and counted"
+exit = "D_hold's: time exit at the open of the bar starting at T + 4 h; if missing, the close of the last existing bar in [T, T + 4 h) (gap exit)"
+period_rule = "a trade belongs to the period of its decision hour; no entry whose exit would need a bar after the run's last loaded bar (counted)"
+order = "signals are taken in time order, then by coin column"
+
+[volbot3.periods]
+fit_only = ["2020-12-01", "2022-12-31"]
+train_read = ["2023-01-01", "2024-12-31"]          # reported as 2023, 2024 and pooled
+seen = ["2025-01-01", "2026-10-31"]
+# volbot's 2022 read is dropped: there is no bookDepth before 2023, and a 2022 metrics model would be fit on one month
+# of metrics. All of 2020-12 .. 2024-12 is train: volbot chose its setting on 2024 and every number of 2023-24 has
+# been read, so no train number is evidence. Only forward days could be.
+refits = "cutoffs 2023-01-01 and 2024-01-01 (train read), 2025-01-01 and 2026-01-01 (seen read); each fit predicts its calendar year"
+train_load = "the train run opens no bar, funding, metrics, premium or bookDepth file dated after 2024-12-31"
+
+[volbot3.gate]
+# Per version, point estimates, all must hold (volbot2's stricter form, on 2023 and 2024).
+checks = [
+  "1. at least 30 trades in 2023 and at least 30 in 2024",
+  "2. mean net per trade > 0 in 2023 and in 2024, each on its own",
+  "3. 2023-24 pooled mean (version - twin) per trade > 0",
+]
+reported_with_it = "whether the 2023-24 pooled net's 98.75% interval is above zero"
+no_gate_pass = "no forward run is proposed and the report says so; the owner may still ask for one, recorded as an amendment with their words"
+
+[volbot3.seen]
+# Run once after the train run, for all 4 versions whatever the gate says, through the refits above. Labelled "seen,
+# not evidence"; it can't pass anything. If a version clears the gate and its seen net or version - twin is at or
+# below zero, that goes in the first line of the forward question. book and all need bookDepth for 2025 - Oct 2026;
+# without that download the seen read covers base and metrics only, and the report says so.
+# Logged in out/volbot3_seen_runs.jsonl (started and finished); a second read needs --rerun "<reason>".
+status = "seen, not evidence"
+
+[volbot3.forward]
+# The stop rule (CRITERIA.md section 2) was reached on 29 Nov 2026 at 15:38 UTC: 5 finished tests without a pass.
+# So any forward run of these versions is a chart demo, not scored, unless the owner explicitly changes the stop rule
+# to score one. After the train results the owner is asked which, for the versions that clear the gate; the answer
+# is recorded under [amendments] with their words and the first forward day (00:00 UTC of the day after the answer
+# at the earliest).
+default = "demo, not scored"
+# Forward inputs: Vision's daily metrics, bookDepth and premium files for the forward days (about a day late), so a
+# demo is computed after the fact, not live; the data-collection session sizes that download when it is asked for.
+# If the owner scores one: computed after the fact from the movers forward collector's 1h files and those Vision
+# files, the model fit at the forward start on all rows from 2020-12-01 to the day before (purged) and refit on
+# 2027-01-01; the last decision is 2027-01-26 19:00 UTC; one scoring after the data and its funding are in, logged in
+# out/volbot3_forward_runs.jsonl and the ledger.
+scored_pass_bar = [
+  "1. Forward: mean net per trade > 0 and its interval above zero",
+  "2. Forward: mean (version - twin) per trade has its interval above zero",
+  "3. Forward: net positive in the first half and in the second half of the forward days, each on its own",
+  "4. The gate passed",
+  "5. Forward: at least 30 trades",
+]
+scored_interval = "1 - 0.05 / k, k = the number of versions in the forward test, from a 3-day block bootstrap"
+scored_fail_if = "at least 30 forward trades and a forward mean net per trade at or below zero"
+scored_inconclusive = "anything else"
+
+[volbot3.scoring]
+unit = "net return per trade in bp of the 1,000 USDT notional, after fees, slippage and funding"
+# Moving-block bootstrap over calendar days of sum / count (lmap.movers.score.block_bootstrap), 2000 reps, seed 0,
+# 7-day blocks. Four versions: 1 - 0.05 / 4 = 98.75% two-sided intervals (Bonferroni).
+bootstrap = "moving block over calendar days, 2000 reps, seed 0, 7 days"
+interval = 0.9875
+versions = 4
+mde = "MDE80 = (z(1 - 0.05/8) + z(0.80)) x bootstrap SE = 3.34 x SE"
+also_reported = [
+  "trades, signals skipped because the coin was held, thin-book and no-book skips, rows outside the coverage, entries skipped at the period end",
+  "mean gross, fee, slippage, funding and net per trade; version - twin; the timing twin",
+  "each version minus base on the same coverage (net and gross), so the effect of the inputs and the filter is visible",
+  "win rate (net > 0) against its break-even |mean loss| / (mean win + |mean loss|); reported, never the bar",
+  "by year; by slice (top-20 rows, moment rows); by coin with the top-5 coins' share of the net; the top-5 trades' share; trades per day; long share",
+  "the cost sensitivities; the correlation of prediction and target by year for base and metrics; the feature importances of each fit",
+  "volbot's D_hold on all its rows in 2023 and 2024 (reference, not counted)",
+  "max drawdown of cumulative net in USDT (open positions not marked), reported only",
+  "the ledger total next to every result",
+]
+
+[volbot3.challenge]
+# Every pass goes through these, in this order, before anyone calls it an edge (a pass by luck
+# gets challenged and checked). Copied from volbot2/preregistration.toml [volbot2.challenge].
+steps = [
+  "1. The identical version (same commit, model schedule and rule) runs again on fresh data after the forward window, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free (ask the owner first).",
+  "3. The pre-registered robustness reads: each cost sensitivity, each half, each year, each coin, and the top-5 trades' share of the net.",
+  "4. No change after a pass: any tweak is a new version, counted in the ledger.",
+]
+
+[volbot3.power]
+# Pre-data estimates from D_hold's train bootstrap SEs (volbot/results_train.json: 3.37 bp for 2022-23, 5.62 bp for
+# 2024; 2023 alone scaled by sqrt(2) as half of the 2022-23 window), times 3.34. The coverage and the filter cut the
+# trade count; from the plan's listing, 98.8% (2023) and 98.2% (2024) of the coin-days with a metrics file also have
+# a bookDepth file, so the coverage should keep most trades.
+#   2023 (365 days, D_hold 42,170 trades): about 16 bp; up to about 22 bp if the filter keeps half.
+#   2024 (366 days, 45,642 trades): about 19 bp; up to about 27 bp.
+#   2023-24 pooled (731 days, 87,812 trades): about 12 bp; up to about 17 bp.
+#   For comparison, volbot's 2022-24 window: about 10 bp. A forward demo of about 57 days: about 45 bp.
+# Reading: D_hold's 2023 net was -10.4 bp, so a version that only just clears costs would show a year interval
+# spanning zero; even the pooled window can't tell an edge under about 12 bp from zero.
+guess_mde_bp = {y2023 = [16, 22], y2024 = [19, 27], pooled = [12, 17]}
+
+[volbot3.ledger]
+entries = "after the train run, one train-screen entry per version (study volbot3, tries 1 each, 4 in all, ref volbot3/results_train.json) in research/ledger.toml with lmap.ledger.append, in the same commit as the result; after the seen read, one entry with tries 0 and the verdict 'seen, not evidence'; the total is printed next to the result (159 tries before volbot3)"
+
+[volbot3.limits]
+items = [
+  "bookDepth gives depth at percentage levels, not the spread; for a 1,000 USDT order the book within 1% moves the price well under 1 bp, so the filter can only act through which trades it drops, not through the modelled costs",
+  "the book's side convention (positive percentages are asks) and the snapshot stamps are taken as Vision publishes them; the load check confirms what the files allow",
+  "metrics stamps are exact 5-minute snapshots; a missing one is NaN, and a coin whose metrics start late carries NaN in early fits, which the trees may treat as a period effect",
+  "coverage depends on Vision's completeness: a missing day takes its coin out of the coverage for that day and the next (counted)",
+  "slippage is the movers model, not measured; fills at the open of the decision hour assume an order within a second of the bar close",
+  "halts and delistings exit at the last close before them; settlement prices aren't modelled",
+  "funding uses the last-trade price at the settlement hour, not the mark price; Vision funding gaps count as zero",
+  "no margin, liquidation, position limits or price bands; 1x notional with margin assumed sufficient",
+]
+
+[volbot3.disclosure]
+seen = """Before this file: volbot/report.md, volbot/preregistration.toml (its universe, features, model, trading,
+costs, periods, gate, forward, scoring, challenge and power sections) and volbot/results_train.json (its structure and
+D_hold's bootstrap SEs, MDEs and slice numbers, which volbot/report.md already shows); volbot2/report.md and
+volbot2/preregistration.toml; the volbot2 status note; CRITERIA.md sections 2, 14, 15 and the stop-rule amendments;
+research/ledger.toml (head and tail) and its total; docs/data-plan.md (1dad6a7); crowd/preregistration.toml lines on
+metrics and the first lines of crowd/report.md (B5, B2 with rising open interest, failed on BTC); the headers of
+src/lmap/extra.py and src/lmap/crowd/metrics.py (the T - 5 min rule, column names). From the plan's bucket listing
+(data/dataplan/listing.jsonl, file names and sizes only), this session counted files, coins and coin-days per dataset
+and year, the bookDepth coin-days of the Oct 2026 top 50, and the share of metrics coin-days with a bookDepth file. No
+metrics, bookDepth or premium data file was opened (BTC, ETH and SOL metrics are on disk from earlier studies and
+weren't opened for this one), and no volbot3 input, signal, trade or return exists."""
+design_origin = """The three datasets and the use of bookDepth as a cost filter of its own are the main session's
+brief, after the owner's yes and the data plan. The choices inside them were set by this session from the
+brief and general knowledge, not from data: the 10 inputs and their lags, leaving bookDepth out of the model, the
+four versions, the coverage rule, the trade side, the 1% and 2% levels, the half-hour window, the 24 h usual level,
+the factor 0.5 and its 1/3 and 2/3 reads, the book-cost read, keeping volbot's setting, rows, costs and refit
+schedule, dropping the 2022 read, and the gate on 2023 and 2024. They came after seeing volbot's and volbot2's train
+and seen results, which is why every train number is development and only forward days could be evidence."""
+
+[amendments]
+# Dated blocks only, each committed before the data it affects is seen.
+
+[amendments.a1]
+date_utc = "2026-11-29"
+# Written before any volbot3 file was downloaded or opened, after the data-collection session said it would ask the
+# owner for bookDepth on every coin for all dates, or on every coin for 2023-24 plus the top 50 by Oct 2026 volume for
+# 2025-26. As first written, [volbot3.coverage] would then shrink the seen read of all four versions to those 50
+# coins, chosen with hindsight; this block makes the rule explicit instead.
+seen_book_partial = """If the 2025 - Oct 2026 bookDepth download doesn't cover every coin (the top 50 or any other
+cut chosen by later volume), the seen read drops the bookDepth part of the coverage rule: base and metrics are read on
+every row with metrics and premium files for T's day, the day before and T's month, and book and all aren't read on
+the seen period. The report says so. The train read (2023-24) is unchanged and needs bookDepth for every coin."""
+
+[amendments.a2]
+date_utc = "2026-12-02"
+# Written before any volbot3 book value, input or result exists: no load check, cache or run has been made. The owner agreed to
+# a2 on 2 Dec 2026. Reason: the liquidity study (commit
+# 2c99721) found a fault in Vision's bookDepth files: on some snapshots a side's cumulative notional at 1% equals the
+# one at 2% (no order at all from 1% to 2%), frozen at a small constant, on 568 coin-days of the 50 coins it scanned
+# (31 Jul 2025 to 11 Sep 2026, none in 2023-24; liquidity/bookdepth_frozen_days.csv). Under [volbot3.book] as first
+# written such a side is a valid snapshot: D1 reads tiny, so the book and all versions skip its trades as thin, the
+# bookDepth cost sensitivity reads a huge slippage, and U stays low for a day after, so real thinning then goes
+# unflagged.
+frozen_side = """A side (asks or bids) of a bookDepth snapshot whose cumulative notional at 1% and at 2% agree within
+1e-6 x |notional at 2%| + 1 USDT (the liquidity study's test, lmap.liquidity.past.frozen) is missing for that side:
+its 1% and 2% values are left out before the half-hour median. It is tested per snapshot, so nothing stamped after the
+snapshot is read. A window left with fewer than 30 valid snapshots makes D not valid, so the signal is a no-book skip,
+counted apart from thin skips, and U reads only valid D (36 of 48, as before). Train and seen alike. The coverage rule
+(file names) and the rows of all four versions are unchanged. The report counts the frozen side-snapshots per period
+and side, and the no-book skips a2 causes (signals whose trade side would have had a valid D1, D2, U1 and U2 with the
+frozen sides kept)."""
+
+[amendments.a3]
+date_utc = "2026-12-02"
+# Written after the load check (a format and coverage check, no input) and before any volbot3 input, signal or result:
+# the 2023-24 cache pass was stopped while still on metrics, so no book value has been built. The owner agreed to
+# a3 on 2 Dec 2026. Reason: the cost model (lmap.costs.book version 2, commit 3be6f07;
+# docs/data-plan.md, "Frozen and stuck sides") found a second form of the bookDepth fault: a side whose 1% value
+# repeats the previous snapshot's exactly, a whole book repeated (DOGEUSDT 16-30 Apr 2025; a spell on many coins
+# 16 Apr to 19 May 2025, plus 1 Dec 2025). Healthy books change nearly every snapshot. Under the rules with a2 such a
+# side is a valid snapshot: D and U both read stale values, so the thin filter passes those trades and the bookDepth
+# cost sensitivity reads a stale D1. On the load check's 300 sampled 2023-24 files, 0 of 14,121 half-hour windows
+# per side meet the rule below, so it acts on the seen read.
+stuck_side = """A side of a bookDepth snapshot is stuck when it isn't frozen (amendment a2) and its 1% value equals
+the previous snapshot's 1% value in the same daily file exactly. At a half-hour point, a side whose window has at
+least half of its non-frozen snapshots stuck has no valid D1 or D2 there, so the signal is a no-book skip, counted
+apart from thin skips and from a2's no-book skips; U reads only valid D. The cost model's rule 2 (lmap.costs.book
+version 2). It is judged inside the point's own window, never from later rows. Train and seen alike; the coverage rule
+and the rows of all four versions are unchanged. The report counts the stuck side-windows per period and side."""

@@ -1,0 +1,84 @@
+# Every variant of the H1/H2 backtest that was run, logged before it ran (scoring rule 5, owner's yes 27 Nov 2026).
+# Round-one cap: 10. The held-out test period is scored once for all of them together (out/test_runs.jsonl).
+# Checks that are not variants of H1/H2 (synthetic null/planted, map validity) are listed at the end.
+
+cap = 10
+tried = 8
+
+[[variant]]
+id = "default_taker"
+date = "2026-11-27"
+params = "leverage weights 0.30/0.30/0.20/0.12/0.08 over 5/10/25/50/100x, side split by taker buy share"
+reason = "pre-registered sensitivity set (config.toml, commit 3b3be25)"
+
+[[variant]]
+id = "default_even"
+date = "2026-11-27"
+params = "default leverage weights, 50/50 side split"
+reason = "pre-registered sensitivity set"
+
+[[variant]]
+id = "low_lev_taker"
+date = "2026-11-27"
+params = "leverage weights 0.50/0.30/0.12/0.05/0.03, taker split"
+reason = "pre-registered sensitivity set"
+
+[[variant]]
+id = "low_lev_even"
+date = "2026-11-27"
+params = "low leverage weights, even split"
+reason = "pre-registered sensitivity set"
+
+[[variant]]
+id = "high_lev_taker"
+date = "2026-11-27"
+params = "leverage weights 0.10/0.20/0.25/0.25/0.20, taker split"
+reason = "pre-registered sensitivity set"
+
+[[variant]]
+id = "high_lev_even"
+date = "2026-11-27"
+params = "high leverage weights, even split"
+reason = "pre-registered sensitivity set"
+
+# Extra checks, approved by the owner on 2026-11-28, logged here before any DVOL
+# download and before any run of either. They are extra analyses: the pre-registered H1/H2 verdicts stay as scored.
+# Both run on all six assumption sets, reuse the built map features (data/cache/h1_*.csv, h2_*.csv) unchanged,
+# score the train period first (development only) and the test period once, after this definition and the
+# code are committed; that scoring is logged in out/test_runs.jsonl with a note. Code: src/lmap/extra.py.
+
+[[variant]]
+id = "h2_dvol_control"
+date = "2026-11-28"
+params = """Deribit DVOL (BTC, hourly, public get_volatility_index_data, resolution 3600) as a seventh H2 control. \
+Control at tau: ln(close) of the last hourly DVOL bar that ended at or before tau - 5m (bar start + 1h <= tau - 5m, \
+row timestamps read as bar starts), and only if that bar ended no more than 6 h before tau; otherwise the day is \
+dropped (counted). Statistic: out-of-sample MSE reduction of adding the map term ln(frac2) to (six H2 controls + \
+ln DVOL), OLS, the same quarterly expanding refits on days resolved before each quarter and the same 14-day moving-block \
+bootstrap (2000 reps, seed 20261127) as H2. Verdict per set as in H2 (whole 95% CI above zero); 'supported' only if \
+all six sets beat it. The sample starts 2021-03-24 (DVOL start), so train fits start there. Context, not tests: the \
+same six-control H2 statistic on the same DVOL days, and the MSE reduction of adding ln DVOL to the six controls. \
+Deribit terms s2.10 (personal use only): numbers go to out/ and report/private/ only."""
+reason = "owner-approved extra check: is the H2 map term still empty once implied volatility is controlled for?"
+
+[[variant]]
+id = "h1_ls_crowding"
+date = "2026-11-28"
+params = """Crowded positioning in the H1 secondary model. z_ls at tau = (x - mean) / sd, x = ln(sum_toptrader_long_short_ratio) \
+of the Binance Vision metrics snapshot stamped tau - 5m (the snapshot the map already uses), mean and sd (ddof=1) over the \
+8,640 five-minute snapshots ending at tau - 5m inclusive (30 days), at least 6,912 present; a missing tau - 5m snapshot \
+or window drops the sample (counted). Model: logit(P up first) = c0 + c1*logit(b/(a+b)) + c2*ln(mass_up/mass_down) + \
+c3*z_ls vs the same model without c3, both refitted every quarter on outcomes resolved before the quarter, compared \
+on the same samples. Statistic: Brier skill 1 - Brier(with z_ls)/Brier(without), 7-day moving-block bootstrap \
+(2000 reps, seed 20261127). Expected sign, written before running: crowded long (z_ls > 0) means the long cluster \
+below is hit first, so c3 < 0. Support in a set needs the whole 95% CI above zero and a negative c3 in most quarterly \
+fits; overall support needs that in all six sets (the pre-registered robustness rule). Sets with fewer than 30 \
+scored samples are labelled inconclusive; power_h1 on the same samples is shown beside. Only one ratio column and \
+one window: any other choice is another variant."""
+reason = "owner-approved extra check (round-two idea 'crowded side gets flushed'), from metrics already on disk"
+
+# Not variants (they do not test H1/H2 on real prices):
+# - synthetic null and planted magnet x1 (pre-registered), x3 and x10 (power curve, added 2026-11-27 before the test scoring)
+# - map validity vs OI drops and real liquidations (added 2026-11-27 after the test scoring, at the owner's request)
+# - ETHUSDT and SOLUSDT replications of H1/H2 (alt/preregistration.toml, 28 Nov 2026): BTC's definitions on other
+#   symbols, not variants; they don't count toward the cap and don't change BTC's verdicts

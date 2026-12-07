@@ -1,0 +1,286 @@
+{
+ "period": [
+  "2019-09-10 00:00",
+  "2023-01-01 00:00"
+ ],
+ "qa": {
+  "bars": 348192,
+  "spot_missing": 498,
+  "perp_missing": 0,
+  "mark_missing": 32120,
+  "first_spot": 1567296000000,
+  "first_perp": 1567965300000,
+  "first_mark": 1577102100000,
+  "funding_rows": 3626,
+  "funding_rest_rows": 338,
+  "sliced_until": 1672530900000
+ },
+ "grid": [
+  {
+   "theta_name": "H=7",
+   "theta": 0.0001619047619047619,
+   "N": 1,
+   "cagr": 0.07278036596555926,
+   "total_return": 0.2618062725274424,
+   "trades": 50,
+   "liquidations": 0,
+   "max_drawdown": 0.02476952375357855
+  },
+  {
+   "theta_name": "H=7",
+   "theta": 0.0001619047619047619,
+   "N": 3,
+   "cagr": 0.08285677952895543,
+   "total_return": 0.3014641377818459,
+   "trades": 34,
+   "liquidations": 0,
+   "max_drawdown": 0.016795620341521378
+  },
+  {
+   "theta_name": "H=7",
+   "theta": 0.0001619047619047619,
+   "N": 9,
+   "cagr": 0.088574923952905,
+   "total_return": 0.32435168685201576,
+   "trades": 32,
+   "liquidations": 0,
+   "max_drawdown": 0.018683170634299584
+  },
+  {
+   "theta_name": "H=14",
+   "theta": 8.095238095238095e-05,
+   "N": 1,
+   "cagr": 0.07217583836469199,
+   "total_return": 0.25945419636071576,
+   "trades": 154,
+   "liquidations": 0,
+   "max_drawdown": 0.033215476689866796
+  },
+  {
+   "theta_name": "H=14",
+   "theta": 8.095238095238095e-05,
+   "N": 3,
+   "cagr": 0.08677929474593515,
+   "total_return": 0.31713446411370283,
+   "trades": 74,
+   "liquidations": 0,
+   "max_drawdown": 0.02357949985041008
+  },
+  {
+   "theta_name": "H=14",
+   "theta": 8.095238095238095e-05,
+   "N": 9,
+   "cagr": 0.09342747213024993,
+   "total_return": 0.3439936829801684,
+   "trades": 42,
+   "liquidations": 0,
+   "max_drawdown": 0.02439015219728924
+  },
+  {
+   "theta_name": "H=30",
+   "theta": 3.777777777777778e-05,
+   "N": 1,
+   "cagr": 0.016006069158116976,
+   "total_return": 0.05396741743640687,
+   "trades": 572,
+   "liquidations": 0,
+   "max_drawdown": 0.11000177890088281
+  },
+  {
+   "theta_name": "H=30",
+   "theta": 3.777777777777778e-05,
+   "N": 3,
+   "cagr": 0.08144638432710605,
+   "total_return": 0.29586160235794234,
+   "trades": 152,
+   "liquidations": 0,
+   "max_drawdown": 0.024847580588343576
+  },
+  {
+   "theta_name": "H=30",
+   "theta": 3.777777777777778e-05,
+   "N": 9,
+   "cagr": 0.09698007656137242,
+   "total_return": 0.35850207330583306,
+   "trades": 44,
+   "liquidations": 0,
+   "max_drawdown": 0.022226999105202316
+  },
+  {
+   "theta_name": "H=90",
+   "theta": 1.2592592592592592e-05,
+   "N": 1,
+   "cagr": -0.02576498794166271,
+   "total_return": -0.08277420773572108,
+   "trades": 874,
+   "liquidations": 0,
+   "max_drawdown": 0.1964953282585271
+  },
+  {
+   "theta_name": "H=90",
+   "theta": 1.2592592592592592e-05,
+   "N": 3,
+   "cagr": 0.07049307420960238,
+   "total_return": 0.2529230679041108,
+   "trades": 232,
+   "liquidations": 0,
+   "max_drawdown": 0.02883220828932964
+  },
+  {
+   "theta_name": "H=90",
+   "theta": 1.2592592592592592e-05,
+   "N": 9,
+   "cagr": 0.09597774009734228,
+   "total_return": 0.35439764411588737,
+   "trades": 48,
+   "liquidations": 0,
+   "max_drawdown": 0.023180495221043373
+  },
+  {
+   "theta_name": "H=inf",
+   "theta": 0.0,
+   "N": 1,
+   "cagr": -0.0424110168591455,
+   "total_return": -0.13363320832703685,
+   "trades": 994,
+   "liquidations": 0,
+   "max_drawdown": 0.2288166779606592
+  },
+  {
+   "theta_name": "H=inf",
+   "theta": 0.0,
+   "N": 3,
+   "cagr": 0.06545003981373432,
+   "total_return": 0.23349167816747207,
+   "trades": 268,
+   "liquidations": 0,
+   "max_drawdown": 0.03041437995117613
+  },
+  {
+   "theta_name": "H=inf",
+   "theta": 0.0,
+   "N": 9,
+   "cagr": 0.09628618048028992,
+   "total_return": 0.35565974169042414,
+   "trades": 48,
+   "liquidations": 0,
+   "max_drawdown": 0.02316981746393676
+  }
+ ],
+ "pick": {
+  "theta_name": "H=30",
+  "theta": 3.777777777777778e-05,
+  "N": 9,
+  "cagr": 0.09698007656137242,
+  "total_return": 0.35850207330583306,
+  "trades": 44,
+  "liquidations": 0,
+  "max_drawdown": 0.022226999105202316
+ },
+ "a_tuning": {
+  "1x": {
+   "start": "2019-09-10 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1209.0,
+   "nav_end": 12587.479383881779,
+   "total_return": 0.2587479383881779,
+   "cagr": 0.07199416304826078,
+   "annualized_simple": 0.07817012778848798,
+   "years": {
+    "2019": 0.008378425481028628,
+    "2020": 0.07886234376637424,
+    "2021": 0.1459088802701034,
+    "2022": 0.00971569524086302
+   },
+   "worst_month": {
+    "month": "2021-07",
+    "return": -0.0004405692589238841
+   },
+   "max_drawdown": 0.0147849171146196,
+   "max_drawdown_at": "2021-08-13 06:20",
+   "funding_usdt": 2616.7803680473,
+   "fees_usdt": 20.000625344292697,
+   "payments": 3626,
+   "trades": 7,
+   "topups": 5,
+   "topup_usdt": 5971.306940678694,
+   "resizes": 5,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "2x": {
+   "start": "2019-09-10 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1209.0,
+   "nav_end": 13415.0721275975,
+   "total_return": 0.3415072127597498,
+   "cagr": 0.09281593826721557,
+   "annualized_simple": 0.10317246440074328,
+   "years": {
+    "2019": 0.010771143356608226,
+    "2020": 0.10057493441001109,
+    "2021": 0.19197446843704657,
+    "2022": 0.01170432528012988
+   },
+   "worst_month": {
+    "month": "2021-07",
+    "return": -0.0005340368834211295
+   },
+   "max_drawdown": 0.020444070421760774,
+   "max_drawdown_at": "2020-12-21 16:45",
+   "funding_usdt": 3451.1289391075497,
+   "fees_usdt": 25.82515589215003,
+   "payments": 3626,
+   "trades": 8,
+   "topups": 12,
+   "topup_usdt": 9459.92952243556,
+   "resizes": 6,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "3x": {
+   "start": "2019-09-10 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1209.0,
+   "nav_end": 13881.25928567948,
+   "total_return": 0.3881259285679479,
+   "cagr": 0.10415252057345303,
+   "annualized_simple": 0.11725640645942347,
+   "years": {
+    "2019": 0.011904362698367477,
+    "2020": 0.11213534115606039,
+    "2021": 0.2162059586091165,
+    "2022": 0.014202389391281267
+   },
+   "worst_month": {
+    "month": "2021-07",
+    "return": -0.000653103857220616
+   },
+   "max_drawdown": 0.02181277448394614,
+   "max_drawdown_at": "2021-08-13 06:20",
+   "funding_usdt": 3917.6590625960093,
+   "fees_usdt": 26.53815981365421,
+   "payments": 3626,
+   "trades": 9,
+   "topups": 17,
+   "topup_usdt": 12245.492015481927,
+   "resizes": 7,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  }
+ },
+ "funding": {
+  "payments": 3626,
+  "negative_share": 0.14920022062879207,
+  "mean_rate": 0.00014981399889685604,
+  "mean_annualized_on_notional": 0.16415868929123,
+  "longest_negative_payments": 24,
+  "longest_negative_from": "2020-03-12 16:00",
+  "longest_negative_to": "2020-03-20 08:00",
+  "longest_negative_days": 8.0
+ },
+ "run_utc": "2026-11-27T22:31:57Z"
+}

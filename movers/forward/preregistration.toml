@@ -1,0 +1,262 @@
+# Top-movers forward test: the backtest's rules on Binance data after 31 Oct 2026, paper only.
+# Pre-registration, written 28 Nov 2026 from about 21:45 UTC and committed before any 1h kline, funding or order-book
+# number of any day after 31 Oct 2026 was read for this study. What had been seen is listed in [forward.disclosure].
+#
+# Why: the backtest (movers/report.md, c473fda) ended with no pass; three variants were inconclusive with small
+# positive test means, and one reported-only bucket (reversal on coins that moved 40% or more in 24 h) looked large.
+# Its test period is used up, so only new data can say more. The owner chose to paper-test the 3 inconclusive setups
+# (plus the idea of reversing coins that moved 40%+ in 24 h) on live Binance data from now on, paper only, on the VPS,
+# after a new pre-registration and the owner's yes.
+#
+# Change rule: never edit a line above [amendments]. A change is a dated block under [amendments] with the reason,
+# committed before the data it affects is read. Paper only: no exchange account, no API key, no orders. A result
+# here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+backtest_prereg = "movers/preregistration.toml (5c559dc, amendments 07c16b4 and 9f56acf)"
+backtest_report = "movers/report.md (c473fda)"
+
+[forward]
+venue = "Binance USD-M USDT-margined perpetuals, taker (market) fills, simulated"
+code = "the frozen backtest engine src/lmap/movers/engine.py (features, rank, trade, run_variant) and its bootstrap, called unchanged; new code only loads the new days and scores them (src/lmap/movers/forward/)"
+unchanged_from_backtest = [
+  "universe rule (movers/universe.py classify) and eligibility: 150 of 168 1h bars, 5M USDT quote volume in 24 h, the 0.98-1.02 stable band, zero-trade bars count as missing",
+  "signal: r24 from 1h closes at 00:00 UTC, K gainers (r24 > 0) and K losers (r24 < 0), ties by name; a missing entry bar is skipped and counted",
+  "fills: entry at the open of the 00:00 bar, time exit at the open of the bar at T + hold, gap or delisting exit at the last close, stop on 1h highs and lows",
+  "costs: 1,000 USDT a trade, taker fee 0.05% per side, slippage 2 bp + sigma24 x sqrt(1000 / V7) per side, every funding settlement in the hold",
+  "twin: the expected value of a random direction, same coin, entry, exit rule and costs",
+  "bootstrap: moving blocks of 7 decision days, 2000 reps, seed 0, statistic sum(net) / trades",
+]
+
+[forward.universe]
+# The frozen 676 symbols of movers/universe.json, plus every USD-M symbol that appears in any exchangeInfo snapshot
+# taken by this study (from registration to the final scoring) and passes the same classify() rule with that
+# snapshot's metadata (first snapshot that lists it). On 28 Nov 2026 at 16:27 UTC exactly one such symbol existed:
+# GAIBUSDT, PENDING_TRADING (contract metadata only, read for the backtest's universe). Delisted symbols stay in;
+# they just stop being eligible. A symbol absent from every snapshot is never added.
+frozen = "movers/universe.json (676 symbols)"
+added = "exchangeInfo snapshots of this study, same classify() rule, first snapshot that lists the symbol"
+
+[forward.rules]
+# Four scored rules. Three are backtest variants with every parameter frozen as in movers/preregistration.toml; the
+# fourth is new and is a hypothesis taken from the backtest's test period (see [forward.disclosure]).
+scored = ["REV_K5_24h_stop", "MOM_K5_72h", "REV_K2_24h", "REV40_K5_24h"]
+# The other five backtest variants are run on the same days from the same ranking and reported with the same
+# statistics, but get no verdict and count for nothing.
+reported_only = ["MOM_K5_24h", "REV_K5_24h", "MOM_K5_24h_stop", "REV_K5_72h", "MOM_K2_24h"]
+
+[forward.rules.REV_K5_24h_stop]
+from_backtest = true
+direction = "reversal"
+K = 5
+hold_h = 24
+stop_sigma = 1.0
+
+[forward.rules.MOM_K5_72h]
+from_backtest = true
+direction = "momentum"
+K = 5
+hold_h = 72
+stop_sigma = 0.0
+
+[forward.rules.REV_K2_24h]
+from_backtest = true
+direction = "reversal"
+K = 2
+hold_h = 24
+stop_sigma = 0.0
+
+[forward.rules.REV40_K5_24h]
+from_backtest = false
+idea = "reversal on the most extreme movers: the backtest's reported |r24| >= 40% bucket of REV_K5_24h, as a rule"
+# Selection exactly as REV_K5_24h: the 5 gainers and 5 losers of the day's ranking. Of these, only coins with
+# |r24| >= 0.40 are traded: a gainer with r24 >= +0.40 is shorted, a loser with r24 <= -0.40 is bought. A coin is
+# never replaced by the next one in the ranking. Hold 24 h to the open of the next 00:00 bar, no stop. Fills, costs,
+# funding and the twin as every other rule. Days with no such coin have no trade (they stay in the bootstrap as
+# empty days). Capital for the reported drawdown: 10,000 USDT (at most 10 open positions).
+direction = "reversal"
+K = 5
+hold_h = 24
+stop_sigma = 0.0
+min_abs_r24 = 0.40
+
+# ---------------------------------------------------------------------------------------------
+[forward.period]
+# Decision days at 00:00 UTC from `start` through the last day whose time exit is at or before 00:00 UTC of
+# `data_end` (the engine's decision_hours rule): 24 h rules through 25 Jan 2027, the 72 h rule through 23 Jan 2027.
+# `start` depends on one owner answer, recorded as an amendment before any file of November 2026 is read:
+#   include November: start = 2026-11-01 (about 86 decision days for the 24 h rules);
+#   exclude November: start = 2026-11-29 (about 58 decision days).
+# Without that amendment the collector refuses to run. Warm-up bars before `start` (168 h) come from the files the
+# backtest already used (October 2026) or, for November's exclusion, from November files that are read only after
+# the amendment.
+start_if_november_included = "2026-11-01"
+start_if_november_excluded = "2026-11-29"
+data_end = "2027-01-26"         # last UTC day whose data the final scoring uses
+scored_on = "the first run on or after 2027-01-27 at which every input through 2027-01-26 is present (see [forward.data])"
+# The 27 Jan scoring is the one and only scoring of this registration. There is no early stop and no later look.
+# More data after 26 Jan 2027 would be a new registration (a phase 2) scored on days after 26 Jan only, never pooled
+# with this period, decided by the owner.
+single_scoring = true
+
+[forward.data]
+# Klines: Binance Vision daily 1h kline zips (data/futures/um/daily/klines/<SYM>/1h/<SYM>-1h-YYYY-MM-DD.zip) for
+# every day from November 2026 on, each checked against its .CHECKSUM, read in memory, never extracted, kept in the
+# gitignored data/raw/movers_fwd_k1h. The 168 h warm-up before 1 Nov comes from the backtest's October monthly files.
+# Daily and monthly files have the same columns; the dry run checks that both give identical bars for October days.
+# A symbol-day that exchangeInfo shows as trading but that has no Vision daily file by scoring time is filled from
+# the public REST endpoint /fapi/v1/klines (same columns) and counted as "rest-filled" in the report.
+klines = "Vision daily 1h zips; REST /fapi/v1/klines only for symbol-days Vision lacks at scoring time (counted)"
+# Funding: Vision monthly fundingRate zips (data/raw/movers_fwd_funding) for every month published at scoring time
+# (November and December 2026 are expected); for months not yet published (January 2027), the public REST endpoint
+# /fapi/v1/fundingRate (fundingTime rounded to the minute, fundingRate). Where both exist the report compares them
+# for the traded symbols.
+funding = "Vision monthly fundingRate where published at scoring time, else REST /fapi/v1/fundingRate (counted per month)"
+metadata = "public REST /fapi/v1/exchangeInfo, one snapshot per collection run, contract metadata only"
+no_keys = "public endpoints only, no account, no API key"
+licence = "derived numbers fall under CC BY-NC-SA 4.0 with credit to Binance Vision (Vision Dataset Terms cl. 2.4, 4.5); raw files stay in data/ (cl. 4.3)"
+
+[forward.book]
+# Optional, reported only, never scored. Runs only if the owner says yes to the design that includes it and to the
+# VPS unit (both recorded as amendments). What it measures: the real cost of a 1,000 USDT market order on the coins
+# this study trades, against the slippage model (the backtest's main untested cost: 33-36 bp a trade in fees and
+# modelled slippage, median 9.3 bp per side).
+# Each day at about 23:59:58 UTC a one-shot unit on the VPS reads /fapi/v1/ticker/24hr and exchangeInfo, takes the
+# 12 highest and 12 lowest 24 h changes among trading USDT coin perpetuals with at least 4M USDT 24 h quote volume (a
+# superset of the K5 selection), adds the candidates of 1 and 3 days before (for the 24 h and 72 h exits), and saves
+# /fapi/v1/depth (50 levels) for each, with the local receive time. Files: data/live/movers_book/<day>.jsonl on the
+# VPS, pulled to the PC by the existing sync.
+# Reported: for each entry and time exit with a snapshot, the half-spread and the cost of walking the book for
+# 1,000 USDT on the trade's side, in bp of mid, against the model's s; and each scored rule's mean net with the
+# measured cost in place of the model on the trades that have both snapshots. Stop and gap exits have no snapshot.
+status = "proposed: needs the owner's yes"
+snapshot_utc = "23:59:58"
+candidates = "12 highest + 12 lowest 24 h change, >= 4M USDT quote volume, plus the candidates of 1 and 3 days before"
+depth_levels = 50
+
+# ---------------------------------------------------------------------------------------------
+[forward.scoring]
+unit = "net return per trade in bp of the 1,000 USDT notional, after fees, slippage and funding (the model, as in the backtest)"
+# Four scored rules: 1 - 0.05 / 4 = 98.75% intervals (Bonferroni). Day-block bootstrap as the backtest (7 decision
+# days, 2000 reps, seed 0); every decision day of a rule's period is a day in the bootstrap, empty days included.
+interval = 0.9875
+bootstrap = "moving block, 7 decision days, 2000 reps, seed 0"
+rule_minus_twin = "per trade: rule net - twin expected net, same bootstrap"
+halves = "a rule's decision days split by date into a first half (the first ceil(n/2) days) and a second half"
+power = "MDE80 = (z(1 - 0.05/8) + z(0.80)) x bootstrap SE = 3.339 x SE"
+capital_usdt = {REV_K5_24h_stop = 10000, MOM_K5_72h = 30000, REV_K2_24h = 4000, REV40_K5_24h = 10000}
+also_reported = [
+  "per rule: trades, skipped entries, exit shares, funding-missing trades, gross, fees, slippage, funding, twin, win rate against break-even, max drawdown against 20% of capital (not scored), per month",
+  "gainers and losers legs on their own; |r24| buckets; liquidity terciles; the backtest's cost sensitivities (slippage x0, x0.5, x2, fee 0.04%)",
+  "the five reported-only variants with the same statistics and no verdict",
+  "data health: symbols and days loaded, rest-filled symbol-days, funding source per month, new symbols added",
+  "the result without decision days 25-28 Nov 2026 (see [forward.disclosure]), if November is included",
+  "the book-snapshot costs of [forward.book], if it runs",
+]
+interim = "the status command may show counts and interim mean net per rule, marked interim; it never shows an interval or a verdict, and nothing is stopped, changed or extended because of it"
+
+# Power, from the backtest's own test-period spread (already scored, used here only to size the test), scaled by
+# sqrt(backtest days / forward days):
+#                      58 days (from 29 Nov)   86 days (from 1 Nov)   backtest test mean
+#   REV_K5_24h_stop    MDE80 ~ 289 bp          ~ 237 bp               +8.3 bp
+#   MOM_K5_72h         ~ 804 bp                ~ 661 bp               +20.6 bp
+#   REV_K2_24h         ~ 677 bp                ~ 556 bp               +33.1 bp
+#   REV40_K5_24h       ~ 1181 bp               ~ 970 bp               +81.0 bp (bucket, seen on the test period)
+# REV40 trades in a 58-day window of 2025-26: 32 to 163 (median 104); in an 86-day window: 54 to 223 (median 161).
+# If the true edges equal the backtest means, each rule's forward mean is at or below zero with probability about
+# 0.40-0.47 (a "fail") and a pass has a probability of about 1-2%. A pass needs a true edge of several hundred bp a
+# trade. Even a full year of forward data would detect only about 115 bp (REV_K5_24h_stop), 270 (REV_K2_24h), 320
+# (MOM_K5_72h) and 470 bp (REV40). The likely verdicts are fail or inconclusive, and the report must say so next to
+# every verdict.
+power_mde80_bp_58d = {REV_K5_24h_stop = 289, MOM_K5_72h = 804, REV_K2_24h = 677, REV40_K5_24h = 1181}
+power_mde80_bp_86d = {REV_K5_24h_stop = 237, MOM_K5_72h = 661, REV_K2_24h = 556, REV40_K5_24h = 970}
+
+[forward.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026, before any forward number existed. Binding only after the owner's yes,
+# recorded below as a dated amendment and in CRITERIA.md.
+# The backtest's bar (CRITERIA.md section 9) on forward data, at 98.75%. Its check 4 (train mean above zero) has no
+# forward counterpart: the four rules were picked because their 2025-26 numbers were positive, so a check on that
+# period is met by construction and tests nothing. Its check 3 (each test year positive) becomes each half of the
+# forward period positive, against a result carried by one burst (the backtest's MOM_K5_72h rested on August 2025).
+status = "proposed"
+pass_if_all = [
+  "1. Forward: mean net per trade > 0 and its 98.75% interval is above zero",
+  "2. Forward: mean (rule - twin) per trade has its 98.75% interval above zero",
+  "3. Forward: net is positive in the first half and in the second half of the rule's decision days, each on its own",
+  "4. Forward: at least 30 trades",
+]
+drawdown = "reported against 20% of the rule's capital, not scored (as the backtest)"
+min_trades = 30
+fail_if = "at least 30 forward trades and forward mean net per trade <= 0"
+inconclusive = "anything else: fewer than 30 trades, or a positive mean that misses check 1, 2 or 3"
+meaning = "a pass means only that the forward paper test passed this bar: no advice, and no claim about live fills beyond the book check"
+
+[forward.limits]
+items = [
+  "every limit of the backtest (movers/report.md, Limits): 1h bars, the slippage model, halts and delistings, funding at last-trade price, no margin or liquidation, no exchange limits, one decision time, 1,000 USDT only",
+  "short window: about 58 or 86 decision days, so the test has little power (see [forward.scoring])",
+  "the 40% rule was found on the period that scored the backtest; only this forward period tests it",
+  "the book snapshot, if it runs, is taken around 00:00 UTC, a few seconds from the entry or exit; it says nothing about stops",
+  "contract metadata: the snapshot of each collection run, not a full history",
+]
+
+[forward.disclosure]
+seen = """Everything in movers/report.md and movers/results_*.json, including the |r24| buckets of the test period, and
+every other study and live interim of this project. While writing this file, this session computed from the already
+scored backtest test trades (out/movers/trades_test_*.csv) the bootstrap spread for the power table above and the
+legs of the REV_K5_24h |r24| >= 40% bucket: gainers 920 trades at -31.1 bp, losers 201 trades at +594.1 bp. So the
+bucket's +81 bp came from buying coins that had crashed, not from shorting coins that had pumped. The rule is kept on
+both legs as it was offered to the owner, because a one-leg rule chosen now would be fitted to that breakdown; both
+legs are reported.
+November 2026: no session has computed a mover return or read a 1h kline, funding or order-book number of any
+coin other than BTC, ETH and SOL for any day after 31 Oct 2026, except: (1) the owner's two screenshots of Binance's
+24 h top gainers and losers at about 16:40 UTC on 28 Nov (O +79.7%, EVAA +60.6%, BTW +30.0%, WLFI -54.3%, PORTAL
+-45.9%, and funding of MMT, ACE, BLUR, O), which overlap the holds of decision days 25-28 Nov for those coins; (2) the
+rolling S2 supervisor, which fetched daily quote volumes and closes of the top-volume coins in November to rank them
+by volume, computes no return, and whose inputs nobody read for this study. The owner may have seen Binance's lists
+on other November days. Nothing in the rules comes from November. If November is included, the result without
+decision days 25-28 Nov is reported too."""
+data_contact_before_this_file = "none for this study after 31 Oct 2026; the exchangeInfo metadata of 28 Nov 16:27 UTC (backtest listing) for the GAIBUSDT count"
+
+[forward.going_live]
+note = "a forward pass is a reason to talk about a longer paper run or a phase 2, nothing more. No real-money trading is part of this project."
+
+[amendments]
+# 1. 28 Nov 2026, about 22:01 UTC, the owner's answers, after b956afd (committed 22:00:31 UTC)
+#    and before any 1h kline, funding or book number of any day after 31 Oct 2026 was read for this study.
+#    Three questions, three answers:
+#    - How it collects data: a mix of Vision files and VPS books. Scoring from Vision daily files
+#      with the frozen engine, run on the PC; [forward.book] runs on the VPS, reported only. The VPS deploy itself
+#      is asked separately before it happens (a switch on a live service).
+#    - Whether the forward test includes 1-28 Nov 2026: yes, from 1 Nov. start = 2026-11-01.
+#    - Whether to use the forward pass bar as written in b956afd: yes, as written. [forward.pass_bar]
+#      checks 1-4 decide; drawdown is reported against 20% of capital and not scored; scored once on or after
+#      27 Jan 2027. The question stated the power (MDE80 about 240-290 bp up to 970-1,180 bp against backtest
+#      means of +8 to +81 bp) and that the likely verdicts are fail or inconclusive.
+#    Correction, nothing changed: the CRITERIA.md amendment committed with b956afd says "about 22:05 UTC"; the
+#    commit was at 22:00:31 UTC.
+design = "mix: Vision daily files for scoring (PC), VPS book snapshot reported only"
+design_owner_answer = "mix: Vision + server books"
+november_included = true
+november_owner_answer = "yes, from 1 Nov"
+start = "2026-11-01"
+pass_bar_agreed = true
+pass_bar_owner_answer = "yes, as written"
+agreed_utc = "2026-11-28T22:01Z"
+book_status = "design agreed; runs after the owner's yes to the VPS deploy"
+# 2. 28 Nov 2026, about 22:20 UTC, disclosure only, nothing changed. Raised by the main session after amendment 1:
+#    - Selection: the three frozen rules were picked after the backtest's one test scoring, as the three that ended
+#      inconclusive. Each had a negative train mean (REV_K5_24h_stop -30.4 bp, MOM_K5_72h -14.1, REV_K2_24h -33.0)
+#      and a small positive test mean (+8.3, +20.6, +33.1). The backtest's own check 4 failed for all three, which
+#      is why no backtest variant could pass. movers/report.md says so; this file's [forward.pass_bar] comment only
+#      says the rules were picked for their positive 2025-26 numbers.
+#    - Power next to the pass bar: the owner's question for amendment 1 stated the MDE80 (about 240-290 bp up to
+#      970-1,180 bp) against the backtest means, and that the likely verdicts are fail or inconclusive. In interval
+#      terms: the backtest test intervals (99.375%, 22 months) of these three were about +-68, +-198 and +-160 bp
+#      (half-widths); 86 forward decision days (84 for 72 h) at 98.75% give intervals about 2.6 times as wide.
+#      From the same bootstrap SEs as the MDE table: about +-180 (REV_K5_24h_stop), +-500 (MOM_K5_72h) and +-420 bp
+#      (REV_K2_24h). REV40 had no backtest interval (it was a bucket); from the bucket's spread its forward
+#      half-width is about +-730 bp. A pass by 27 Jan 2027
+#      is reachable only if the true edge is several hundred bp a trade.
+#    At this moment the collector had downloaded no file of any day after 31 Oct 2026.
+disclosure_2_utc = "2026-11-28T22:20Z"

@@ -1,0 +1,247 @@
+# Crowded-funding backtest, Binance USD-M perpetuals: pre-registration.
+# Written 29 Nov 2026, about 13:00-13:30 UTC, before any return conditional on a funding signal was computed on real
+# data. The idea is one of the owner's parked round-two ideas; they picked it on 29 Nov 2026.
+# The question: when perpetual funding is extreme, the crowded side is likely to get flushed. Does fading it pay
+# after costs? Fading = short after very positive funding (longs pay, the crowd is long), long after very negative
+# funding (shorts pay, the crowd is short).
+#
+# No literature was read for this pre-registration. The rules are the owner's idea written as plainly as possible,
+# with the house method of daytrade/, patterns/ and s1hist/ (costs, twins, block bootstrap, Bonferroni, one test
+# scoring). Every parameter below was written before the power check ran ([crowd.power]) and was not changed after.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report (crowd/report.md).
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[crowd]
+primary = "Binance USD-M BTCUSDT perpetual, taker (market) fills: variants B1..B6"
+cross_section = "Binance USD-M USDT perpetuals of movers/universe.json (676 symbols, 161 delisted): variants X1, X2"
+replicated_on = "ETHUSDT and SOLUSDT perpetuals: B1..B6 unchanged, not counted ([crowd.replication])"
+timezone = "UTC for every clock time below"
+paper_only = true
+
+[crowd.disclosure]
+# What had been seen before this file was written. Nothing below conditions a return on a funding extreme.
+carry = "The carry study (docs/carry.md, carry/report.md) read BTC funding levels for Sep 2019 - Oct 2026: mean annualized funding 16.4% in 2019-2022 and 7.2% in 2023-2026, the longest negative stretch, and the yearly sums. It held a hedged position at every settlement, not an event-driven fade."
+trendml = "The trend + ML study used fund7 and fund1 (7-day and 1-day funding sums) as GBT features on the 676-coin weekly cross-section, and its test results were seen (trendml/report.md): 7-day funding was among the most-used features after the market's trend. The report gives no sign or size of a funding effect on its own."
+live = "Recent live funding readings were seen: the carry tracker's trailing mean (about 0.0037% per 8 h), the 5.70% a year mean of Binance's last 500 BTC payments, and the chart's funding panel."
+map_ls = "lmap.extra (h1_ls_crowding) used the top-trader long/short ratio z-score as a control in the map's H1 model on BTC; its results are in the map report. This session did not read them."
+other_studies = "The 2025-26 test period was already scored by the day-trade, pattern, S1, movers and trend + ML studies, and their aggregate results are known. The analyst's training data covers BTC prices of 2025 and part of 2026."
+power = "For the power check, the extreme-funding signal was computed on the train period's real funding and metrics, after every parameter here was written, to place trades on random-walk prices. No BTC or coin return entered it."
+new_here = "Event-driven fades at funding extremes: no earlier study in this project computed a return conditional on a funding extreme, on BTC or on any coin."
+
+[crowd.costs]
+taker_fee = 0.0005               # per side, VIP0 regular, no BNB discount (as daytrade, patterns, carry and [paper])
+slippage_bps = 1.0               # per side, adverse, on top of the fee
+round_trip = "2 x (5 bp + 1 bp) = 12 bp of notional"
+# Funding is paid or received at every settlement strictly inside the hold (B: lmap.patterns.engine.funding, at the
+# mark-price open of the 5m bar starting at the settlement, or the previous perp close if that mark bar is missing;
+# X: lmap.trendml.data.unit_returns, settlements in (entry, exit] at the open of the 1h bar starting at the
+# settlement). A long pays when the rate is above zero, so a fade receives the funding it fades while it holds.
+funding = "applied at each settlement inside the hold, sign as Binance: a long pays a positive rate"
+sensitivity = ["slippage_bps = 0", "slippage_bps = 2", "taker_fee = 0.0004", "X only: costs x 2 (fee 0.10%, slippage 2 bp)"]
+
+[crowd.data]
+# All on disk; no new download. Zips are read in memory with `python -I -X utf8`, never extracted.
+btc = "lmap.daytrade.data.load, unchanged: data/raw/carry_perp_5m_early + klines_5m (perp 5m), carry_mark_5m_early + mark_5m (mark 5m), carry_funding_early + funding (settled rates), from 2020-01-01"
+metrics = "data/raw/metrics: Binance Vision daily metrics files, 5m snapshots from 2020-09-01 (sum_open_interest, sum_toptrader_long_short_ratio); ETH and SOL: data/alt/<SYM>/raw/metrics from 2021-12-01. Only files dated up to the run's last day are opened."
+cross_section = "lmap.movers.data.load, unchanged: data/raw/movers_k1h and movers_funding (1h klines and settled rates of the 676 symbols, from 2020-11-01); universe, liquidity ranking and funding sums from lmap.trendml.data.build, unchanged"
+alt = "ETH and SOL: the day-trade loader pointed at data/alt/<SYM>/raw (klines_5m, mark_5m, funding), as lmap.patterns does for its replication"
+load_qa = "Before this file: a load-only check of the train period (settlement counts and intervals, metrics columns; no signal, no return). BTC and ETH settle every 8 h at 00, 08, 16 UTC through 2024 with no gap; SOL settled every 2 h for 99 settlements and every 4 h for 2 in that period."
+missing = "a trade whose entry or exit bar is missing is skipped and counted; a confirmation whose metrics snapshot is missing skips the trade (counted); X: a coin whose exit bar is missing exits at its last close before it (a gap exit, counted)"
+
+[crowd.periods]
+# Same split as daytrade, patterns and s1hist. A trade belongs to the period of its entry; no entry whose exit
+# would fall after the period's last bar (known at entry, so no lookahead). Warm-up uses data before the period.
+train = ["2020-12-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+# The train run loads no bar, funding or metrics snapshot after 2024-12-31 23:59:59 UTC. The test period is scored
+# once, for all 8 variants together, and logged in out/crowd_test_runs.jsonl. X's universe needs 84 days of history
+# from the movers grid start (2020-11-01), so X's first eligible coins appear in late January 2021.
+train_use = "code checks only: trade counts against the power check, the random-direction twin nets minus the costs, the shuffled-train check, cost and funding arithmetic. No parameter is chosen on train; any change is an amendment and a new counted variant."
+shuffled_train_check = "the same 8 variants on the train data with prices' log returns randomly permuted (B: the 5m returns; X: each coin's 1h returns; seed 0; funding, volumes and metrics kept). Expected: no rule-minus-timing-twin interval above zero. Reported, not scored."
+
+# ---------------------------------------------------------------------------------------------
+[crowd.signal]
+# Single symbol (B variants). Decision times: every funding settlement T of the symbol. At T, only rates settled at
+# or before T are used. Vision has settled rates only, not the live predicted rate, so the rate settled at T is
+# known only at T: the trade fills at the open of the 5m bar that starts at T + 5 min.
+statistics = """
+rate8 = the rate settled at T, scaled to an 8 h interval: rate x 8 h / min(time since the previous settlement, 8 h)
+sum1d = the sum of the rates settled in (T - 24 h, T]   (3 settlements at 8 h)
+sum7d = the sum of the rates settled in (T - 7 d, T]    (21 settlements at 8 h)"""
+reference = "the same statistic at every settlement T' of the symbol with T - 90 days <= T' < T (T itself excluded); at least 200 values, else no signal (warm-up)"
+quantiles = "numpy's default (linear interpolation)"
+crowded_long = "statistic(T) > the 95th percentile of the reference AND statistic(T) > 0  ->  fade with a SHORT"
+crowded_short = "statistic(T) < the 5th percentile of the reference AND statistic(T) < 0  ->  fade with a LONG"
+ties = "strict inequalities: a run of settlements at the 0.01% baseline is never extreme against itself"
+why = "a relative extreme (1 settlement in 20 against the last quarter) keeps trades in every funding regime; the sign condition keeps 'crowded' literal: no short while longs receive, no long while shorts receive"
+# Confirmations (B5, B6). Metrics timestamps get the same care as lmap.extra: a decision at T reads the snapshot
+# stamped T - 5 min, nothing stamped later. A missing snapshot skips the trade (counted).
+oi_rising = "ln(open interest at the snapshot stamped T - 5m / open interest at the snapshot stamped T - 5m - 24 h) > 0"
+ls_lean = "z of ln(sum_toptrader_long_short_ratio) at the snapshot stamped T - 5m, over the 8,640 snapshots (30 days) ending there, at least 80% present (lmap.extra.ls_z_series, unchanged): z > 0 confirms a crowded long (short trade), z < 0 a crowded short (long trade)"
+
+[crowd.trades]
+notional_usdt_btc = 10000        # B: 1x of 10,000 USDT capital, fixed notional, no compounding
+entry = "B: open of the 5m perp bar starting at T + 5 min, +-1 bp adverse"
+exit = "B: close of the 5m perp bar ending hold hours after the entry time, +-1 bp adverse"
+overlap = "B: one position per variant; a signal while it is open is skipped (counted); no stop, no target, fixed time exit only"
+
+# ---------------------------------------------------------------------------------------------
+# Variants: 8 counted, each its own book, scored on its own. Parameters fixed here; nothing is chosen on data.
+
+[crowd.variants.B1_rate_24h]
+statistic = "rate8"
+hold_hours = 24
+confirmation = "none"
+idea = "one settlement at an extreme, held a day (3 settlements)"
+
+[crowd.variants.B2_sum1d_24h]
+statistic = "sum1d"
+hold_hours = 24
+confirmation = "none"
+idea = "a day of crowded funding, held a day: the base case"
+
+[crowd.variants.B3_sum1d_72h]
+statistic = "sum1d"
+hold_hours = 72
+confirmation = "none"
+idea = "the base signal, a slower flush (9 settlements)"
+
+[crowd.variants.B4_sum7d_72h]
+statistic = "sum7d"
+hold_hours = 72
+confirmation = "none"
+idea = "a week of crowded funding, held three days"
+
+[crowd.variants.B5_sum1d_oi_24h]
+statistic = "sum1d"
+hold_hours = 24
+confirmation = "open interest rose over the 24 h before T (oi_rising)"
+idea = "crowding built with new positions, not with old ones paying more"
+
+[crowd.variants.B6_sum1d_ls_24h]
+statistic = "sum1d"
+hold_hours = 24
+confirmation = "top-trader long/short ratio leans the crowded way (ls_lean)"
+idea = "funding and positioning agree on which side is crowded"
+
+[crowd.variants.X1_xs1d_K5_24h]
+universe = "at 00:00 UTC of day d: the top 50 eligible coins by 28-day median quote volume (lmap.trendml.data.build unchanged: at least 10M USDT, 80 of 91 days with bars, 84 days of closes, not price-stable)"
+statistic = "fund1 = the sum of the rates settled in (00:00 of day d - 24 h, 00:00 of day d]"
+shorts = "the 5 universe coins with the highest statistic, only those with statistic > 0"
+longs = "the 5 universe coins with the lowest statistic, only those with statistic < 0"
+ties = "by symbol name"
+entry = "open of the 1h bar starting at 01:00 of day d, +-1 bp adverse"
+hold_hours = 24
+exit = "open of the 1h bar starting at 01:00 of day d + 1, +-1 bp adverse; a missing exit bar exits at the last close before it"
+notional_usdt = 1000             # per position; up to 10 a day
+capital_usdt = 10000
+idea = "the most crowded coins of the liquid cross-section, faded for a day"
+
+[crowd.variants.X2_xs7d_K5_72h]
+universe = "as X1"
+statistic = "fund7 = the sum of the rates settled in (00:00 of day d - 7 d, 00:00 of day d]"
+shorts = "as X1, on fund7"
+longs = "as X1, on fund7"
+entry = "as X1"
+hold_hours = 72
+exit = "open of the 1h bar starting at 01:00 of day d + 3; as X1 for a missing bar"
+notional_usdt = 1000             # per position; up to 10 a day, three daily cohorts overlap
+capital_usdt = 30000
+idea = "a week of crowded funding in the cross-section, faded for three days"
+note = "a coin picked on consecutive days holds overlapping positions, one per cohort"
+
+# ---------------------------------------------------------------------------------------------
+[crowd.baseline]
+# Two no-skill twins per trade, both as expected values over their random draw (deterministic, no seed).
+twin_direction = "random direction, same entry and exit: the mean of the long and the short version, which is about minus the costs (12 bp); funding cancels"
+twin_timing_b = "B: same direction and hold, entered right after a random settlement of the same period: the mean net of that direction over every settlement T of the period whose entry (the bar starting at T + 5 min) and exit are inside it"
+twin_timing_x = "X: same coin, direction and hold, entered at 01:00 of a random decision day of the same period on which the coin was in the top-50 universe and had an entry bar: the mean net over all such days"
+why_timing = "a fade's short side earns the average funding and BTC's or a coin's drift over the period (most coins fell); the timing twin removes both, so only the timing of the extreme counts"
+
+[crowd.scoring]
+unit = "net return per trade in bp of notional, after fees, slippage and funding"
+# Trades are grouped by the UTC day of entry. Moving-block bootstrap over the calendar days of the period (X: its
+# decision days), blocks of 30 consecutive days (funding regimes last weeks), 10,000 reps, seed 0 (the pattern
+# study's lmap.patterns.score.block_bootstrap, unchanged). Statistic: sum(net) / number of trades in the replicate.
+bootstrap = "moving block, 30 calendar days, 10,000 reps, seed 0"
+# 8 counted variants, each scored once: two-sided 5% split over 8 (Bonferroni) = 99.375%.
+interval = 0.99375
+rule_minus_twins = "per trade: rule net - twin expected net, for each twin, same bootstrap"
+per_year = "sum of net per calendar year of entry (2025, and 2026 to 31 Oct), in USDT and % of capital"
+worst_month = "lowest calendar-month sum of net, USDT"
+max_drawdown = "largest fall of equity from its running peak, equity = capital + realized net + open positions marked at every bar close (B: 5m, X: 1h), exit cost included at the mark, within the period"
+also_reported = ["trade, extreme-settlement and skip counts", "per side: long and short trades", "hit rate", "mean gross, cost and funding per trade", "long share", "sensitivity costs", "minimum detectable net edge = 2.5 x sd(net) / sqrt(n)", "X: symbols traded, gap exits, days without a long or a short"]
+
+[crowd.replication]
+# ETHUSDT and SOLUSDT, from the alt study's Vision files (data/alt/<SYM>/raw). B1..B6 unchanged, same periods,
+# scored once per symbol and logged. A replication, not extra tries: outside the 8-way split, unable to turn a BTC
+# fail or inconclusive into a pass. A BTC pass is called replicated on a symbol only if that symbol's test mean
+# net per trade is above zero. ETH and SOL metrics start on 2021-12-01, so their B5 and B6 train periods start
+# about 2022-01 (the 30-day z needs 24 days of snapshots). SOL's 2 h and 4 h settlements are decision times too.
+symbols = ["ETHUSDT", "SOLUSDT"]
+status = "run after the BTC test scoring, if the files are complete"
+
+[crowd.power]
+# Before any return conditional on the signal: the real train funding and metrics place the trades, random-walk
+# prices give every return. Window: the last 669 days of train (2023-03-04 .. 2024-12-31), the length of the test
+# period. BTC: 5m GBM at a daily volatility of 2.3% (the 24 h spread of the day-trade test period, as the pattern
+# study used), 20 seeds, a planted edge of 0, 50, 100 and 200 bp per trade spread over the hold, scored with this
+# file's scoring at 2,000 reps. X: per-trade returns with a daily market factor (5% daily coin volatility,
+# correlation 0.5; 72 h overlaps ignored, so X2 is optimistic), net = edge + side x return - 12 bp.
+# Command: python -I -X utf8 -m lmap.crowd power (crowd/power.json).
+test_like_days = 669
+btc_vol_daily = 0.023
+xs_vol_daily = 0.05
+xs_rho = 0.5
+# Results (crowd/power.json, run 29 Nov 2026 about 13:05 UTC, before this file was committed). "Share passing" =
+# share of the 20 seeds where checks 1, 2 and 3 all pass at 99.375%; with no planted edge it was 0 for every variant.
+# Trades are in the 669-day window; train = the whole train period (1,492 days). MDE = 2.5 x sd / sqrt(trades).
+results = """
+Variant           trades (train)   sd bp   MDE bp   share passing at a planted edge of 50 / 100 / 200 bp
+B1_rate_24h       128 (260)        232     51       0.15 / 1.00 / 1.00
+B2_sum1d_24h       95 (208)        225     58       0.20 / 0.85 / 1.00
+B3_sum1d_72h       51 (110)        399     140      0.00 / 0.15 / 0.65
+B4_sum7d_72h       40 (89)         409     162      0.05 / 0.05 / 0.55
+B5_sum1d_oi_24h    59 (134)        231     75       0.15 / 0.65 / 1.00
+B6_sum1d_ls_24h    85 (157)        224     61       0.25 / 0.85 / 1.00
+X                 trades (train)   sd bp   MDE bp   share passing check 1 at a planted edge of 25 / 50 / 100 bp
+X1_xs1d_K5_24h    5,710 (12,359)   502     17 (naive)  0.20 / 1.00 / 1.00
+X2_xs7d_K5_72h    5,802 (12,516)   865     28 (naive)  0.10 / 0.85 / 1.00"""
+reading = "The 24 h BTC variants can find an edge of about 100 bp per trade, the 72 h ones only about 200 bp; the cross-section books between 25 and 50 bp (the naive MDE ignores the day factor, which the planted check includes). Real BTC has fat tails and volatility clusters, and 72 h cross-section cohorts overlap, so real power is lower. Skips in the window: one position at a time drops 59-248 extreme settlements per variant. Over all settlements loaded (from Jan 2020, before the metrics files start in Sep 2020), B5 had 41 and B6 139 extremes without the metrics snapshot they need (B6's 30-day z needs 80% of 8,640 snapshots), and their confirmation rejected 240 (B5) and 44 (B6). X's long leg (negative funding) is about 42% of X trades. All 8 are expected to reach the 30-trade floor."
+
+[crowd.pass_bar]
+# PROPOSED to the owner on 29 Nov 2026, before any result existed. It becomes binding only as a CRITERIA.md
+# section, by a dated amendment after the owner's yes; this block then gets an amendment that says so.
+# The pattern study's seven conditions (the day-trade five, the timing twin and a 30-trade floor) at 99.375%.
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean net per trade > 0 and its 99.375% interval is above zero",
+  "2. Test: mean (rule - random-direction twin) per trade has its 99.375% interval above zero",
+  "3. Test: mean (rule - random-timing twin) per trade has its 99.375% interval above zero",
+  "4. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "5. Train: mean net per trade > 0 (point estimate)",
+  "6. Test: max drawdown < 20% of the variant's capital (B 2,000 of 10,000 USDT; X1 2,000 of 10,000; X2 6,000 of 30,000)",
+  "7. Test: at least 30 trades",
+]
+fail_if = "at least 30 test trades and a test mean net per trade <= 0"
+inconclusive = "anything else, including every variant with fewer than 30 test trades whatever its sign"
+what_a_pass_means = "a historical paper test passed its pre-set bar. It is no advice to trade. Backtests don't count toward CRITERIA's stop rule; a pass would mean proposing a new paper registration to the owner, never starting one."
+
+[amendments]
+# 1. 29 Nov 2026, about 13:18 UTC: the owner approved the pass bar
+#    as written and agreed to score the 2025-Oct 2026 test period
+#    once. The question listed the 7 checks, the 99.375% intervals, the fail and inconclusive rules and the power
+#    check (BTC 24 h variants about 100 bp, 72 h about 200 bp, cross-section about 25-50 bp; inconclusive or fail
+#    likely even with a small real edge); the other option was to report the drawdown only. [crowd.pass_bar] is
+#    binding unchanged, the 20% drawdown check (6) and the 30-trade floor (7) included; it is CRITERIA.md section 12.
+#    At that moment no test-period number existed. The train run (code checks, at 6c54a24) had finished at
+#    13:08:58 UTC; its numbers had not been read in this session or shown to the owner.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-29T13:18Z"
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = 0.20

@@ -1,0 +1,298 @@
+# Top-movers backtest: trading the day's biggest gainers and losers among Binance USD-M USDT perpetuals.
+# Pre-registration, written 28 Nov 2026, about 16:30-17:00 UTC, before any 1h kline or funding file of this study
+# was downloaded and before anyone computed a mover return on historical data. What had been seen is listed in
+# [movers.disclosure].
+#
+# Why this study exists: the owner asked about trading small coins on sudden high volume (pumps), sent Binance's
+# 24 h top-gainers and top-losers lists and asked for a test. S2's fixed 0.40% / 0.30% exits are noise on coins
+# that move 30-80% a day, so these coins get their own rules and their own test. Interpretation (the main
+# session's): can trading the top movers, in either direction, pay after all costs? History first; a live paper
+# version only if a variant passes, and only with the owner's yes.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report (movers/report.md).
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[movers]
+venue = "Binance USD-M USDT-margined perpetuals, taker (market) fills"
+method = "the day-trade / S1-history method (CRITERIA.md sections 5 and 6) wherever it applies, with a cross-section of coins instead of one"
+notional_usdt = 1000             # per trade, as the paper loop; every trade has the same notional, no compounding
+timezone = "UTC for every clock time below"
+decision_time = "00:00 UTC, once a day"
+# One decision a day matches the owner's daily gainers/losers list and puts each day's trades in one block for
+# the day-block bootstrap. Each variant is its own book; a variant opens up to 2K positions per day.
+
+[movers.universe]
+# Frozen at registration in movers/universe.json, from metadata only: the Binance Vision bucket listing (folder
+# names and file sizes) and Binance's public exchangeInfo (contract type, underlying type, status), both read on
+# 28 Nov 2026 between about 16:14 and 16:27 UTC. No price, volume or funding number was read.
+# - Vision has 1,080 USD-M monthly-kline folders; 923 are USDT perpetual names (end in USDT, no "_" delivery date).
+#   USDC-quoted duplicates such as WLFIUSDC fall out here.
+# - Excluded (247): 236 TradFi contracts (exchangeInfo contractType TRADIFI_PERPETUAL: stocks, ETFs, Korean, Hong
+#   Kong and Chinese equities, commodities, FX, pre-IPO), 4 listed non-coin contracts (ALLUSDT, BTCDOMUSDT, DEFIUSDT
+#   indexes; PREDICTUSDT pre-market), 3 delisted index contracts not in exchangeInfo (DOTECOUSDT, BLUEBIRDUSDT,
+#   FOOTBALLUSDT), 2 stablecoins (USDCUSDT, FRAXUSDT), 2 tokenized gold (PAXGUSDT, XAUTUSDT).
+# - Universe: 676 symbols, of which 161 are delisted (135 SETTLING in exchangeInfo, 26 no longer listed there).
+#   Vision keeps every delisted symbol's files, so the universe has no survivorship filter.
+# - No merge of same-asset symbols: the one multiplier clash (1000000BOBUSDT, BOBUSDT) may be two different coins.
+#   A renamed coin (MATICUSDT -> POLUSDT) can sit in the universe twice for its overlap days; disclosed, not fixed.
+symbols_file = "movers/universe.json"
+universe_size = 676
+delisted_in_universe = 161
+# Eligibility at decision time T, all must hold, using only bars that closed at or before T:
+# 1. the symbol is in movers/universe.json;
+# 2. the closes of the 1h bars ending at T and at T - 24 h exist;
+# 3. at least 150 of the 168 1h bars in [T - 168 h, T) exist: a listing age of about 7 days, and the same after a
+#    relisting or a long halt;
+# 4. the 24 h quote volume (sum of quote volume over the bars in [T - 24 h, T)) is at least 5,000,000 USDT;
+# 5. not stable by price: not every close in [T - 168 h, T) lies within 0.98 .. 1.02 (a safety net for stablecoins
+#    under other names).
+# A bar "exists" if its row is in the Vision file and its trade count is above zero. Zero-trade rows (Vision keeps
+# writing files for delisted symbols) count as missing everywhere in this study.
+min_bars_7d = 150
+min_quote_volume_24h_usdt = 5000000
+stable_band = [0.98, 1.02]
+
+[movers.signal]
+r24 = "close of the 1h bar ending at T / close of the 1h bar ending at T - 24 h - 1"
+gainers = "eligible symbols with r24 > 0, highest first, the first K"
+losers = "eligible symbols with r24 < 0, lowest first, the first K"
+ties = "by symbol name"
+# A selected symbol whose entry bar (the 1h bar starting at T) is missing is skipped and counted, not replaced.
+# sigma24, the coin's realized daily volatility at T, used by the stop and the slippage model:
+# sigma24 = sqrt(24 / n x sum of r_h^2), r_h = ln(C_h / C_(h-1)) over the n bars h in [T - 24 h, T) whose bar and
+# previous bar both exist. It includes the move itself, so it is large for a coin that just pumped or crashed.
+sigma24 = "sqrt(24/n * sum(ln(C_h/C_(h-1))^2)) over the last 24 1h bars"
+# V7, the coin's mean daily quote volume, for the slippage model:
+V7 = "sum of quote volume over the existing bars in [T - 168 h, T) x 168 / (existing bars) / 7"
+
+# ---------------------------------------------------------------------------------------------
+# Variants: 8 = 2 directions x 4 settings. Parameters are fixed here; nothing is chosen on data.
+# Momentum (MOM): long the gainers, short the losers. Reversal (REV): short the gainers, long the losers.
+# The two directions of one setting trade the same coins at the same times with opposite signs, so at most one of
+# them can have a positive gross; both are tested because the owner asked for either direction.
+
+[movers.variants.MOM_K5_24h]
+idea = "base: the 5 biggest gainers and losers, held one day, no stop"
+direction = "momentum"
+K = 5
+hold_h = 24
+stop_sigma = 0.0
+
+[movers.variants.REV_K5_24h]
+idea = "base, reversal"
+direction = "reversal"
+K = 5
+hold_h = 24
+stop_sigma = 0.0
+
+[movers.variants.MOM_K5_24h_stop]
+idea = "base with a volatility-scaled stop at 1 x sigma24 from the entry fill (in log terms), against the owner's worry about tails like -54% or +80% in a day"
+direction = "momentum"
+K = 5
+hold_h = 24
+stop_sigma = 1.0
+
+[movers.variants.REV_K5_24h_stop]
+idea = "the stop on reversal: a short on a coin that keeps squeezing up is the classic risk of fading pumps"
+direction = "reversal"
+K = 5
+hold_h = 24
+stop_sigma = 1.0
+
+[movers.variants.MOM_K5_72h]
+idea = "a longer hold: pumps and dumps may continue or revert over days, not hours; daily cohorts overlap (up to 30 open positions)"
+direction = "momentum"
+K = 5
+hold_h = 72
+stop_sigma = 0.0
+
+[movers.variants.REV_K5_72h]
+idea = "longer hold, reversal"
+direction = "reversal"
+K = 5
+hold_h = 72
+stop_sigma = 0.0
+
+[movers.variants.MOM_K2_24h]
+idea = "only the 2 most extreme gainers and losers, closest to the coins in the owner's screenshots"
+direction = "momentum"
+K = 2
+hold_h = 24
+stop_sigma = 0.0
+
+[movers.variants.REV_K2_24h]
+idea = "the most extreme movers, reversal"
+direction = "reversal"
+K = 2
+hold_h = 24
+stop_sigma = 0.0
+
+# ---------------------------------------------------------------------------------------------
+[movers.fills]
+# Direction d = +1 long, -1 short. s = slippage per side (below).
+entry = "pe = open of the 1h bar starting at T x (1 + d x s); quantity Q = 1000 / pe"
+# Time exit: at the OPEN of the 1h bar starting at T + hold_h, so the position is held over the funding settlement
+# at T + hold_h and not over the one at T. If that bar is missing (a halt or a delisting), the trade exits at the
+# CLOSE of the last existing bar in [T, T + hold_h), flagged as a gap or delisting exit.
+time_exit = "open of the bar starting at T + hold_h; if missing, close of the last existing bar before it"
+# Stop (stop_sigma > 0): level = pe x exp(-d x stop_sigma x sigma24). Checked on every existing bar from the entry
+# bar through the bar starting at T + hold_h - 1 h. A long stops when the bar's low <= level, a short when its
+# high >= level. The raw exit is the level, or the bar's open if the bar opened beyond it (a gap).
+stop = "1h high/low from the entry bar on; raw exit = level, or the open on a gap"
+exit = "px = raw exit x (1 - d x s)"
+# A trade belongs to the period of its decision date. No entry is taken whose time exit T + hold_h is after 00:00 of
+# the period's last day (the clock decides, not the data).
+
+[movers.costs]
+taker_fee = 0.0005               # per side on the fill notional, VIP0, no BNB discount (as [paper], carry, day-trade)
+# Slippage per side scales with the coin's liquidity and volatility at T (a square-root impact model with Y = 1,
+# plus a half-spread floor). For 1,000 USDT on a coin with sigma24 = 15% and V7 = 30M USDT it is about 2 + 8.7 bp.
+slippage = "s = 0.0002 + sigma24 x sqrt(1000 / V7), both sides, computed at T"
+# Funding: every settlement F in the Vision fundingRate files (calc_time rounded to the minute) with
+# T < F <= x_ref, where x_ref = T + hold_h for a time exit and the start of the exit bar for a stop or gap exit.
+# P&L = -d x rate x Q x P_F, P_F = open of the 1h bar containing F (the entry fill if that bar is missing).
+# A long pays when the rate is positive, a short receives it. The funding interval (8 h, 4 h, 1 h) is whatever
+# the files show; caps are whatever Binance applied.
+funding = "actual settlements from Vision fundingRate, sign -d x rate"
+# A trade whose hold of 8 h or more contains no settlement in the files is counted as "funding missing" (funding 0).
+# Vision has no funding files for some symbol-months while klines exist; most are after the symbol's delisting.
+sensitivity = ["slippage x 0 (fees only)", "slippage x 0.5", "slippage x 2", "taker_fee = 0.0004",
+               "rolls merged: a position closed and reopened in the same symbol and direction at the same instant pays no exit or entry cost (approximate, fee + s per side)"]
+
+[movers.limits]
+# What the model can't capture. Every item is in the report's "not tested" list.
+items = [
+  "1h bars: the order of high and low inside a bar is unknown; a stop fills at its level or the open, never worse inside the bar",
+  "slippage is a model; Vision has no order-book history",
+  "halts and delistings: a missing exit bar exits at the last close before it; the real settlement price and the inability to trade during a halt aren't modeled",
+  "funding uses the last-trade price, not the mark price; Vision funding gaps count as zero (counted)",
+  "no margin, liquidation or auto-deleveraging of the position itself: 1x notional with margin assumed sufficient, and a short on a coin that triples loses 200% of its notional",
+  "position limits, leverage brackets for new listings and Binance price-limit bands aren't modeled",
+  "one decision time (00:00 UTC) of the 24 possible",
+  "capacity: 1,000 USDT per trade only",
+  "contract metadata is today's (a coin's type doesn't change); a renamed coin can be two symbols for a few days",
+]
+
+[movers.data]
+# New download, Binance Vision monthly zips 2020-11 .. 2026-10 (November 2020 is the warm-up for the 7-day
+# eligibility window), each checked against its .CHECKSUM, read in memory, never extracted. Folders are new
+# (data/raw/movers_k1h, data/raw/movers_funding); no other study's folder is written. Listed at 16:14-16:27 UTC
+# on 28 Nov 2026 (names and sizes only):
+#   movers_k1h      futures/um/monthly/klines/<SYM>/1h          21,430 files  629.9 MB
+#   movers_funding  futures/um/monthly/fundingRate/<SYM>        20,159 files   21.1 MB
+download_files = 41589
+download_mb = 651.0
+needs_owner_yes = "over the ~300 MB line, so the download waits for the owner's yes"
+loader = "per symbol, reindexed on one hourly UTC grid; the train run loads no bar or funding after 2024-12-31 23:59:59 UTC"
+
+[movers.periods]
+# Same split as every other study here.
+train = ["2020-12-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+# The test period is scored once, for all variants together. Every scoring run is appended to
+# out/movers_test_runs.jsonl and listed in movers/report.md.
+train_use = "code checks only: universe size per day, trade counts, skipped entries, gap and delisting exits, funding coverage, the twin's net equal to minus the costs on time exits, the no-lookahead test, the funding sign. No parameter is chosen on train; any change is an amendment and a new counted variant."
+
+# ---------------------------------------------------------------------------------------------
+[movers.baseline]
+# No-skill twin at the same coins and times: a random direction with the same entry, the same exit rule (its own
+# stop at the same distance, for the stop variants) and the same costs. Its expected value over the random draw
+# (the mean of the long and the short version) is used, so no seed is needed. On time exits it is minus the costs.
+twin = "expected value of a random direction, same coin, entry, exit rule and costs"
+
+[movers.scoring]
+unit = "net return per trade in bp of the 1,000 USDT notional, after fees, slippage and funding"
+# Trades are grouped by decision day. Moving-block bootstrap over the calendar days of the period (blocks of 7
+# days, 2000 reps, seed 0); each replicate's statistic is sum(net) / trades. Many coins move on the same day, so
+# the day, not the trade, is the unit that is resampled.
+bootstrap = "moving block, 7 calendar days, 2000 reps, seed 0"
+# Eight variants, each tested once: 1 - 0.05 / 8 = 99.375% intervals (Bonferroni).
+interval = 0.99375
+rule_minus_twin = "per trade: variant net - twin expected net, same bootstrap"
+capital_usdt = "1,000 x the most positions a variant can hold at once: 10,000 (K5 24h, with or without stop), 30,000 (K5 72h), 4,000 (K2 24h)"
+max_drawdown = "largest fall of equity from its running peak within the period; equity = capital + realized net + open positions marked at each 1h close (exit fee and slippage included)"
+per_year = "sum of net per calendar year (2025, and 2026 to 31 Oct), USDT and bp per trade"
+per_month = "sum of net, trades and bp per trade per calendar month; worst month"
+# Power, per variant and period: the smallest true net edge detected 80% of the time at the 99.375% interval,
+# from the bootstrap's own spread: MDE80 = (z(1 - 0.05/16) + z(0.80)) x SE = (2.734 + 0.842) x SE.
+power = "MDE80 = 3.576 x bootstrap SE of mean net per trade"
+# Pre-data guess (no data; an assumption, not a result): if a top mover's next-day return has an sd of 1,000-2,000
+# bp per trade and same-day trades correlate at about 0.2, the test period (about 668 decision days) can detect
+# about 75-150 bp per trade for K5 24h, about 90-175 bp for K2 24h and about 125-250 bp for K5 72h. Smaller real
+# edges would end inconclusive or fail. The report gives the measured MDE.
+power_guess_bp = {K5_24h = [75, 150], K2_24h = [90, 175], K5_72h = [125, 250]}
+also_reported = ["trades, skipped entries, stop / time / gap-or-delisting exit shares, funding-missing trades",
+                 "mean gross, mean fee, mean slippage, mean funding and mean net per trade; funding total as a share of the gross total",
+                 "win rate (net > 0) against the break-even win rate |mean loss| / (mean win + |mean loss|)",
+                 "the gainers leg and the losers leg on their own", "by liquidity (V7 tercile) and by |r24| bucket (<10%, 10-20%, 20-40%, >=40%)",
+                 "the share of trades rolled into the same position the next day", "the sensitivity costs",
+                 "universe size per day (min, median, max) and the selected symbols that were later delisted"]
+
+[movers.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026 (via the main session), before any result existed: the S1-history bar
+# (CRITERIA.md section 6) at 99.375% for 8 variants, with a 30-trade floor. It becomes binding only as a CRITERIA.md
+# section, a dated amendment, after the owner's yes; this file then gets an amendment that says so.
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean net per trade > 0 and its 99.375% interval is above zero",
+  "2. Test: mean (variant - twin) per trade has its 99.375% interval above zero",
+  "3. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "4. Train: mean net per trade > 0 (point estimate)",
+  "5. Test: max drawdown < 20% of the variant's capital",
+  "6. Test: at least 30 trades",
+]
+min_test_trades = 30
+fail_if = "at least 30 test trades and test mean net per trade <= 0"
+inconclusive = "anything else: fewer than 30 test trades, or a positive test mean that misses one of 1-5"
+
+[movers.going_live]
+note = "a historical pass is a reason to propose a live paper version, nothing more; that needs its own registration, pass bar and the owner's yes"
+
+[movers.disclosure]
+seen = """The owner's two screenshots of Binance's 24 h top gainers and top losers, 28 Nov 2026 about 16:40 UTC, as
+quoted in the brief: O +79.7%, EVAA +60.6%, BTW +30.0%; WLFI -54.3%, PORTAL -45.9%; funding per interval from -0.216%
+(MMT) and about -0.19% to -0.20% (ACE, BLUR) to +0.073% (O). That day is outside both periods.
+Every other study in this project (map, day-trade D1-D4, S1 at 1m and per second, chart patterns, funding carry,
+the ETH and SOL replications) and the live S1 / S2 interims. None of them is cross-sectional or touches a coin
+outside BTC, ETH and SOL.
+Data contact before this file: the Vision bucket listing (folder names, file names and sizes) and Binance's
+exchangeInfo contract metadata, read 16:14-16:27 UTC. No price, volume or funding number of any symbol was read.
+A web search confirmed that DOTECOUSDT was a Polkadot-ecosystem index contract."""
+variant_origin = """The settings come from the brief (holding period, K, a volatility-scaled stop, a small number
+of variants, not a grid) and from the owner's question, not from data. The parameters (00:00 UTC, K 5 and 2, 24 h
+and 72 h, a 1 sigma24 stop, the 5M USDT floor, the 7-day age, the slippage formula) were fixed by this session
+without any historical mover number. General knowledge of the literature on crypto cross-sectional momentum and
+short-term reversal was not re-read for this study and set no parameter."""
+
+[amendments]
+# 1. 28 Nov 2026, about 16:40 UTC (relayed to this session at 16:40), before any file of this study was downloaded: the owner approved the download and
+#    the pass bar, with the drawdown check reported but not scored. This answered whether to start the 651
+# MB download with this pass bar (the other
+# option was to score the drawdown too). The question listed the 8 variants, the six checks at 99.375%, the 30-trade
+#    floor, the pre-data power guess, and the caveat that check 5 would likely fail even a 1%-per-trade edge.
+#    So checks 1-4 and 6 of [movers.pass_bar] decide the verdict; check 5 (test drawdown < 20% of the variant's
+#    capital) is computed and reported for every variant and doesn't count. Fail and inconclusive are unchanged.
+#    At that moment no price, volume or funding number of any coin had been read.
+#    Correction, nothing changed: the CRITERIA.md amendment committed with this file says "about 16:55 UTC"; the
+#    commit (5c559dc) was at 16:33:05 UTC. The disclosure's "16:40 UTC" for the owner's screenshots is the brief's.
+#    Open at this moment: the owner also wished to create several setups and find
+# which one holds up in the long run, with a design where train selects finalists. Which design runs is asked
+#    back; any change is a later amendment, committed before any result is seen.
+download_agreed_mb = 651.0
+download_agreed_utc = "2026-11-28T16:40Z"
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T16:40Z"
+pass_bar_owner_answer = "yes, drawdown not scored"
+pass_bar_drawdown_limit = "none"
+drawdown_reported_limit = 0.20
+# 2. 28 Nov 2026, about 16:50 UTC, while the download ran and before any downloaded file was read: the design
+#    question in amendment 1 is settled with nothing changed. The main session chose run A: the 8 variants exactly
+#    as registered in 5c559dc plus amendment 07c16b4; the grid design (24 setups, finalists picked on train) is
+#    not run, and the extra 2020-01..2020-10 files are not downloaded. Train stays code checks only.
+#    Added limit, not scored: one-sided books (gainers only, losers only) are not tested here, and scoring this
+#    study uses up the 2025-2026 test period for them.
+design = "A: the 8 registered variants"

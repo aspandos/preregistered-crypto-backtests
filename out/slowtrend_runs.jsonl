@@ -1,0 +1,4 @@
+{"utc": "2026-11-29T19:38:06Z", "step": "train", "event": "started", "git_head": "4bf5fb404f04b330cfd5b3b0f76d8ddad5458462", "note": ""}
+{"utc": "2026-11-29T19:38:45Z", "step": "train", "event": "finished", "git_head": "4bf5fb404f04b330cfd5b3b0f76d8ddad5458462", "out": "slowtrend/results_train.json", "verdicts": {"V1": "inconclusive", "V2": "fail", "V3": "fail", "V4": "fail"}, "cagr": {"V1": 0.3247, "V2": 0.4463, "V3": 0.3509, "V4": 0.2841}, "hold_cagr": 0.3007}
+{"utc": "2026-11-29T19:40:10Z", "step": "seen", "event": "started", "git_head": "22b10a760305b39ff9c3b8b94952b25179e552b9", "note": ""}
+{"utc": "2026-11-29T19:40:20Z", "step": "seen", "event": "finished", "git_head": "22b10a760305b39ff9c3b8b94952b25179e552b9", "out": "slowtrend/results_seen.json", "verdicts": {"V1": "inconclusive", "V2": "inconclusive", "V3": "fail", "V4": "fail"}, "cagr": {"V1": 0.0172, "V2": 0.0784, "V3": -0.0298, "V4": -0.1606}, "hold_cagr": -0.1615}

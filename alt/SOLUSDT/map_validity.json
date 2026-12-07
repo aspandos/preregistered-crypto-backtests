@@ -1,0 +1,472 @@
+{
+ "matching": "ln(range) bins of 0.05 x body share in 4 bins x direction",
+ "oi_data_error_bars": [],
+ "coinm_days": 455,
+ "coinm_range": [
+  "2023-06-25",
+  "2024-10-14"
+ ],
+ "coinm_side_check": {
+  "bars": 5453,
+  "long_share_in_down_bars": 0.9583463176482809,
+  "long_share_in_up_bars": 0.28536535721555056
+ },
+ "sets": {
+  "default_taker": {
+   "bars": 515232,
+   "share_bars_crossing": 0.002092261350226694,
+   "balance_log_range": 0.0001553044341931101,
+   "balance_abs_ret": -0.000201143775873964,
+   "oi_drop_bp": {
+    "effect": -12.65143492581109,
+    "control_mean": 20.341572656820738,
+    "treated_mean": 7.6901377310096475,
+    "n_treated": 1075,
+    "n_treated_matched": 1004,
+    "n_control": 117042,
+    "days": 1784,
+    "lo": -20.023495982663874,
+    "hi": -4.073252935701677
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -23.487113318864154,
+    "control_mean": 26.651975358019474,
+    "treated_mean": 3.16486203915532,
+    "n_treated": 532,
+    "n_treated_matched": 498,
+    "n_control": 53825,
+    "days": 1784,
+    "lo": -37.60369757276243,
+    "hi": -10.283551597255704
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -4.846842797277365,
+    "control_mean": 15.886094170688152,
+    "treated_mean": 11.039251373410787,
+    "n_treated": 550,
+    "n_treated_matched": 517,
+    "n_control": 75732,
+    "days": 1784,
+    "lo": -17.439689146426694,
+    "hi": 8.34994138344361
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 6.218828521445893,
+     "control_mean": 2.48266401586754,
+     "treated_mean": 8.701492537313433,
+     "n_treated": 84,
+     "n_treated_matched": 67,
+     "n_control": 5930,
+     "days": 455,
+     "lo": 3.866472454426903,
+     "hi": 7.900851559996061
+    },
+    "short": {
+     "effect": 2.567347846815745,
+     "control_mean": 0.6665702818392256,
+     "treated_mean": 3.2339181286549703,
+     "n_treated": 181,
+     "n_treated_matched": 171,
+     "n_control": 10956,
+     "days": 455,
+     "lo": 1.9163297105496657,
+     "hi": 2.8449493921312494
+    },
+    "either": {
+     "effect": 3.248327348491261,
+     "control_mean": 1.5289835758784867,
+     "treated_mean": 4.777310924369748,
+     "n_treated": 265,
+     "n_treated_matched": 238,
+     "n_control": 16424,
+     "days": 455,
+     "lo": 2.3148236437024794,
+     "hi": 3.813898674742539
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.04592803547643368,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  },
+  "default_even": {
+   "bars": 515232,
+   "share_bars_crossing": 0.0022028911247748586,
+   "balance_log_range": 0.0006637472287614293,
+   "balance_abs_ret": -0.00011197814390676007,
+   "oi_drop_bp": {
+    "effect": -14.673082873648685,
+    "control_mean": 20.061053276240134,
+    "treated_mean": 5.387970402591449,
+    "n_treated": 1132,
+    "n_treated_matched": 1066,
+    "n_control": 126607,
+    "days": 1784,
+    "lo": -21.1132068241446,
+    "hi": -5.779541178991257
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -23.27438955661846,
+    "control_mean": 27.670939159512688,
+    "treated_mean": 4.396549602894229,
+    "n_treated": 538,
+    "n_treated_matched": 507,
+    "n_control": 58090,
+    "days": 1784,
+    "lo": -38.59980870362297,
+    "hi": -8.303364067585715
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -10.35055817835527,
+    "control_mean": 15.727367462644395,
+    "treated_mean": 5.376809284289125,
+    "n_treated": 600,
+    "n_treated_matched": 569,
+    "n_control": 80987,
+    "days": 1784,
+    "lo": -22.05455134652446,
+    "hi": 3.685804993785867
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 6.257640738800183,
+     "control_mean": 2.3423592611998165,
+     "treated_mean": 8.6,
+     "n_treated": 82,
+     "n_treated_matched": 65,
+     "n_control": 5887,
+     "days": 455,
+     "lo": 3.847640173666365,
+     "hi": 8.135613134320108
+    },
+    "short": {
+     "effect": 2.5983338891495724,
+     "control_mean": 0.7151796243639409,
+     "treated_mean": 3.3135135135135134,
+     "n_treated": 195,
+     "n_treated_matched": 185,
+     "n_control": 12036,
+     "days": 455,
+     "lo": 2.0242645427195125,
+     "hi": 2.8454767271877888
+    },
+    "either": {
+     "effect": 3.2251591177606334,
+     "control_mean": 1.4708408822393668,
+     "treated_mean": 4.696,
+     "n_treated": 277,
+     "n_treated_matched": 250,
+     "n_control": 17438,
+     "days": 455,
+     "lo": 2.3548092151914113,
+     "hi": 3.820871510001665
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.042328381138519354,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  },
+  "low_lev_taker": {
+   "bars": 515232,
+   "share_bars_crossing": 0.001490590646543693,
+   "balance_log_range": -0.00023953595805849878,
+   "balance_abs_ret": -0.00023164422915885886,
+   "oi_drop_bp": {
+    "effect": -12.343697101843961,
+    "control_mean": 23.839422006529748,
+    "treated_mean": 11.495724904685787,
+    "n_treated": 764,
+    "n_treated_matched": 708,
+    "n_control": 81953,
+    "days": 1784,
+    "lo": -22.051572003265857,
+    "hi": -0.9610265302367709
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -27.03997094012959,
+    "control_mean": 29.255644264230476,
+    "treated_mean": 2.2156733241008872,
+    "n_treated": 344,
+    "n_treated_matched": 318,
+    "n_control": 30821,
+    "days": 1784,
+    "lo": -45.0646306967186,
+    "hi": -9.186177134150409
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -0.5322873003749733,
+    "control_mean": 19.594823493845375,
+    "treated_mean": 19.0625361934704,
+    "n_treated": 421,
+    "n_treated_matched": 390,
+    "n_control": 58566,
+    "days": 1784,
+    "lo": -15.558454210474272,
+    "hi": 13.552088722172524
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 6.320088400013607,
+     "control_mean": 2.9656258857006788,
+     "treated_mean": 9.285714285714286,
+     "n_treated": 43,
+     "n_treated_matched": 28,
+     "n_control": 2359,
+     "days": 455,
+     "lo": 3.440314325118654,
+     "hi": 8.179978937104211
+    },
+    "short": {
+     "effect": 2.6454620591084894,
+     "control_mean": 0.8582416445952139,
+     "treated_mean": 3.503703703703703,
+     "n_treated": 142,
+     "n_treated_matched": 135,
+     "n_control": 7462,
+     "days": 455,
+     "lo": 1.967165116988841,
+     "hi": 3.0828360233468706
+    },
+    "either": {
+     "effect": 2.8769436980070076,
+     "control_mean": 1.6199888173304158,
+     "treated_mean": 4.4969325153374236,
+     "n_treated": 185,
+     "n_treated_matched": 163,
+     "n_control": 9434,
+     "days": 455,
+     "lo": 2.0354441421551104,
+     "hi": 3.443741575887461
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.04201640336854527,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  },
+  "low_lev_even": {
+   "bars": 515232,
+   "share_bars_crossing": 0.0015177628718713123,
+   "balance_log_range": -0.0001288197622430364,
+   "balance_abs_ret": -0.00020321883013040847,
+   "oi_drop_bp": {
+    "effect": -11.455810765406628,
+    "control_mean": 23.058665643389727,
+    "treated_mean": 11.602854877983098,
+    "n_treated": 778,
+    "n_treated_matched": 723,
+    "n_control": 87144,
+    "days": 1784,
+    "lo": -21.287882765738136,
+    "hi": -0.8309490544173499
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -23.164179491683267,
+    "control_mean": 29.451399384590815,
+    "treated_mean": 6.287219892907547,
+    "n_treated": 349,
+    "n_treated_matched": 323,
+    "n_control": 29711,
+    "days": 1784,
+    "lo": -40.797306178706904,
+    "hi": -6.379683641266094
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -3.3667954498426256,
+    "control_mean": 19.262025578274226,
+    "treated_mean": 15.895230128431601,
+    "n_treated": 430,
+    "n_treated_matched": 400,
+    "n_control": 64817,
+    "days": 1784,
+    "lo": -17.89080637184561,
+    "hi": 10.290761248799136
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 6.549122349335921,
+     "control_mean": 2.7201084198948484,
+     "treated_mean": 9.26923076923077,
+     "n_treated": 41,
+     "n_treated_matched": 26,
+     "n_control": 2185,
+     "days": 455,
+     "lo": 3.7263950828509187,
+     "hi": 8.416064665599249
+    },
+    "short": {
+     "effect": 2.628387468303713,
+     "control_mean": 0.8536269201854955,
+     "treated_mean": 3.4820143884892087,
+     "n_treated": 146,
+     "n_treated_matched": 139,
+     "n_control": 8504,
+     "days": 455,
+     "lo": 1.9364796756909757,
+     "hi": 3.06725147890998
+    },
+    "either": {
+     "effect": 2.8518208151902904,
+     "control_mean": 1.542118578749104,
+     "treated_mean": 4.3939393939393945,
+     "n_treated": 187,
+     "n_treated_matched": 165,
+     "n_control": 10302,
+     "days": 455,
+     "lo": 2.0260964528251746,
+     "hi": 3.4117728349955923
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.0386310294791394,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  },
+  "high_lev_taker": {
+   "bars": 515232,
+   "share_bars_crossing": 0.005158841065772312,
+   "balance_log_range": 0.0006536072904955527,
+   "balance_abs_ret": -4.449317676209649e-05,
+   "oi_drop_bp": {
+    "effect": -9.7715897306452,
+    "control_mean": 16.07667958745378,
+    "treated_mean": 6.3050898568085785,
+    "n_treated": 2652,
+    "n_treated_matched": 2562,
+    "n_control": 211664,
+    "days": 1784,
+    "lo": -14.140418001431804,
+    "hi": -4.409004454577364
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -9.306959628129222,
+    "control_mean": 22.762116849790687,
+    "treated_mean": 13.455157221661464,
+    "n_treated": 1363,
+    "n_treated_matched": 1321,
+    "n_control": 119918,
+    "days": 1784,
+    "lo": -16.668521759895768,
+    "hi": -0.655268969118912
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -12.269759070612192,
+    "control_mean": 10.525086000580693,
+    "treated_mean": -1.7446730700314994,
+    "n_treated": 1311,
+    "n_treated_matched": 1270,
+    "n_control": 142246,
+    "days": 1784,
+    "lo": -18.392494972264437,
+    "hi": -3.5997336291128947
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 4.1686938289138515,
+     "control_mean": 1.894298297070401,
+     "treated_mean": 6.062992125984253,
+     "n_treated": 272,
+     "n_treated_matched": 254,
+     "n_control": 17899,
+     "days": 455,
+     "lo": 3.3667814680946035,
+     "hi": 5.055641200454215
+    },
+    "short": {
+     "effect": 1.9036906242140261,
+     "control_mean": 0.5416645670428044,
+     "treated_mean": 2.4453551912568305,
+     "n_treated": 382,
+     "n_treated_matched": 366,
+     "n_control": 24227,
+     "days": 455,
+     "lo": 1.5382730843094792,
+     "hi": 2.170819623975306
+    },
+    "either": {
+     "effect": 2.6650504030698876,
+     "control_mean": 1.2783152927229928,
+     "treated_mean": 3.94336569579288,
+     "n_treated": 652,
+     "n_treated_matched": 618,
+     "n_control": 38737,
+     "days": 455,
+     "lo": 2.287339560704807,
+     "hi": 3.1117125921203757
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.05221251336648303,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  },
+  "high_lev_even": {
+   "bars": 515232,
+   "share_bars_crossing": 0.005484907769703745,
+   "balance_log_range": 0.0006318108530303143,
+   "balance_abs_ret": -2.2916967104286612e-05,
+   "oi_drop_bp": {
+    "effect": -11.037499849288027,
+    "control_mean": 15.796599864224383,
+    "treated_mean": 4.759100014936356,
+    "n_treated": 2821,
+    "n_treated_matched": 2726,
+    "n_control": 212121,
+    "days": 1784,
+    "lo": -15.198752721081258,
+    "hi": -5.524328128485902
+   },
+   "oi_drop_bp_long_side": {
+    "effect": -10.12950105789344,
+    "control_mean": 22.574047567950004,
+    "treated_mean": 12.444546510056563,
+    "n_treated": 1383,
+    "n_treated_matched": 1340,
+    "n_control": 112159,
+    "days": 1784,
+    "lo": -17.98044589591076,
+    "hi": -1.4371828190721825
+   },
+   "oi_drop_bp_short_side": {
+    "effect": -12.489964388261267,
+    "control_mean": 9.48550888224172,
+    "treated_mean": -3.0044555060195464,
+    "n_treated": 1461,
+    "n_treated_matched": 1417,
+    "n_control": 148291,
+    "days": 1784,
+    "lo": -18.465475025977845,
+    "hi": -4.518984951138042
+   },
+   "coinm_liq_seconds": {
+    "long": {
+     "effect": 4.148028368642685,
+     "control_mean": 1.9544306477507578,
+     "treated_mean": 6.102459016393443,
+     "n_treated": 262,
+     "n_treated_matched": 244,
+     "n_control": 17788,
+     "days": 455,
+     "lo": 3.3298968165158325,
+     "hi": 5.087293676077655
+    },
+    "short": {
+     "effect": 1.9834929752491417,
+     "control_mean": 0.4699676452759181,
+     "treated_mean": 2.45346062052506,
+     "n_treated": 432,
+     "n_treated_matched": 419,
+     "n_control": 26287,
+     "days": 455,
+     "lo": 1.58287590956843,
+     "hi": 2.2306981064693194
+    },
+    "either": {
+     "effect": 2.6068798631989054,
+     "control_mean": 1.20249986448642,
+     "treated_mean": 3.809379727685325,
+     "n_treated": 692,
+     "n_treated_matched": 661,
+     "n_control": 40763,
+     "days": 455,
+     "lo": 2.2275001613880283,
+     "hi": 3.00320832384807
+    }
+   },
+   "spearman_cleared_mass_vs_oi_drop": 0.04824859635622012,
+   "spearman_range_vs_oi_drop_same_bars": 0.08701577464371354
+  }
+ }
+}

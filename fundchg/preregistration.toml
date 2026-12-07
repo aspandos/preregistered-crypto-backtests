@@ -1,0 +1,230 @@
+# Funding-change study (fundchg): does a sharp drop in a coin's funding rate predict a price jump?
+# Pre-registration, written 29 Nov 2026 between about 17:20 and 18:10 UTC, before any return at a signal time was
+# computed. What had been computed or seen before is listed in [disclosure]; the counts in [counts_before] come from
+# funding and volume only, and the power check from returns at random settlements.
+#
+# Why this study exists. The owner wanted (29 Nov 2026) to open and
+# close positions on funding-rate changes instead of earning funding. Asked
+# which way, they chose: funding drops, price jumps. Funding turns sharply negative as shorts pile in, then the price squeezes up, so go long. They believed it works
+# very well on tiny coins and sent screenshots of EVAAUSDT, FIGHTUSDT and ICNTUSDT pumping on 29 Nov 2026.
+#
+# The owner's prior, fixed here as a prior and not as evidence: after a sharp drop of funding to below zero, a long
+# on that coin earns more than its costs, most of all on small coins. Expected sign of every version: net > 0 and
+# net minus each twin > 0. Nothing here has been tested before; the closest earlier result (crowd X1, which also
+# went long on the most negative 24 h funding in the top 50, alongside shorts) lost on price on test.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every version is listed in fundchg/report.md and in research/ledger.toml.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-29"
+
+[user_stories]
+# Written before the design (the owner's global rule); the report is checked against them at the end.
+stories = [
+  "1. The owner opens fundchg/report.md and in the first screen sees, for the small-coin rule, how many trades it made on train and test, the net per trade after fees, slippage and funding, next to a coin flip (random direction) and a random time on the same coin, and one line saying pass, fail or inconclusive and why.",
+  "2. The owner sees the base rate they asked for: of all sharp negative-funding drops on small coins, how often the price jumped by 10%, 20% or 50% within 24 h, against how often it did after any settlement of the same coins, and how many of all such jumps had a drop before them.",
+  "3. The owner sees EVAA, FIGHT and ICNT around their 29 Nov pumps: whether funding dropped sharply before the pump and whether this rule would have entered and exited, labelled hand-picked, not evidence.",
+  "4. A reader checks that nothing was tuned: this file's commit is older than every result file, the test period is scored once and logged in out/fundchg_test_runs.jsonl, and a later session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_fundchg.py` with no network and no real data to see the no-lookahead tests pass.",
+]
+
+[disclosure]
+# What had been seen before this file was written. No return of any rule below at a signal time.
+seen = [
+  "Funding LEVELS were studied on this data: the crowd study faded the 5% and 95% extremes of the settled rate and of the 24 h and 7-day sums on BTC/ETH/SOL and on the top-50 cross-section (X1, X2), train 2020-12..2024 and test 2025-01..2026-10 scored (crowd/report.md). X1's long leg bought the most negative 24 h funding sums in the top 50; the X books lost on price on test (-23.8 and -54.1 bp a trade before costs, both legs together).",
+  "Funding CHANGES were one of volbot's 21 model inputs ('last minus the previous settled rate'), mixed with 20 others in a GBT on the 20 most volatile liquid coins, train 2020-2024, 2025-26 read as seen (volbot/report.md). Its importance or sign for this input was not looked at for this design. No study has traded on the change alone.",
+  "The all-trades analysis (research/all-trades-2026-11-29.md) read 2025-01..2026-10 in aggregate for every study: no direction signal beat a coin flip, and unhedged funding was taken back by price.",
+  "Small-coin price behaviour: the movers study (1h top gainers and losers, 2020-11..2026-10), the paper rolling S2 run R5 (it lost 126 USDT on EVAAUSDT, mostly from gaps) and the s2small study (results private under Tardis terms cl. 9.2).",
+  "The owner's screenshots, about 16:36 UTC on 29 Nov 2026 (after the test period): EVAAUSDT +138.4% in 24 h, 4 h funding interval, rate +0.11085%; FIGHTUSDT +96.1%, 4 h, +0.0365%; ICNTUSDT +32.2% (a run from about 0.08 to a 0.4749 peak over weeks), 4 h, -0.00650%. Two of the three showed positive funding at the time of the screenshot. No 29 Nov funding or price was read for this design.",
+  "Before this file (scratch script, not committed): the train signal and trade counts in [counts_before] (funding settlement times and rates, volume and close presence only) and a power check whose returns came from random settlements of the same coins, never from signal times.",
+]
+
+[data]
+# The movers panel, unchanged: Binance Vision monthly 1h klines and fundingRate files for the 676 symbols of
+# movers/universe.json (delisted coins included, so dead coins stay in), 2020-11 .. 2026-10, checksummed, read in
+# memory, never extracted. lmap.movers.data.load(last_day) drops every bar and settlement after last_day, so the
+# train run never holds a test bar. Zero-trade bars are missing (NaN). No new download.
+panel = "lmap.movers.data.load, unchanged"
+funding_interval = "per coin and over time as in the files (8 h, 4 h or 1 h); every settlement on record counts"
+
+[signal]
+# Per coin, at each of its funding settlements T (time of the settlement, minute-rounded as in the panel):
+#   rate8_T = the settled rate scaled to an 8 h interval: rate x 8 h / min(time since the previous settlement, 8 h)
+#             (lmap.crowd.signals.stats, unchanged), so 1 h and 4 h coins compare with 8 h coins;
+#   chg_T   = rate8_T - rate8 at the coin's previous settlement.
+# A sharp drop at T: chg_T is below the 5% quantile (numpy linear) of chg at the coin's settlements in
+# [T - 90 days, T), T excluded, with at least 200 of them; chg_T < 0; and rate8_T < 0 (funding is negative after
+# the drop). Only rates settled at or before T are read.
+rate8 = "lmap.crowd.signals.stats rate8"
+change = "chg_T = rate8_T - rate8_previous"
+reference = "chg at the coin's settlements in [T - 90 d, T), at least 200"
+quantile = 0.05
+also = "chg_T < 0 and rate8_T < 0"
+direction = "long only (the owner's choice: funding drops, price jumps)"
+
+[universe]
+# At the decision bar E (the first 1h bar that starts after T), from bars in [E - 168, E) only (movers rules):
+# eligible = the bar E - 1 exists, at least 150 of the 168 bars exist, not stable (every close in 0.98-1.02);
+# V7 = quote volume of those bars x 168 / bars present / 7 (USDT a day). Eligible coins are ranked by V7, highest
+# first, ties by symbol name.
+eligible = "bar E - 1 present, >= 150 of 168 bars, not stable"
+v7 = "movers V7 over [E - 168, E), USDT a day"
+S = "small: eligible, V7 rank 51 or lower (outside the top 50), V7 >= 2,000,000 USDT a day"
+T50 = "eligible, V7 rank 1-50"
+v7_floor_usdt = 2000000
+top = 50
+
+[trades]
+entry = "long 1,000 USDT notional at the open of bar E (the first 1h bar starting after T)"
+flip_exit = "at the first later settlement T' <= T + 72 h of the same coin with chg_T' >= 0 (funding stopped falling or turned up), sell at the open of the first bar starting after T'; none by then: sell at the open of bar E + 72"
+fixed_exit = "sell at the open of bar E + 24"
+max_hold_h = 72
+fixed_hold_h = 24
+# Gaps: every fill is at a bar open, so a gap fills at the open after it. A missing exit bar (no trades, a halt or a
+# delisting): sell at the last existing close inside the hold, flagged "gap" (lmap.movers.engine.trade, unchanged).
+gaps = "fills at bar opens; missing exit bar -> the last existing close in the hold, flagged"
+# Book: one position per coin; a version holds at most `slots` positions; a position is open on bars E .. X - 1.
+# Signals at the same E compete for free slots in order of the most negative scaled drop chg_T / sd(reference)
+# (sd floored at 1e-6), then symbol name; the rest are skipped and counted. A signal on a coin already held is skipped.
+book = "one per coin; slots as per version; competing signals by most negative chg / sd(reference)"
+admission = "E inside the period and E + the version's hold (72 h or 24 h) at or before the period's last bar"
+
+[costs]
+# lmap.movers.engine, unchanged. Per side: taker fee 0.05% of notional, slippage
+# s = 0.0002 + sigma24 x sqrt(1000 / V7), with sigma24 = sqrt(24/n x sum of the last 24 squared 1h log returns
+# before E) and V7 at E. Funding at every settlement in (entry, exit] at the 1h open of the settlement hour (the entry
+# price if missing): a long pays rate x quantity x price, so it RECEIVES funding when the rate is negative.
+fee = 0.0005
+slippage = "0.0002 + sigma24 x sqrt(1000 / V7) per side"
+funding = "-rate x Q x price at each settlement in (entry, exit]; negative rates pay the long"
+
+[versions]
+# Four counted versions (a family of 4). ETH_flip and SOL_flip replicate BTC_flip and are not counted.
+S_flip = "PRIMARY. Small coins (S), flip exit, 72 h max, 10 slots, capital 10,000 USDT"
+S_24h = "Small coins (S), fixed 24 h hold, 10 slots, capital 10,000 USDT"
+T50_flip = "Contrast: top 50 by V7 (T50), flip exit, 72 h max, 10 slots, capital 10,000 USDT"
+BTC_flip = "Contrast: BTCUSDT only (when eligible), flip exit, 72 h max, 1 slot, capital 1,000 USDT"
+replications = "ETH_flip and SOL_flip: BTC_flip's rule on ETHUSDT and SOLUSDT, reported, not counted"
+
+[twins]
+direction = "the mean of a long and a short with the same entry bar, exit bar, sizing and costs (a coin flip that pays the same costs)"
+timing = "the same coin, the same hold, entered after 20 random settlements (with replacement, seed 0 per version, drawn in trade order) of that coin inside the same period at which the coin was in the version's universe; the twin is the mean net of the 20"
+
+[periods]
+train = ["2020-11-01", "2024-12-31"]     # first signals once 200 reference changes exist (about Jan 2021)
+test = ["2025-01-01", "2026-10-31"]
+# Train is for code checks and the counts shown to the owner. The test period is scored ONCE, for all versions and
+# replications together, after the owner has seen the train counts and said yes (the parent session's brief), whatever
+# the train result. Every test scoring is logged in out/fundchg_test_runs.jsonl; a rerun needs a reason there.
+test_rule = "scored once after the owner's yes on the train counts; logged in out/fundchg_test_runs.jsonl"
+test_status = "scored, with the disclosure above (funding levels and one GBT input were studied on it; changes as a trading rule were not)"
+
+[scoring]
+unit = "net per trade after fees, slippage and funding, in bp of notional"
+bootstrap = "moving blocks of 7 calendar days over the days of entry (sum of net / number of trades), 10,000 reps, seed 0"
+# A family of 4: 1 - 0.05 / 4 = 98.75% two-sided intervals (Bonferroni).
+interval = 0.9875
+mde = "MDE80 = (z(1 - 0.0125/2) + z(0.80)) x bootstrap SE = 3.34 x SE, next to every interval"
+drawdown = "equity = capital + realized + open positions marked at each 1h close (lmap.movers.score.equity_drawdown)"
+also_reported = [
+  "gross before costs, fees, slippage and funding per trade; win rate and break-even win rate",
+  "per year and per month; exit reasons (flip, max hold, gap); hold lengths",
+  "by V7 tercile, by funding interval (1 h, 4 h, 8 h) and by the size of the drop",
+  "the top 5 coins' and top 10 trades' share of the net",
+  "the ledger total next to every result",
+]
+sensitivity = [
+  "slippage x 2 (the stricter cost model) and x 0",
+  "entry at the open of the bar that starts at T (assumes the rate is known at T; optimistic)",
+  "V7 floor 1M and 5M USDT a day (S versions)",
+  "no slot cap (every signal in the universe, one per coin)",
+  "bootstrap blocks of 1, 3 and 30 days",
+]
+sensitivity_use = "reported, never scored"
+
+[base_rate]
+# Descriptive, the owner's own question, not scored: how often a sharp negative-funding drop is followed by a jump,
+# against how often it isn't. Over every signal in the S universe (before slots) and, as the base, every settlement
+# of the same coins while in S. A jump uses the bar highs, which no order can be sure to sell at, so it measures how
+# often a move happened, not what a rule earns.
+table = [
+  "share with a high within bars E .. E + 23 at least +10%, +20%, +50% above the open of E",
+  "share with a low within the same bars at least -10% and -20% below the open of E",
+  "share with the open of E + 24 above the open of E; the median of open(E + 24) / open(E) - 1",
+  "recall: of all S-universe settlements followed by a +20% high within 24 h, the share that were signals",
+]
+periods = "train, and test once with the scoring"
+
+[owner_examples]
+# Descriptive, after this file's commit: EVAAUSDT, FIGHTUSDT and ICNTUSDT around their 29 Nov 2026 pumps. For each:
+# the settled funding and the 1h price path over the days before and during the pump, whether the signal fired
+# before the pump, and where this rule would have entered and exited. Labelled "hand-picked by the owner, not
+# evidence". Data: whatever public data is already on disk for those dates; anything that needs a download is asked
+# of the owner first with its size.
+label = "hand-picked by the owner, not evidence"
+
+[pass_bar]
+# The crowd study's seven checks (CRITERIA.md section 12), per counted version, intervals 98.75%.
+checks = [
+  "1. On test, the mean net per trade is above zero, and so is its interval.",
+  "2. The version minus its random-direction twin (same exits) has an interval above zero.",
+  "3. The version minus its random-timing twin has an interval above zero.",
+  "4. Net is positive in 2025 and in Jan-Oct 2026, each on its own.",
+  "5. The train mean net per trade is above zero.",
+  "6. The test max drawdown stays under 20% of the version's capital.",
+  "7. At least 30 test trades.",
+]
+fail = "at least 30 test trades and a test mean net per trade at or below zero"
+inconclusive = "anything else"
+after_pass = "a pass would mean proposing a new registration to the owner, never starting one; backtests don't count toward the stop rule"
+
+[forward]
+# The stop rule is reached (CRITERIA.md section 2, 29 Nov 2026 15:38 UTC), so any forward run of these rules is an
+# unscored demo unless the owner explicitly amends the rule. The owner is asked after the train results. Nothing here
+# starts a process, touches the VPS, the chart, the scheduled tasks or the stopped trackers.
+rule = "no forward run without the owner's explicit yes, recorded as an amendment with their words"
+
+[challenge]
+# Every pass goes through these, in this order, before anyone calls it an edge.
+steps = [
+  "1. The identical version (same commit and rule) on fresh data after its registration, registered with --confirms; only a pass there counts as an edge.",
+  "2. A blind second read of the code for lookahead and bugs by a Claude session that hasn't seen the results, plus local-review if the GPU is free.",
+  "3. The robustness reads in [scoring] sensitivity, each year, each V7 tercile, each funding interval, and the top-5 coins' share of the net.",
+  "4. No change after a pass: any tweak is a new version, appended to research/ledger.toml.",
+]
+
+[counts_before]
+# Train, from the scratch count (funding and volume only, the rules above): sharp drops on all coins 26,558.
+S_mean_coins_per_day = { y2021 = 60.5, y2022 = 85.6, y2023 = 131.9, y2024 = 219.6 }
+S_distinct_coins_per_year = { y2021 = 119, y2022 = 135, y2023 = 219, y2024 = 345 }
+S_flip = "18,569 signals in S; 12,807 trades after one-per-coin (981 skipped) and 10 slots (4,781 skipped at 643 settlements); 312 coins; median hold 8 h (the flip exit almost always fires at the next settlement)"
+S_24h = "7,503 trades (1,633 same-coin and 9,433 slot skips); 297 coins"
+T50_flip = "7,820 signals; 6,562 trades; 244 coins; median hold 8 h"
+BTC_flip = "90 signals; 87 trades (4 in 2021, 39 in 2022, 24 in 2023, 20 in 2024)"
+# Power: each trade's entry moved to a random settlement of the same coin in the same universe (returns at random
+# times only), same holds and entry days; SE from the 7-day block bootstrap at 98.75%, averaged over 3 seeds.
+power_mde80_bp = { S_flip = 10.3, S_24h = 21.6, T50_flip = 19.4, BTC_flip = 62.8 }
+power_note = "the test period has about half train's days and more small coins, so its MDE is likely 10-20 bp for S_flip; BTC_flip can only find a very large effect"
+
+[tests]
+# Synthetic, no network, no real data (tests/test_fundchg.py).
+list = [
+  "the signal at T doesn't change when any rate settled after T changes; rate8 scales 1 h and 4 h rates to 8 h",
+  "a planted sharp drop to below zero fires; the same drop ending above zero, or with fewer than 200 reference changes, doesn't",
+  "the universe at E doesn't change when any bar at or after E changes; the V7 rank and the 2M floor split S from T50",
+  "entry at the open of the first bar starting after T; the flip exit at the open of the bar after the first later settlement with chg >= 0; 72 h max; the fixed 24 h hold",
+  "a negative rate pays the long; the settlement at the exit settlement T' is paid to the position",
+  "a missing exit bar exits at the last existing close; one position per coin; the slot cap and its order",
+  "the direction twin equals minus the round-trip costs plus funding terms on a flat price",
+  "on a random walk with no planted effect the mean net is about minus the costs; a planted jump after drops is found",
+]
+
+[ledger]
+# The test scoring adds 4 backtest entries (one per counted version) and 2 replication entries; the train run adds
+# nothing on its own (it is the counts check, not a screen).
+
+[amendments]
+[amendments.a1]
+utc = "2026-11-29 17:14"
+change = "Correction of the header's time window only. The file was written between about 16:58 and 17:11 UTC (commit 233a654 at 17:11:53 UTC), not 17:20-18:10 UTC. No rule changes. No return at a signal time had been computed when this was written."

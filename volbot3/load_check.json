@@ -1,0 +1,195 @@
+{
+ "utc": "2026-12-02T12:12:55Z",
+ "last_day": "2024-12-31",
+ "first_day": "2023-01-01",
+ "sample_per_dataset": 300,
+ "seed": 0,
+ "datasets": {
+  "metrics": {
+   "coins": 386,
+   "files": 224067,
+   "files_by_year": {
+    "2020": 122,
+    "2021": 4406,
+    "2022": 50590,
+    "2023": 67383,
+    "2024": 101566
+   },
+   "coins_by_year": {
+    "2020": 1,
+    "2021": 134,
+    "2022": 157,
+    "2023": 251,
+    "2024": 378
+   },
+   "first_date": "2020-09-01",
+   "median_coin_first_date": "2023-05-10",
+   "gaps_inside_coin_span": 8984,
+   "coins_with_gaps": 71,
+   "vision_listed_not_on_disk": {
+    "files": 0,
+    "coins": 0,
+    "listing_found": true
+   },
+   "sampled_files": 300,
+   "bad_files": [],
+   "columns": {
+    "create_time, symbol, sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio": 300
+   },
+   "header_share": 1.0,
+   "stamp_formats": {
+    "text %Y-%m-%d %H:%M:%S (100.0% parse)": 300
+   },
+   "rows": 104086,
+   "unparsed_stamps": 0,
+   "on_5min_grid_share": 1.0,
+   "stamps_outside_file_day": 0,
+   "spacing_most_common": {
+    "300 s": 85350,
+    "600 s": 9,
+    "900 s": 3,
+    "3600 s": 1,
+    "5700 s": 1
+   },
+   "used_columns_present": true
+  },
+  "premium": {
+   "coins": 387,
+   "files": 9391,
+   "files_by_year": {
+    "2020": 505,
+    "2021": 1379,
+    "2022": 1730,
+    "2023": 2297,
+    "2024": 3480
+   },
+   "coins_by_year": {
+    "2020": 80,
+    "2021": 134,
+    "2022": 158,
+    "2023": 244,
+    "2024": 367
+   },
+   "first_date": "2020-01",
+   "median_coin_first_date": "2023-05",
+   "gaps_inside_coin_span": 8,
+   "coins_with_gaps": 2,
+   "vision_listed_not_on_disk": {
+    "files": 0,
+    "coins": 0,
+    "listing_found": true
+   },
+   "sampled_files": 300,
+   "bad_files": [],
+   "open_time_units": {
+    "epoch ms": 300
+   },
+   "rows": 210589,
+   "unparsed_stamps": 0,
+   "on_hour_grid_share": 1.0,
+   "stamps_outside_file_month": 0,
+   "spacing_most_common": {
+    "3600 s": 210266,
+    "90000 s": 9,
+    "7200 s": 8
+   }
+  },
+  "book": {
+   "coins": 370,
+   "files": 166335,
+   "files_by_year": {
+    "2023": 66622,
+    "2024": 99713
+   },
+   "coins_by_year": {
+    "2023": 239,
+    "2024": 367
+   },
+   "first_date": "2023-01-01",
+   "median_coin_first_date": "2023-07-28",
+   "gaps_inside_coin_span": 555,
+   "coins_with_gaps": 219,
+   "vision_listed_not_on_disk": {
+    "files": 0,
+    "coins": 0,
+    "listing_found": true
+   },
+   "sampled_files": 300,
+   "bad_files": [],
+   "columns": {
+    "timestamp, percentage, depth, notional": 300
+   },
+   "header_share": 1.0,
+   "stamp_formats": {
+    "text %Y-%m-%d %H:%M:%S (100.0% parse)": 300
+   },
+   "rows": 8450830,
+   "unparsed_rows": 0,
+   "stamps_outside_file_day": 0,
+   "spacing_most_common": {
+    "28 s": 110149,
+    "32 s": 95066,
+    "29 s": 82433,
+    "30 s": 69297,
+    "31 s": 65196
+   },
+   "level_sets": {
+    "-5, -4, -3, -2, -1, 1, 2, 3, 4, 5": 300
+   },
+   "levels": [
+    -5.0,
+    -4.0,
+    -3.0,
+    -2.0,
+    -1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "levels_ok": true,
+   "required_levels_in_every_file": true,
+   "side_snapshots": 1690166,
+   "side_snapshots_where_notional_falls": 0,
+   "side_snapshots_where_depth_falls": 0,
+   "notional_fall_share": 0.0,
+   "mode": "cumulative",
+   "snapshots_per_window": {
+    "median": 58.0,
+    "share_at_least_30": 0.9797222222222223,
+    "windows": 14400
+   },
+   "frozen_sides_a2": {
+    "snapshots": 845083,
+    "ask": 167,
+    "bid": 1,
+    "files_with_any": 6,
+    "files": [
+     "SNTUSDT-bookDepth-2023-11-02.zip: asks 1, bids 1 of 1380",
+     "MBLUSDT-bookDepth-2024-03-03.zip: asks 35, bids 0 of 2878",
+     "TROYUSDT-bookDepth-2024-11-04.zip: asks 1, bids 0 of 2880",
+     "LITUSDT-bookDepth-2024-02-26.zip: asks 112, bids 0 of 2867",
+     "WAXPUSDT-bookDepth-2024-03-13.zip: asks 8, bids 0 of 2848",
+     "ALICEUSDT-bookDepth-2024-03-09.zip: asks 10, bids 0 of 2880"
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "2023": {
+   "volbot_rows": 216779,
+   "covered": 213000,
+   "share": 0.9825674996194281,
+   "share_without_book_part": 0.9989205596483054
+  },
+  "2024": {
+   "volbot_rows": 234422,
+   "covered": 233950,
+   "share": 0.9979865370997603,
+   "share_without_book_part": 1.0
+  }
+ },
+ "seconds": 851,
+ "verdict": "ok: bookDepth notional is cumulative"
+}

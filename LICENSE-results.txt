@@ -1,0 +1,23 @@
+Licence of the reports, charts and result files
+
+Data: Binance Vision, CC BY-NC-SA 4.0
+
+The code in this repository (src/, tests/ and the other .py files) is under the
+MIT License, see LICENSE.
+
+Everything else that shows or holds results (the reports, the charts, the rule
+files, the ledger, the run logs and the result files) is derived from data
+published by Binance Vision (https://data.binance.vision). It is licensed under
+the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License (CC BY-NC-SA 4.0).
+
+Copyright (c) 2026 Aspandiyar Kurman
+
+Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+If you reuse this material: credit Aspandiyar Kurman and Binance Vision, link
+the licence, say what you changed, use it for non-commercial purposes only, and
+share your version under the same licence.
+
+The raw data files are not included and may not be redistributed from here.

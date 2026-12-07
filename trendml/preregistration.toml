@@ -1,0 +1,304 @@
+# Daily trend + ML backtest: a weekly-rebalanced trend book on Binance USD-M USDT perpetuals, with a gradient-boosted
+# model that counts only if it beats a simple trend rule on 2024.
+# Pre-registration, written 28 Nov 2026 between about 22:56 and 23:30 UTC, before any code of this study existed
+# and before any trend, feature, model or book number was computed on real data. What had been seen is listed in
+# [trendml.disclosure].
+#
+# Why this study exists: every minute-scale idea in this project failed on fees (S1 in 7 forms, the day-trade
+# rules, chart patterns), and so did the daily top-movers rules. The owner asked for a trained model and
+# chose a daily trend + ML design: many coins, held days to weeks so fees matter little, a simple
+# time-series trend rule as the baseline, and an ML model that counts only if it beats that baseline on 2024. They
+# were told that profit can't be promised, that it stays paper only, and that a weekly bot can't prove itself on
+# live paper by 27 Jan 2027, so the held-out backtest is the main evidence.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in the report (trendml/report.md).
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28"
+
+[trendml.user_stories]
+# Written before the design, per the owner's global rule; the report is checked against them at the end.
+stories = [
+  "1. The owner opens trendml/report.md and, in the first screen, sees for each of the 4 variants the net per week after fees, slippage and funding (bp of capital and % a year), next to the trend baseline and the two no-skill twins, with a pass / fail / inconclusive verdict and the worst drawdown.",
+  "2. The owner asks 'would this bot have made money, and how much could it lose?' and finds, per variant and per year, net, Sharpe, worst drawdown and worst month, and the same numbers for simply holding the same coins (buy-and-hold book).",
+  "3. A reader checks that nothing was tuned on 2025-26: this file's commit is older than every result file; the ML settings were chosen on 2024 by the rule written here; out/trendml_test_runs.jsonl shows exactly one finished test scoring; the report lists every variant and every run.",
+  "4. A later Claude session runs `.venv\\Scripts\\python.exe -I -X utf8 -m pytest -q tests/test_trendml.py` with no network and no real data, and the synthetic tests show no lookahead, the right cost and funding signs, correct twins, a planted trend that the baseline finds, and a GBT that recovers a planted signal.",
+]
+
+[trendml]
+venue = "Binance USD-M USDT-margined perpetuals, taker (market) fills"
+capital_usdt = 10000             # fixed book capital; no compounding; weekly returns are in bp of this capital
+timezone = "UTC for every clock time below"
+decision_time = "Monday 00:00 UTC, once a week, from data that closed at or before it"
+fill_time = "the open of the 1h bar starting Monday 01:00 UTC (one hour after the decision)"
+# Why weekly: holding for a week makes fees a few bp a week instead of 10+ bp a trade; Monday 00:00 is the usual
+# crypto week boundary. The other six weekdays are run as a reported sensitivity (rebalance timing luck).
+
+[trendml.data]
+# Already on disk; no download. The movers download (CRITERIA.md section 9): Binance Vision monthly 1h klines and
+# fundingRate files for the 676 symbols of movers/universe.json, 2020-11 .. 2026-10, each zip checked against its
+# .CHECKSUM, read in memory, never extracted. Survivorship-free: the 161 delisted symbols are included. TradFi,
+# index, stablecoin and tokenized-gold contracts were excluded when movers/universe.json was frozen.
+loader = "lmap.movers.data.load(last_day), imported unchanged; a run never loads a bar or funding after its period's last day"
+symbols_file = "movers/universe.json"
+grid_start = "2020-11-01"
+# Daily series, built here from the 1h bars:
+daily_close = "c(t) at a day boundary t (00:00 UTC) = close of the last existing 1h bar in [t - 24 h, t); missing if no bar"
+daily_quote_volume = "q(day) = sum of quote volume over the existing 1h bars of that UTC day; 0 if no bar"
+daily_log_return = "ln(c(t) / c(t - 1 day)) where both exist"
+sigma = "sigma_d(t) = sqrt(mean of squared daily log returns over the 28 days before t), needs at least 20; sigma_ann = sigma_d x sqrt(365)"
+# A bar "exists" if its row is in the Vision file and its trade count is above zero (the movers loader's rule).
+
+[trendml.periods]
+# The brief's split. The 1h grid starts 2020-11-01, and eligibility needs 91 days of daily closes, so the first
+# decision is Monday 1 Feb 2021; December 2020 and January 2021 are warm-up only.
+train = ["2020-12-01", "2023-12-31"]
+first_decision = "2021-02-01"
+validation = ["2024-01-01", "2024-12-31"]
+test = ["2025-01-01", "2026-10-31"]
+# A week belongs to the period of its decision Monday. A week is taken only if its exit fill (the next Monday
+# 01:00) is at or before 23:00 of the period's last day, so no period reads a bar of the next one.
+week_rule = "decision Monday m with m + 7 days + 1 h <= last day 23:00 UTC"
+weeks_expected = {train = "about 151 (2021-02-01 .. 2023-12-18)", validation = "about 52 (2024-01-01 .. 2024-12-23)", test = "94 (2025-01-06 .. 2026-10-19)"}
+train_use = "fitting the ML model (walk-forward inside train) and code checks; the baseline has no fitted parameter"
+validation_use = "choosing the ML settings from the grid by the rule in [trendml.ml.selection], and the ML gate (ML must beat the baseline here to count)"
+test_use = "scored once, for all variants together, after the owner's yes to the pass bar; every scoring run is appended to out/trendml_test_runs.jsonl and listed in trendml/report.md"
+
+[trendml.universe]
+# Eligibility at decision time t, all must hold, using only bars that closed before t:
+rules = [
+  "1. the symbol is in movers/universe.json (and has files on disk)",
+  "2. c(t), c(t - 7 d), c(t - 28 d) and c(t - 84 d) exist, and at least 80 of the 91 daily closes c(t - 90 d) .. c(t) exist",
+  "3. sigma_d(t) is defined (at least 20 daily returns in the last 28 days)",
+  "4. not stable by price: not every existing daily close of the last 28 days lies within 0.98 .. 1.02",
+  "5. liquidity: the median of the last 28 daily quote volumes (a missing day counts as 0) is at least 10,000,000 USDT",
+]
+# The tradeable universe U(t) is the top 50 eligible symbols by that 28-day median quote volume (ties by symbol
+# name). A fixed count keeps the book comparable from 2021 (about 130 perps listed) to 2026 (500+). Top 20 and top
+# 100 are run as a reported sensitivity for the baseline.
+top_n = 50
+min_median_quote_volume_usdt = 10000000
+min_days_of_91 = 80
+stable_band = [0.98, 1.02]
+# A symbol in U(t) whose fill bar (Monday 01:00) is missing gets no position that week; it is counted, not replaced.
+
+# ---------------------------------------------------------------------------------------------
+# Variants: 4 = 2 models x 2 direction modes. Every parameter is fixed here; only the ML grid is chosen, on 2024.
+
+[trendml.direction_modes]
+# Decided: both, each scored as its own variant.
+# - Long/short (LS) is the standard time-series momentum book (Moskowitz, Ooi and Pedersen 2012): it can earn in
+#   falling markets, and its net says more about timing than about the crypto market's drift. Shorts usually
+#   receive funding in this market.
+# - Long/flat (LF) is how most crypto trend books are run: shorting altcoins risks squeezes and pumps (the movers
+#   study lost on shorting pumped coins), and flat costs nothing. Its net carries part of the market's drift, which
+#   the random-time twin (check 3) removes.
+# Why both and not one: the analyst's general knowledge of 2025-26 crypto prices (see disclosure) could steer a
+# choice between them; scoring both removes that choice. The cost is power: 4 variants instead of 2 lowers the
+# detectable Sharpe from about 2.29 to 2.48 (see [trendml.power]).
+LS = "signal in [-1, 1]"
+LF = "signal in [0, 1]; a negative view is flat"
+
+[trendml.variants.TREND_LS]
+model = "baseline"
+mode = "LS"
+[trendml.variants.TREND_LF]
+model = "baseline"
+mode = "LF"
+[trendml.variants.ML_LS]
+model = "gbt"
+mode = "LS"
+[trendml.variants.ML_LF]
+model = "gbt"
+mode = "LF"
+
+[trendml.baseline]
+# Volatility-scaled time-series trend, an equal-weight ensemble of three pre-declared lookbacks (1, 4 and 12 weeks).
+lookbacks_days = [7, 28, 84]
+vote = "x_L = ln(c(t) / c(t - L))"
+signal_LS = "mean over L of sign(x_L): -1, -1/3, 1/3 or 1"
+signal_LF = "mean over L of 1[x_L > 0]: 0, 1/3, 2/3 or 1 (three long/flat sub-books, averaged); LS = 2 x LF - 1"
+# The single-lookback books (7, 28 and 84 days alone) are reported, not scored.
+
+[trendml.sizing]
+# Same for every variant: equal risk per coin, never more than 1/50 of capital per coin, so gross exposure <= 1x.
+target_notional = "n_i = (10,000 / 50) x s_i x min(1, 0.50 / sigma_ann_i), signed; s_i the variant's signal"
+sigma_target_ann = 0.50
+max_gross = "<= 10,000 USDT (1x capital); margin is assumed sufficient, no liquidation of the book is modelled"
+# Each week the book trades from last week's quantities (drifted with price) to the new targets at the fill:
+# traded notional = |n_new - n_old x (1 + last week's price return)|. Quantities are held constant inside the week.
+
+[trendml.ml]
+# Gradient-boosted regression trees. scikit-learn is not in .venv (only numpy and pandas), and installing anything
+# needs the owner's yes, so the model is a small histogram GBT written in numpy for this study
+# (src/lmap/trendml/gbt.py), tested on synthetic data before any real fit.
+library = "numpy histogram GBT, src/lmap/trendml/gbt.py"
+loss = "squared error"
+fixed = {learning_rate = 0.05, subsample = 0.5, min_leaf = 500, n_bins = 32, seed = 0}
+# Rows are subsampled without replacement each tree (seed 0). Bin edges are the fit sample's quantiles; a missing
+# feature value has a bin of its own, always sent right of a split.
+grid = [{max_depth = 2, n_trees = 100}, {max_depth = 2, n_trees = 300},
+        {max_depth = 3, n_trees = 100}, {max_depth = 3, n_trees = 300}]
+# Features at day boundary t for coin i in U(t), all from data before t (15):
+features = [
+  "z_L = ln(c(t) / c(t - L)) / (sigma_d x sqrt(L)), L = 1, 7, 14, 28, 84 days (5 features)",
+  "dd84 = ln(c(t) / max of the daily closes over [t - 84 d, t])",
+  "vol_ratio = sigma over the last 7 daily returns (at least 5) / sigma_d",
+  "log_sigma = ln(sigma_ann)",
+  "fund7 = sum of funding rates settled in (t - 7 d, t]; fund1 = the same over (t - 1 d, t] (2 features)",
+  "vol_surge = ln(mean daily quote volume over 7 days / over 28 days)",
+  "log_liq = ln(28-day median daily quote volume)",
+  "rel28 = z_28 - median of z_28 over U(t)",
+  "mkt28 = median of z_28 over U(t); mkt7 = median of z_7 over U(t) (2 features)",
+]
+# Target: next-week vol-scaled return of a long, after funding (the same unit return the book earns):
+target = "y = g / (sigma_d x sqrt(7)), g = (P1 / P0 - 1) - sum of funding rate x P_F / P0, winsorized at +-5"
+# P0, P1, P_F and the gap exit are defined in [trendml.fills]. Samples: every day boundary t (not only Mondays)
+# with the coin in U(t); daily samples overlap, which is why fits are purged.
+purge = "a sample at t enters a fit with cutoff X only if t + 8 days <= X (its target window has ended)"
+signal_LS = "s = clip(pred / sd_fit, -1, 1); sd_fit = standard deviation of the model's own predictions on its fit sample"
+signal_LF = "s = clip(pred / sd_fit, 0, 1)"
+
+[trendml.ml.walk_forward]
+# Expanding window, refit once a year at 1 Jan, from the first sample day (2021-02-01).
+train_oos = "fit with cutoff 2022-01-01 predicts 2022; cutoff 2023-01-01 predicts 2023. 2021 is burn-in: the ML books in train run 2022-01-03 .. 2023-12-18"
+validation = "fit with cutoff 2024-01-01 predicts 2024, for each of the 4 grid settings"
+test = "the chosen setting, fit with cutoff 2025-01-01 predicts 2025, and with cutoff 2026-01-01 predicts 2026 (the 2026 fit uses 2025 data, as a live bot refitting each January would)"
+
+[trendml.ml.selection]
+# On validation only, before the test is scored:
+rule = "the grid setting with the highest pooled Pearson correlation between prediction and target over all 2024 daily samples in U(t); ties to the smaller model (depth, then trees)"
+gate = "ML_LS counts only if its 2024 mean weekly net beats TREND_LS's; ML_LF only if it beats TREND_LF's (point estimates). A variant that fails the gate is 'not counted': its test numbers are reported, without a verdict"
+
+[trendml.fills]
+# Direction of a position = sign of n_i. Week k runs from fill f_k (Monday 01:00) to fill f_(k+1).
+entry = "P0 = open of the 1h bar starting at f_k; no bar: no position this week (counted)"
+exit = "P1 = open of the 1h bar starting at f_(k+1); if that bar is missing (a halt or a delisting), the position exits at the close of the last existing bar in [f_k, f_(k+1)), flagged as a gap exit, and the coin carries no quantity into the next week"
+# Delisting rule: the gap exit above. Binance settles delisted contracts at its own price, which Vision doesn't
+# carry; the last traded close stands in for it. A coin that leaves U(t) is closed at the next fill.
+funding = "every settlement F in the Vision fundingRate files (minute-rounded) with f_k < F <= exit time (f_(k+1), or the end of the last existing bar for a gap exit); P&L = -Q x rate x P_F, P_F = open of the 1h bar containing F, or the last close before F if that bar is missing"
+# A long pays a positive rate, a short receives it. A position held a full week with no settlement in the files is
+# counted as "funding missing" (funding 0).
+end_of_period = "each period starts flat at its first Monday and is closed at its last exit fill, with the exit cost"
+
+[trendml.costs]
+taker_fee = 0.0005               # per side on traded notional, VIP0, no BNB discount (as every study here)
+slippage = 0.0001                # per side on traded notional; a 200 USDT order on a top-50 perp
+per_side_total = 0.0006
+# Costs are paid on traded notional only (rebalance differences), not on the whole book.
+sensitivity = ["costs x 0 (gross)", "costs x 2 (12 bp per side)", "funding left out"]
+
+[trendml.controls]
+# Both twins hold the same coins with the same sizes and pay the rule's own costs, so rule - twin removes costs.
+random_direction = "the expected value of a random direction for every position: LS a random sign, LF long or flat with probability 1/2. With the rule's costs, LS twin = minus the costs and LF twin = half the long P&L minus the costs; rule - twin is the rule's gross after funding (LS) or half of it (LF), so check 2 is implied by check 1 and is kept for consistency with the other studies"
+random_time = "the same signed position in the same coin at a random week of the same period: n_i x the coin's mean unit return g over the period's weeks in which it was in U(t). It removes each coin's drift (a long/flat book in a rising market, or a short book on coins that fell all period); rule - twin is the timing"
+buy_and_hold = "reported only: the always-long book on U(t) with the same sizing (s = 1), same costs and funding"
+
+[trendml.scoring]
+unit = "net weekly return of the book in bp of the 10,000 USDT capital, after fees, slippage and funding"
+bootstrap = "moving blocks of 4 weeks over the period's weeks, 2000 reps, seed 0; statistic = mean weekly net"
+n_tests = 4
+interval = 0.9875                # 1 - 0.05 / 4 (Bonferroni over the 4 variants, fixed even if a gate drops one)
+max_drawdown = "largest fall of equity from its running peak; equity = capital + realized weekly net + open positions marked at each 1h close (exit cost not included)"
+also_reported = [
+  "weeks, weeks with a position, mean gross / costs / funding per week, turnover per week, mean gross exposure, long share",
+  "annualized net (mean x 52), annualized Sharpe (mean / sd x sqrt(52)), win rate of weeks",
+  "per year (2025, 2026 to 31 Oct) and per month; worst month; months positive",
+  "gap exits, funding-missing position-weeks, symbols traded, universe size per week (min, median, max)",
+  "the buy-and-hold book; the single-lookback baseline books; the six other rebalance weekdays; universe top 20 and top 100 (baseline); the cost sensitivities",
+  "ML: per grid setting the walk-forward train correlation, the 2024 correlation and books; feature importances (split gain) of the chosen fit",
+  "the baseline over the whole span 2021-02-01 .. 2026-10-19, as a longer look: it has no fitted parameter, but 2021-24 was not held out from general market knowledge, so it decides nothing",
+]
+
+[trendml.power]
+# Pre-data (an assumption, not a result). With about iid weekly returns, the smallest annualized Sharpe that the
+# test detects 80% of the time at the 98.75% interval is (z(1 - 0.0125/2) + z(0.80)) x sqrt(52 / 94)
+# = (2.498 + 0.842) x 0.744 = about 2.48, whatever the book's volatility. Probability that check 1 alone passes,
+# for a true Sharpe of 0.5 / 1.0 / 1.5 / 2.0: about 3% / 12% / 31% / 58%. Check 3 (the timing part) has less.
+# Published crypto trend books report Sharpe ratios of roughly 1 to 1.5 before costs, so even a real edge of that
+# size would most likely end inconclusive. Positive weekly autocorrelation (trend regimes) widens the 4-week-block
+# interval further. The report gives the measured MDE80 = 3.339 x the bootstrap SE of mean weekly net.
+mde80_sharpe_guess = 2.48
+pass_probability_check1_guess = {sharpe_0_5 = 0.03, sharpe_1_0 = 0.12, sharpe_1_5 = 0.31, sharpe_2_0 = 0.58}
+mde_factor = 3.339
+
+[trendml.pass_bar]
+# PROPOSED to the owner on 28 Nov 2026 (via the main session), before any result existed. Binding only as a dated
+# CRITERIA.md amendment after the owner's yes; this file then gets an amendment that says so.
+status = "proposed"
+pass_if_all = [
+  "1. Test: mean weekly net > 0 and its 98.75% interval is above zero",
+  "2. Test: mean (rule - random-direction twin) has its 98.75% interval above zero",
+  "3. Test: mean (rule - random-time twin) has its 98.75% interval above zero",
+  "4. Test: net is positive in 2025 and in Jan-Oct 2026, each on its own",
+  "5. Development: mean weekly net > 0 in train (baseline 2021-02 .. 2023-12; ML its walk-forward 2022-23) and in validation 2024, each on its own (point estimates)",
+  "6. ML only: the 2024 gate passed, and the test mean weekly net is above the same-mode baseline's (point estimate)",
+  "7. Test: at least 30 weeks with a position open",
+]
+drawdown = "reported against 20% of capital (2,000 USDT), not scored (the owner's choice for the movers study); the owner may choose to score it"
+drawdown_reported_limit = 0.20
+min_test_weeks_with_position = 30
+fail_if = "at least 30 test weeks with a position and test mean weekly net <= 0"
+inconclusive = "anything else: fewer than 30 such weeks, or a positive test mean that misses one of checks 1-6"
+not_counted = "an ML variant that fails the 2024 gate: no verdict; its test numbers are reported"
+
+[trendml.going_live]
+note = "a historical pass is a reason to propose a live paper version, nothing more: a separate module (never src/lmap/paper.py), a decision on where it runs, its own pre-registered forward bar and the owner's yes. It would use one of the 2 remaining stop-rule slots. Nothing live starts from this study."
+
+[trendml.limits]
+items = [
+  "1h bars and one fill an hour after the decision; slippage is a flat 1 bp per side (Vision has no book history); orders of at most 200 USDT",
+  "delisting settlement prices and halts aren't modelled; a gap exit uses the last traded close",
+  "no margin, liquidation or auto-deleveraging; gross <= 1x of capital is assumed safe; fixed capital, no compounding",
+  "funding uses the last-trade price, not the mark price; Vision funding gaps count as zero (counted)",
+  "one rebalance time; the other weekdays are reported only",
+  "ML: one model family (a numpy GBT), 4 settings, no feature selection, no other model (linear, neural) tried",
+  "contract metadata is today's; a renamed coin (MATIC -> POL) can be two symbols for a few days",
+  "capacity: a 10,000 USDT book only",
+]
+
+[trendml.disclosure]
+seen = """2025-26 has already been scored by the movers, patterns, s1hist and daytrade studies of this project, and
+their aggregate facts are known to this session: from movers/report.md (read 28 Nov 2026 about 22:50 UTC), no top-
+movers variant passes (5 fail, 3 inconclusive); costs were 33-36 bp a trade; the day's gainers fell after selection
+while funding worked against shorting them; MOM_K5_72h's positive mean came from August 2025; reversing coins that
+moved 40%+ made +81 bp a trade. From CRITERIA.md: the BTC day-trade, S1 and pattern studies failed or were
+inconclusive on 2025-26, mostly because the move after the signal averaged about zero against the fees. None of
+those studies holds a position for a week or computes a multi-week trend.
+The analyst (Claude Opus 5.5) has general knowledge of crypto prices from its training data, which runs to about
+mid-2026 and so covers most of the test period: for example BTC's broad path in 2025 and the 10 Oct 2025
+liquidation cascade. That knowledge can't be removed. The direction-mode choice, the one design choice it could
+steer most, is made by scoring both modes.
+No trendml number on real data exists at registration: no daily series, trend vote, feature, model fit or book
+return has been computed on any period. The movers files on disk have been read only by the movers code."""
+variant_origin = """The design comes from the brief (weekly rebalance, many coins, a vol-scaled trend baseline on
+lookbacks like 1, 4 and 12 weeks, a GBT on multi-horizon returns, volatility, funding and volume, chosen on 2024,
+5 bp fee and 1 bp slippage per side) and from general knowledge of the time-series momentum literature (Moskowitz,
+Ooi and Pedersen 2012; Hurst, Ooi and Pedersen 2017; Liu and Tsyvinski 2021 on crypto). The numbers fixed by this
+session without data: top 50, the 10M USDT median-volume floor, 91 days of history, the 50% volatility target, the
+1/50 cap, 4-week bootstrap blocks, and the GBT's fixed settings and 4-point grid."""
+
+[amendments]
+# 1. 28 Nov 2026, 23:22 UTC, before any test-period number of this study existed: the owner approved the design and
+#    the pass bar as written, with the drawdown reported only. Their answer came at about
+# 23:15 UTC (the question listed the 7 checks, the 98.75%
+#    intervals and the power caveat). The owner then confirmed it at 23:22 UTC:
+#    record it and allow the single 2025-26 test scoring.
+#    So checks 1-7 of [trendml.pass_bar] decide the verdict. The test drawdown is computed and reported against 20%
+#    of capital (2,000 USDT) and doesn't count.
+#    At that moment the train run (984ccaf) and the validation run (ca07515) existed and had been reported to the
+#    main session (status note, about 23:20 UTC). The pass bar text is unchanged from 6c4e3b0, committed before any
+#    result. No bar, feature, model output or book return of any day after 2024-12-31 had been computed by this study.
+#    Correction, nothing changed: the header says the registration was written "between about 22:56 and 23:30 UTC"
+#    and the CRITERIA.md amendment "about 23:30 UTC"; its commit (6c4e3b0) was at 22:58:12 UTC.
+#    Added before the scoring, on the main session's ask: a lookahead double check of the feature and label code (a
+#    sceptical Claude read, then the local-review model blind, then both lists compared), in
+#    docs/double-check-trendml-2026-11-28.md. Its local pass could start at 23:22 UTC. A fix
+#    it forces is a code change committed before the test is scored; it changes no registered definition.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-28T23:22Z"
+pass_bar_owner_answer = "yes, as written"
+pass_bar_drawdown_limit = "none"
+drawdown_reported_limit = 0.20

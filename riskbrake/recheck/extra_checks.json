@@ -1,0 +1,400 @@
+{
+ "made_utc": "2026-12-03T19:16:01Z",
+ "fallbacks": {
+  "gaps": [
+   {
+    "from": "2021-03-11 01:00",
+    "hours": 1,
+    "coin": 0,
+    "why": "the 01:00 bar: fill at 02:00"
+   },
+   {
+    "from": "2021-03-21 01:00",
+    "hours": 7,
+    "coin": 1,
+    "why": "01:00 .. 07:00: fill at 08:00"
+   },
+   {
+    "from": "2021-03-31 01:00",
+    "hours": 24,
+    "coin": 0,
+    "why": "no bar in the 24 hours: no fill, holding kept"
+   },
+   {
+    "from": "2021-04-14 23:00",
+    "hours": 3,
+    "coin": 0,
+    "why": "the 23:00 bar before a decision and the 00:00 and 01:00 bars: stop check and fill on carried bars"
+   },
+   {
+    "from": "2021-04-14 23:00",
+    "hours": 3,
+    "coin": 1,
+    "why": "the same for coin 1"
+   },
+   {
+    "from": "2021-05-01 01:00",
+    "hours": 30,
+    "coin": 0,
+    "why": "inside the crash: the 01:00 fill and the next day's missing"
+   },
+   {
+    "from": "2021-05-10 00:00",
+    "hours": 72,
+    "coin": 0,
+    "why": "three days without coin 0: no fills, marks carried"
+   },
+   {
+    "from": "2021-06-10 01:00",
+    "hours": 23,
+    "coin": 1,
+    "why": "coin 1 in its crash: fill at the last hour of the window"
+   },
+   {
+    "from": "2021-09-17 01:00",
+    "hours": 2,
+    "coin": 1,
+    "why": "the final sale of coin 1 at 03:00"
+   }
+  ],
+  "days": 200,
+  "cases": {
+   "book (stop, band 0.10)": {
+    "fills": [
+     123,
+     123
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 4,
+    "fills_on_fallback_bars": 5
+   },
+   "cash at 4%": {
+    "fills": [
+     123,
+     123
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 4,
+    "fills_on_fallback_bars": 5
+   },
+   "costs x 2": {
+    "fills": [
+     123,
+     123
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 4,
+    "fills_on_fallback_bars": 5
+   },
+   "coin 0 alone (band 0.20)": {
+    "fills": [
+     60,
+     60
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 4,
+    "fills_on_fallback_bars": 3
+   },
+   "coin 1 alone (band 0.20)": {
+    "fills": [
+     63,
+     63
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 0,
+    "fills_on_fallback_bars": 2
+   },
+   "ALWAYS_IN": {
+    "fills": [
+     20,
+     20
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     6,
+     6
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 4,
+    "fills_on_fallback_bars": 1
+   },
+   "HOLD": {
+    "fills": [
+     2,
+     2
+    ],
+    "fills_equal": true,
+    "fills_max_rel_diff": 0.0,
+    "stops": [
+     0,
+     0
+    ],
+    "stops_equal": true,
+    "nav_max_rel_diff": 0.0,
+    "marks_equal_times": true,
+    "marks_max_rel_diff": 0.0,
+    "engine_no_fill_count": 0,
+    "fills_on_fallback_bars": 0
+   }
+  },
+  "no_fill_bar": [
+   [
+    "2021-03-31",
+    "BTCUSDT"
+   ],
+   [
+    "2021-05-01",
+    "BTCUSDT"
+   ],
+   [
+    "2021-05-10",
+    "BTCUSDT"
+   ],
+   [
+    "2021-05-11",
+    "BTCUSDT"
+   ]
+  ],
+  "fallback_fills": [
+   [
+    "2021-03-11",
+    "BTCUSDT",
+    "+2 h"
+   ],
+   [
+    "2021-03-21",
+    "ETHUSDT",
+    "+8 h"
+   ],
+   [
+    "2021-04-15",
+    "BTCUSDT",
+    "+2 h"
+   ],
+   [
+    "2021-04-15",
+    "ETHUSDT",
+    "+2 h"
+   ],
+   [
+    "2021-05-02",
+    "BTCUSDT",
+    "+7 h"
+   ],
+   [
+    "2021-05-12",
+    "BTCUSDT",
+    "+24 h"
+   ],
+   [
+    "2021-06-10",
+    "ETHUSDT",
+    "+24 h"
+   ],
+   [
+    "2021-09-17",
+    "ETHUSDT",
+    "+3 h"
+   ]
+  ]
+ },
+ "cost_table": {
+  "days": [
+   {
+    "coin": "BTCUSDT",
+    "day": "2023-01-02",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "ETHUSDT",
+    "day": "2023-06-12",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "BTCUSDT",
+    "day": "2024-03-05",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "ETHUSDT",
+    "day": "2024-08-05",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "BTCUSDT",
+    "day": "2025-04-07",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "ETHUSDT",
+    "day": "2025-10-10",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "BTCUSDT",
+    "day": "2026-02-02",
+    "points": 48,
+    "points_differing": 0
+   },
+   {
+    "coin": "ETHUSDT",
+    "day": "2026-10-20",
+    "points": 48,
+    "points_differing": 0
+   }
+  ],
+  "points": 384,
+  "points_differing": 0,
+  "max_rel_median_diff": 0.0
+ },
+ "cost_size_in_alwaysin_fills": {
+  "fills": 16,
+  "kinds": {
+   "fitted": 16
+  },
+  "mean_bp": 0.02151234972539527,
+  "max_bp": 0.04585309026511938
+ },
+ "loader_against_raw": {
+  "k1m": {
+   "files": [
+    "BTCUSDT-1m-2020-03.zip",
+    "BTCUSDT-1m-2021-05.zip",
+    "BTCUSDT-1m-2022-06.zip",
+    "BTCUSDT-1m-2023-03.zip",
+    "BTCUSDT-1m-2024-08.zip",
+    "BTCUSDT-1m-2025-04.zip",
+    "BTCUSDT-1m-2026-10.zip",
+    "ETHUSDT-1m-2020-03.zip",
+    "ETHUSDT-1m-2021-05.zip",
+    "ETHUSDT-1m-2022-06.zip",
+    "ETHUSDT-1m-2023-03.zip",
+    "ETHUSDT-1m-2024-08.zip",
+    "ETHUSDT-1m-2025-04.zip",
+    "ETHUSDT-1m-2026-10.zip"
+   ],
+   "raw_rows_on_grid": 619200,
+   "dropped_by_rule": 0,
+   "mismatches": 0
+  },
+  "premium": {
+   "files": [
+    "BTCUSDT-1h-2020-03.zip",
+    "BTCUSDT-1h-2022-06.zip",
+    "BTCUSDT-1h-2024-08.zip",
+    "BTCUSDT-1h-2026-10.zip",
+    "ETHUSDT-1h-2020-03.zip",
+    "ETHUSDT-1h-2022-06.zip",
+    "ETHUSDT-1h-2024-08.zip",
+    "ETHUSDT-1h-2026-10.zip"
+   ],
+   "raw_rows_on_grid": 5904,
+   "dropped_by_rule": 0,
+   "mismatches": 0
+  },
+  "mark": {
+   "files": [
+    "BTCUSDT-1h-2020-03.zip",
+    "BTCUSDT-1h-2022-06.zip",
+    "BTCUSDT-1h-2024-08.zip",
+    "BTCUSDT-1h-2026-10.zip",
+    "ETHUSDT-1h-2020-03.zip",
+    "ETHUSDT-1h-2022-06.zip",
+    "ETHUSDT-1h-2024-08.zip",
+    "ETHUSDT-1h-2026-10.zip"
+   ],
+   "raw_rows_on_grid": 5904,
+   "dropped_by_rule": 0,
+   "mismatches": 0
+  },
+  "index": {
+   "files": [
+    "BTCUSDT-1h-2020-03.zip",
+    "BTCUSDT-1h-2022-06.zip",
+    "BTCUSDT-1h-2024-08.zip",
+    "BTCUSDT-1h-2026-10.zip",
+    "ETHUSDT-1h-2020-03.zip",
+    "ETHUSDT-1h-2022-06.zip",
+    "ETHUSDT-1h-2024-08.zip",
+    "ETHUSDT-1h-2026-10.zip"
+   ],
+   "raw_rows_on_grid": 5904,
+   "dropped_by_rule": 0,
+   "mismatches": 0
+  },
+  "metrics": {
+   "files": [
+    "BTCUSDT-metrics-2021-01-15.zip",
+    "BTCUSDT-metrics-2022-01-05.zip",
+    "BTCUSDT-metrics-2022-06-13.zip",
+    "BTCUSDT-metrics-2023-09-01.zip",
+    "BTCUSDT-metrics-2025-02-03.zip",
+    "BTCUSDT-metrics-2026-10-30.zip",
+    "ETHUSDT-metrics-2022-01-05.zip",
+    "ETHUSDT-metrics-2022-06-13.zip",
+    "ETHUSDT-metrics-2023-09-01.zip",
+    "ETHUSDT-metrics-2025-02-03.zip",
+    "ETHUSDT-metrics-2026-10-30.zip"
+   ],
+   "raw_values_on_grid": 9504,
+   "dropped_by_rule": 1156,
+   "mismatches": 0
+  }
+ },
+ "seconds": 6
+}

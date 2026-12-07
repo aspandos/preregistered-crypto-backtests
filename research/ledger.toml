@@ -1,0 +1,2326 @@
+# Ledger of every version tried in this project (research only, paper money on public data, not advice).
+#
+# One [[version]] per pre-registered decision that could have produced a pass: a backtest variant scored once on its
+# held-out period, a replication on another coin, a forecast hypothesis, a paper test or a forward run. A train-only
+# screen is one entry with `tries` = the candidates it screened (they could only move on to a scored version).
+# Exploration with no candidate rule (the S1 drift splits, the synthetic checks) is not listed.
+#
+# Append only: a new study appends its entries with `lmap.ledger.append` in the same commit as its result, and changes
+# nothing above. Every result reports the total (`.venv\Scripts\python.exe -I -X utf8 -m lmap.ledger`).
+# The guard against a lucky pass (29 Nov 2026: a result that passes
+# by luck gets challenged and checked) is the challenge step in each pre-registration from 29 Nov 2026 on, in this order: (1) the identical
+# version on fresh data (`--confirms`, docs/paper-loop.md point 3), (2) a blind second read for lookahead and code
+# bugs plus `local-review` if the GPU is free, (3) the pre-registered robustness reads (each cost sensitivity, each
+# year, each coin, the share of profit from the top 5 trades), (4) no change after a pass: any tweak is a new version.
+#
+# Fields: unit is "bp/trade" unless given; net, twin and net_minus_twin are means in that unit (twin = the study's
+# random-direction twin); trades are held-out or live trades; counts_stop_rule is yes / no / open (CRITERIA.md
+# doesn't say yet). Tardis- or Deribit-derived numbers never go here (verdict "private").
+# Seeded on 2026-11-29 by `-m lmap.alltrades --ledger` from the committed result files (research/all-trades-2026-11-29.md).
+
+[[version]]
+id = "daytrade/BTCUSDT/D1_first_last_half_hour"
+study = "daytrade"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 669
+net = -13.5
+twin = -12.0
+net_minus_twin = -1.5
+counts_stop_rule = "no"
+ref = "daytrade/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/BTCUSDT/D2_noise_area_momentum"
+study = "daytrade"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 2205
+net = -12.1
+twin = -12.0
+net_minus_twin = -0.1
+counts_stop_rule = "no"
+ref = "daytrade/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/BTCUSDT/D3_fade_large_4h_move"
+study = "daytrade"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 222
+net = -22.9
+twin = -12.0
+net_minus_twin = -10.9
+counts_stop_rule = "no"
+ref = "daytrade/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/BTCUSDT/D4_monday_long"
+study = "daytrade"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 95
+net = 15.3
+twin = -18.8
+net_minus_twin = 34.1
+counts_stop_rule = "no"
+ref = "daytrade/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/HS_4h"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 56
+net = -62.9
+twin = -12.0
+net_minus_twin = -50.9
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/DT_4h"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 76
+net = -54.7
+twin = -12.0
+net_minus_twin = -42.7
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/TRI_4h"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 13
+net = -47.7
+twin = -12.1
+net_minus_twin = -35.6
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/RECT_4h"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 13
+net = -161.6
+twin = -12.0
+net_minus_twin = -149.6
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/HS_1d"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 6
+net = 404.4
+twin = -12.3
+net_minus_twin = 416.6
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/DT_1d"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 9
+net = -227.2
+twin = -11.8
+net_minus_twin = -215.4
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/TRI_1d"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 1
+net = -147.6
+twin = -12.1
+net_minus_twin = -135.5
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/BTCUSDT/RECT_1d"
+study = "patterns"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 0
+counts_stop_rule = "no"
+ref = "patterns/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V0_replication"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 25073
+net = -12.1
+twin = -12.0
+net_minus_twin = -0.1
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V1_strong_burst"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 16951
+net = -12.2
+twin = -12.0
+net_minus_twin = -0.2
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V2_long_hold"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 13347
+net = -12.8
+twin = -12.0
+net_minus_twin = -0.8
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V3_cross_asset"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 2814
+net = -12.4
+twin = -12.0
+net_minus_twin = -0.4
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V4_spot_agrees"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 8931
+net = -12.5
+twin = -12.0
+net_minus_twin = -0.5
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1hist/BTCUSDT/V5_strong_and_long"
+study = "s1hist"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 10861
+net = -12.6
+twin = -12.0
+net_minus_twin = -0.6
+counts_stop_rule = "no"
+ref = "s1hist/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "s1sec/BTCUSDT/S1_per_second"
+study = "s1sec"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 1321
+net = -11.4
+twin = -11.8
+net_minus_twin = 0.4
+counts_stop_rule = "no"
+ref = "s1sec/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/MOM_K5_24h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6673
+net = -47.0
+twin = -33.7
+net_minus_twin = -13.3
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/REV_K5_24h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6673
+net = -20.4
+twin = -33.7
+net_minus_twin = 13.3
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/MOM_K5_24h_stop"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6673
+net = -22.3
+twin = -7.0
+net_minus_twin = -15.3
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/REV_K5_24h_stop"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 6673
+net = 8.3
+twin = -7.0
+net_minus_twin = 15.3
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/MOM_K5_72h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 6653
+net = 20.6
+twin = -33.6
+net_minus_twin = 54.2
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/REV_K5_72h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6653
+net = -87.7
+twin = -33.6
+net_minus_twin = -54.2
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/MOM_K2_24h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 2672
+net = -104.4
+twin = -35.6
+net_minus_twin = -68.7
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "movers/top-50 alts/REV_K2_24h"
+study = "movers"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 2672
+net = 33.1
+twin = -35.6
+net_minus_twin = 68.7
+counts_stop_rule = "no"
+ref = "movers/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "trendml/top-50 alts/TREND_LS"
+study = "trendml"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 94
+unit = "bp of capital/week"
+net = -8.4
+net_minus_twin = -6.5
+counts_stop_rule = "no"
+ref = "trendml/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "trendml/top-50 alts/TREND_LF"
+study = "trendml"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 94
+unit = "bp of capital/week"
+net = -21.7
+net_minus_twin = -10.4
+counts_stop_rule = "no"
+ref = "trendml/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "trendml/top-50 alts/ML_LS"
+study = "trendml"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 94
+unit = "bp of capital/week"
+net = 47.0
+net_minus_twin = 49.4
+counts_stop_rule = "no"
+ref = "trendml/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "trendml/top-50 alts/ML_LF"
+study = "trendml"
+kind = "backtest"
+coin = "top-50 alts"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 94
+unit = "bp of capital/week"
+net = 13.6
+net_minus_twin = 7.5
+counts_stop_rule = "no"
+ref = "trendml/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B1_rate_24h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 121
+net = -29.4
+twin = -12.0
+net_minus_twin = -17.4
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B2_sum1d_24h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 104
+net = 1.2
+twin = -12.0
+net_minus_twin = 13.2
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B3_sum1d_72h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 62
+net = 47.3
+twin = -12.0
+net_minus_twin = 59.3
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B4_sum7d_72h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 40
+net = 110.1
+twin = -12.0
+net_minus_twin = 122.1
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B5_sum1d_oi_24h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 66
+net = -44.2
+twin = -12.0
+net_minus_twin = -32.2
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/B6_sum1d_ls_24h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 98
+net = 3.7
+twin = -12.0
+net_minus_twin = 15.7
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/X1_xs1d_K5_24h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6541
+net = -3.9
+twin = -12.0
+net_minus_twin = 8.0
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/BTCUSDT/X2_xs7d_K5_72h"
+study = "crowd"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 6593
+net = 15.3
+twin = -11.9
+net_minus_twin = 27.2
+counts_stop_rule = "no"
+ref = "crowd/results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/ETHUSDT/D1_first_last_half_hour"
+study = "daytrade"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 669
+net = -11.6
+twin = -12.0
+net_minus_twin = 0.4
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/ETHUSDT/D2_noise_area_momentum"
+study = "daytrade"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 2074
+net = -6.8
+twin = -12.0
+net_minus_twin = 5.2
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/ETHUSDT/D3_fade_large_4h_move"
+study = "daytrade"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 231
+net = -17.7
+twin = -12.0
+net_minus_twin = -5.7
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/ETHUSDT/D4_monday_long"
+study = "daytrade"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 95
+net = 1.8
+twin = -16.1
+net_minus_twin = 17.9
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/HS_4h"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 49
+net = 59.9
+twin = -12.0
+net_minus_twin = 72.0
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/DT_4h"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 67
+net = -112.2
+twin = -12.0
+net_minus_twin = -100.2
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/TRI_4h"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 16
+net = 9.8
+twin = -12.0
+net_minus_twin = 21.9
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/RECT_4h"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 8
+net = -48.8
+twin = -11.9
+net_minus_twin = -36.9
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/HS_1d"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 5
+net = -645.4
+twin = -12.4
+net_minus_twin = -633.0
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/DT_1d"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 4
+net = 386.3
+twin = -11.7
+net_minus_twin = 398.0
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/TRI_1d"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 4
+net = 853.8
+twin = -11.4
+net_minus_twin = 865.2
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/ETHUSDT/RECT_1d"
+study = "patterns"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 1
+net = -1277.0
+twin = -12.9
+net_minus_twin = -1264.1
+counts_stop_rule = "no"
+ref = "patterns/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B1_rate_24h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 109
+net = -66.7
+twin = -12.0
+net_minus_twin = -54.7
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B2_sum1d_24h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 93
+net = 5.0
+twin = -12.0
+net_minus_twin = 17.0
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B3_sum1d_72h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 60
+net = 41.2
+twin = -12.0
+net_minus_twin = 53.2
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B4_sum7d_72h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 37
+net = 15.8
+twin = -11.9
+net_minus_twin = 27.7
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B5_sum1d_oi_24h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 52
+net = 20.3
+twin = -12.0
+net_minus_twin = 32.3
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/ETHUSDT/B6_sum1d_ls_24h"
+study = "crowd"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 82
+net = 29.2
+twin = -12.0
+net_minus_twin = 41.2
+counts_stop_rule = "no"
+ref = "crowd/replication_ETHUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/SOLUSDT/D1_first_last_half_hour"
+study = "daytrade"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 663
+net = -10.8
+twin = -12.0
+net_minus_twin = 1.2
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/SOLUSDT/D2_noise_area_momentum"
+study = "daytrade"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 2264
+net = -13.7
+twin = -12.0
+net_minus_twin = -1.7
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/SOLUSDT/D3_fade_large_4h_move"
+study = "daytrade"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 222
+net = -28.7
+twin = -12.0
+net_minus_twin = -16.7
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "daytrade/SOLUSDT/D4_monday_long"
+study = "daytrade"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 95
+net = -27.8
+twin = -14.4
+net_minus_twin = -13.4
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/daytrade_results_test.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/HS_4h"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 41
+net = -51.0
+twin = -11.9
+net_minus_twin = -39.1
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/DT_4h"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 50
+net = -53.7
+twin = -12.1
+net_minus_twin = -41.7
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/TRI_4h"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 19
+net = -39.2
+twin = -12.0
+net_minus_twin = -27.2
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/RECT_4h"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 5
+net = -402.8
+twin = -11.7
+net_minus_twin = -391.1
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/HS_1d"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 2
+net = 599.4
+twin = -11.6
+net_minus_twin = 611.0
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/DT_1d"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 6
+net = -601.8
+twin = -11.5
+net_minus_twin = -590.3
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/TRI_1d"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 4
+net = -342.5
+twin = -11.6
+net_minus_twin = -330.9
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "patterns/SOLUSDT/RECT_1d"
+study = "patterns"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 0
+counts_stop_rule = "no"
+ref = "patterns/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B1_rate_24h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 88
+net = -42.5
+twin = -12.0
+net_minus_twin = -30.5
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B2_sum1d_24h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 101
+net = -68.4
+twin = -12.0
+net_minus_twin = -56.4
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B3_sum1d_72h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 66
+net = -128.9
+twin = -12.0
+net_minus_twin = -117.0
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B4_sum7d_72h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 47
+net = -194.8
+twin = -12.0
+net_minus_twin = -182.9
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B5_sum1d_oi_24h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 67
+net = -18.5
+twin = -12.0
+net_minus_twin = -6.5
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "crowd/SOLUSDT/B6_sum1d_ls_24h"
+study = "crowd"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 92
+net = -51.5
+twin = -12.0
+net_minus_twin = -39.6
+counts_stop_rule = "no"
+ref = "crowd/replication_SOLUSDT.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/BTCUSDT/a_always_on"
+study = "carry"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 3.9
+counts_stop_rule = "no"
+ref = "carry/results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/BTCUSDT/b_on_off"
+study = "carry"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 4.1
+counts_stop_rule = "no"
+ref = "carry/results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/ETHUSDT/a_always_on"
+study = "carry"
+kind = "replication"
+coin = "ETHUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 3.7
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/carry_results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/ETHUSDT/b_on_off"
+study = "carry"
+kind = "replication"
+coin = "ETHUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 4.0
+counts_stop_rule = "no"
+ref = "alt/ETHUSDT/carry_results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/SOLUSDT/a_always_on"
+study = "carry"
+kind = "replication"
+coin = "SOLUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 2.2
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/carry_results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "carry/SOLUSDT/b_on_off"
+study = "carry"
+kind = "replication"
+coin = "SOLUSDT"
+period = "held-out 2023-01-01..2026-10-31"
+verdict = "fail"
+unit = "% a year (2x book)"
+net = 2.9
+counts_stop_rule = "no"
+ref = "alt/SOLUSDT/carry_results.json"
+added = "2026-11-29"
+
+[[version]]
+id = "map/BTCUSDT/H1"
+study = "map"
+kind = "forecast"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "out/eval_test.json (report/index.html)"
+note = "all six assumption sets must beat the baseline"
+added = "2026-11-29"
+
+[[version]]
+id = "map/BTCUSDT/H2"
+study = "map"
+kind = "forecast"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "out/eval_test.json (report/index.html)"
+added = "2026-11-29"
+
+[[version]]
+id = "map/ETHUSDT/H1"
+study = "map"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "alt/report.md"
+note = "all six assumption sets must beat the baseline"
+added = "2026-11-29"
+
+[[version]]
+id = "map/ETHUSDT/H2"
+study = "map"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "alt/report.md"
+added = "2026-11-29"
+
+[[version]]
+id = "map/SOLUSDT/H1"
+study = "map"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "alt/report.md"
+note = "all six assumption sets must beat the baseline"
+added = "2026-11-29"
+
+[[version]]
+id = "map/SOLUSDT/H2"
+study = "map"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "alt/report.md"
+added = "2026-11-29"
+
+[[version]]
+id = "map/BTCUSDT/h1_ls_crowding"
+study = "map"
+kind = "forecast"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "not supported"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "backtest_variants.toml, out/extra_ls_test.json"
+note = "1 of 6 sets supported"
+added = "2026-11-29"
+
+[[version]]
+id = "map/BTCUSDT/h2_dvol_control"
+study = "map"
+kind = "forecast"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "private"
+unit = "forecast"
+counts_stop_rule = "no"
+ref = "backtest_variants.toml (numbers in report/private, Deribit terms s2.10)"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R1/S1_flow_momentum"
+study = "paper"
+kind = "paper"
+coin = "BTCUSDT"
+period = "live from the run start"
+verdict = "stopped"
+trades = 41
+net = -11.3
+twin = -10.8
+net_minus_twin = -0.5
+counts_stop_rule = "yes"
+ref = "paper_runs.toml, lmap paper-summary"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R2/S1_flow_momentum"
+study = "paper"
+kind = "paper"
+coin = "ETHUSDT"
+period = "live from the run start"
+verdict = "stopped"
+trades = 17
+net = -12.6
+twin = -7.4
+net_minus_twin = -5.2
+counts_stop_rule = "yes"
+ref = "paper_runs.toml, lmap paper-summary"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R3/S1_flow_momentum"
+study = "paper"
+kind = "paper"
+coin = "SOLUSDT"
+period = "live from the run start"
+verdict = "stopped"
+trades = 12
+net = -18.0
+twin = -19.4
+net_minus_twin = 1.4
+counts_stop_rule = "yes"
+ref = "paper_runs.toml, lmap paper-summary"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R5/S2_liquidation_fade"
+study = "paper"
+kind = "paper"
+coin = "rolling top 20"
+period = "live from the run start"
+verdict = "fail"
+trades = 104
+net = -22.4
+twin = -12.9
+net_minus_twin = -9.6
+counts_stop_rule = "yes"
+ref = "paper_runs.toml, lmap paper-summary"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R1/S2_liquidation_fade"
+study = "paper"
+kind = "paper"
+coin = "BTCUSDT"
+period = "live from 2026-11-27"
+verdict = "running"
+trades = 5
+counts_stop_rule = "yes"
+ref = "paper_runs.toml, lmap paper-summary"
+note = "no numbers here before its 377 trades"
+added = "2026-11-29"
+
+[[version]]
+id = "paper/R4/S2_liquidation_fade"
+study = "paper"
+kind = "paper"
+coin = "pool of 9"
+period = "2026-11-28 16:19-17:00"
+verdict = "empty"
+trades = 0
+counts_stop_rule = "no"
+ref = "paper_runs.toml"
+note = "replaced by R5 with no trade"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/trendml/ML_LS"
+study = "trendml"
+kind = "forward"
+coin = "top-50 alts"
+period = "from 2026-11-02"
+verdict = "running"
+unit = "bp of capital/week"
+counts_stop_rule = "yes"
+ref = "trendml/forward/preregistration.toml"
+note = "demo 27 Jan 2027, verdict after 52 weeks"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/movers/REV_K5_24h_stop"
+study = "movers"
+kind = "forward"
+coin = "top-50 alts"
+period = "2026-11-01..2027-01-26"
+verdict = "running"
+counts_stop_rule = "open"
+ref = "movers/forward/preregistration.toml"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/movers/MOM_K5_72h"
+study = "movers"
+kind = "forward"
+coin = "top-50 alts"
+period = "2026-11-01..2027-01-26"
+verdict = "running"
+counts_stop_rule = "open"
+ref = "movers/forward/preregistration.toml"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/movers/REV_K2_24h"
+study = "movers"
+kind = "forward"
+coin = "top-50 alts"
+period = "2026-11-01..2027-01-26"
+verdict = "running"
+counts_stop_rule = "open"
+ref = "movers/forward/preregistration.toml"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/movers/REV40_K5_24h"
+study = "movers"
+kind = "forward"
+coin = "top-50 alts"
+period = "2026-11-01..2027-01-26"
+verdict = "running"
+counts_stop_rule = "open"
+ref = "movers/forward/preregistration.toml"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/carry/a_always_on"
+study = "carry"
+kind = "forward"
+coin = "BTCUSDT"
+period = "2026-11-27..2027-01-27"
+verdict = "running"
+unit = "% a year"
+counts_stop_rule = "open"
+ref = "CRITERIA.md section 4"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/carry/b_on_off"
+study = "carry"
+kind = "forward"
+coin = "BTCUSDT"
+period = "2026-11-27..2027-01-27"
+verdict = "running"
+unit = "% a year"
+counts_stop_rule = "open"
+ref = "CRITERIA.md section 4"
+added = "2026-11-29"
+
+[[version]]
+id = "screen/s1hist/rescreen_C1-C6"
+study = "s1hist"
+kind = "train-screen"
+coin = "BTCUSDT"
+period = "train only"
+verdict = "none passed the train bar"
+counts_stop_rule = "no"
+tries = 6
+ref = "s1hist/rescreen_train.md"
+added = "2026-11-29"
+
+[[version]]
+id = "screen/trendml/ml_settings"
+study = "trendml"
+kind = "train-screen"
+coin = "top-50 alts"
+period = "train only"
+verdict = "d3_t300 chosen on 2024, then scored"
+counts_stop_rule = "no"
+tries = 4
+ref = "trendml/results_validation.json"
+added = "2026-11-29"
+
+[[version]]
+id = "screen/carry/b_tuning_grid"
+study = "carry"
+kind = "train-screen"
+coin = "BTCUSDT"
+period = "train only"
+verdict = "one setting chosen on 2019-2022, then scored"
+counts_stop_rule = "no"
+tries = 15
+ref = "carry/tuning.json"
+added = "2026-11-29"
+
+[[version]]
+id = "screen/s2small/variants"
+study = "s2small"
+kind = "train-screen"
+coin = "20 R5 coins"
+period = "train only"
+verdict = "private"
+counts_stop_rule = "no"
+tries = 13
+ref = "s2small/preregistration.toml (numbers in report/private, Tardis terms cl. 9.2)"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot/train-2022-2024"
+study = "volbot"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate passed: D_hold"
+unit = "bp per trade"
+tries = 8
+ref = "volbot/results_train.json"
+note = "4 GBT settings x 2 exits, d3_t300 chosen on 2024 correlation; D_hold: 127169 trades, net -5.3 bp, net - twin +13.7 bp (2022-24); E_bracket: 176192 trades, net -24.7 bp, net - twin +7.1 bp (2022-24)"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot/seen-2025-2026"
+study = "volbot"
+kind = "train-screen"
+coin = "cross-section"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+unit = "bp per trade"
+tries = 0
+ref = "volbot/results_seen.json"
+note = "the registered seen-period read; tries 0 because it screens the same 2 versions as volbot/train-2022-2024 and can't pass anything; D_hold: 79565 trades, net -14.5 bp, net - twin +9.2 bp; E_bracket: 81857 trades, net -37.6 bp, net - twin +6.3 bp"
+added = "2026-11-29"
+
+[[version]]
+id = "fundcarry/A1/train"
+study = "fundcarry"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT+SOLUSDT"
+period = "2020-01-01..2024-12-31"
+verdict = "gate inconclusive"
+unit = "% a year (CAGR, 2x book, total capital)"
+net = 7.6
+twin = 7.8
+net_minus_twin = -0.2
+counts_stop_rule = "no"
+tries = 1
+ref = "fundcarry/results_a_train.json"
+note = "twin = BTC carry (a); EQ twin +8.10%; A1 +7.58%, BTC +7.76%; weekly A1 - BTC -0.36 bp (97.5%: -3.50, +2.72); turnover 23.6x a year"
+added = "2026-11-29"
+
+[[version]]
+id = "fundcarry/A1/seen"
+study = "fundcarry"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT+SOLUSDT"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+unit = "% a year (CAGR, 2x book, total capital)"
+net = -0.5
+twin = 2.0
+net_minus_twin = -2.4
+counts_stop_rule = "no"
+tries = 0
+ref = "fundcarry/results_a_seen.json"
+note = "the registered seen read, once; tries 0 (same version as fundcarry/A1/train); A1 -0.45%, BTC +1.96%, EQ +1.22%; weekly A1 - BTC -4.67 bp (97.5%: -5.99, -3.56)"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/mkt_taker/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "2236 trades of 2236 attempts; net -17.4 bp (2022-23 -21.0, 2024 -7.9), version - twin -3.2 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/mkt_maker/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "2227 trades of 2240 attempts; net -13.0 bp (2022-23 -16.6, 2024 -3.0), version - twin -3.3 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/xs_strong/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "62580 trades of 62580 attempts; net +0.6 bp (2022-23 -9.6, 2024 +19.2), version - twin +20.0 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/xs_maker/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "126010 trades of 128535 attempts; net -1.0 bp (2022-23 -6.6, 2024 +8.9), version - twin +13.3 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/xs_hold12/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "74400 trades of 74400 attempts; net +5.5 bp (2022-23 -6.3, 2024 +25.4), version - twin +24.5 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/xs_hold24/train-2022-2024"
+study = "volbot2"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed"
+unit = "bp per trade"
+tries = 1
+ref = "volbot2/results_train.json"
+note = "48901 trades of 48901 attempts; net +8.3 bp (2022-23 -8.7, 2024 +35.4), version - twin +27.4 bp per attempt (2022-24); train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot2/seen-2025-2026"
+study = "volbot2"
+kind = "train-screen"
+coin = "cross-section and BTC+ETH"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+unit = "bp per trade"
+tries = 0
+ref = "volbot2/results_seen.json"
+note = "the registered seen-period read of the 6 train-screen versions; tries 0, it can't pass anything; mkt_taker: 508 trades, net +7.9 bp, - twin +22.1 bp; mkt_maker: 500 trades, net +10.1 bp, - twin +20.8 bp; xs_strong: 42644 trades, net -12.0 bp, - twin +12.4 bp; xs_maker: 78955 trades, net -9.1 bp, - twin +8.6 bp; xs_hold12: 45300 trades, net +0.0 bp, - twin +23.2 bp; xs_hold24: 29862 trades, net -1.7 bp, - twin +21.2 bp"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/M50_K10_H24/train-2022-2024"
+study = "pumps"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10941
+unit = "bp per trade"
+net = -23.0
+twin = -22.0
+net_minus_twin = -1.0
+tries = 1
+ref = "pumps/results_train.json"
+note = "walk-forward GBT pump picks, top 10 a day at 00:00 UTC, long; net by year 2022 -51.0, 2023 +2.2, 2024 -20.2; twin = 20 random coins the same day; train only, inputs chosen on train, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/M50_K10_TP/train-2022-2024"
+study = "pumps"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10941
+unit = "bp per trade"
+net = -29.4
+twin = -22.1
+net_minus_twin = -7.3
+tries = 1
+ref = "pumps/results_train.json"
+note = "walk-forward GBT pump picks, top 10 a day at 00:00 UTC, long; net by year 2022 -66.1, 2023 -2.8, 2024 -19.5; twin = 20 random coins the same day; train only, inputs chosen on train, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/M30_K10_H24/train-2022-2024"
+study = "pumps"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10936
+unit = "bp per trade"
+net = -23.5
+twin = -22.0
+net_minus_twin = -1.5
+tries = 1
+ref = "pumps/results_train.json"
+note = "walk-forward GBT pump picks, top 10 a day at 00:00 UTC, long; net by year 2022 -63.4, 2023 +8.5, 2024 -15.7; twin = 20 random coins the same day; train only, inputs chosen on train, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/M30_K10_TP/train-2022-2024"
+study = "pumps"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10936
+unit = "bp per trade"
+net = -30.3
+twin = -22.1
+net_minus_twin = -8.1
+tries = 1
+ref = "pumps/results_train.json"
+note = "walk-forward GBT pump picks, top 10 a day at 00:00 UTC, long; net by year 2022 -76.9, 2023 +3.1, 2024 -17.1; twin = 20 random coins the same day; train only, inputs chosen on train, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/seen-2025-2026"
+study = "pumps"
+kind = "train-screen"
+coin = "cross-section"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+unit = "bp per trade"
+tries = 0
+ref = "pumps/results_seen.json"
+note = "the registered seen-period read; tries 0 because it screens the same 4 versions and can't pass anything; M50_K10_H24: 6680 trades, net -0.7 bp, net - coin twin +36.0 bp; M50_K10_TP: 6680 trades, net -31.5 bp, net - coin twin +6.2 bp; M30_K10_H24: 6680 trades, net -5.5 bp, net - coin twin +31.2 bp; M30_K10_TP: 6680 trades, net -43.4 bp, net - coin twin -5.7 bp"
+added = "2026-11-29"
+
+[[version]]
+id = "fundcarry/B1/train"
+study = "fundcarry"
+kind = "train-screen"
+coin = "top-50 alts"
+period = "2021-01-01..2024-12-31"
+verdict = "gate fail"
+unit = "% a year (CAGR, 2x book, total capital)"
+net = 0.7
+twin = -7.4
+net_minus_twin = 8.0
+counts_stop_rule = "no"
+tries = 1
+ref = "fundcarry/results_b_train.json"
+note = "twin = RANDOM (5 random eligible coins, mean of 100 seeds); B1 +0.66%, RANDOM -7.39%, BTC +7.86%; weekly B1 +1.47 bp (97.5%: -12.95, +17.03), B1 - RANDOM +16.11 bp (+8.37, +22.76); 3 liquidations at 2x, fall 22.5% of capital; turnover 83x a year"
+added = "2026-11-29"
+
+[[version]]
+id = "fundcarry/B1/seen"
+study = "fundcarry"
+kind = "train-screen"
+coin = "top-50 alts"
+period = "2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+unit = "% a year (CAGR, 2x book, total capital)"
+net = -14.3
+twin = -18.2
+net_minus_twin = 3.9
+counts_stop_rule = "no"
+tries = 0
+ref = "fundcarry/results_b_seen.json"
+note = "the registered seen read, once; tries 0 (same version as fundcarry/B1/train); B1 -14.28%, RANDOM -18.19%, BTC +2.09%; weekly B1 - RANDOM +9.28 bp (-12.93, +28.55)"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/S_flip/test"
+study = "fundchg"
+kind = "backtest"
+coin = "small coins (outside top 50, V7 >= 2M)"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 22353
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = -29.6
+twin = -29.1
+net_minus_twin = -0.5
+counts_stop_rule = "no"
+tries = 1
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -41.0..-18.3 (98.75%); minus random-time twin -0.4 (-11.4..+10.7); before costs -12.1; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 4_2025_and_2026_positive, 5_train_net_above_0, 6_drawdown_under_20pct"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/S_24h/test"
+study = "fundchg"
+kind = "backtest"
+coin = "small coins (outside top 50, V7 >= 2M)"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 6561
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = -36.4
+twin = -31.5
+net_minus_twin = -5.0
+counts_stop_rule = "no"
+tries = 1
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -84.6..+14.3 (98.75%); minus random-time twin +4.3 (-44.2..+55.6); before costs -60.0; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 4_2025_and_2026_positive, 5_train_net_above_0, 6_drawdown_under_20pct"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/T50_flip/test"
+study = "fundchg"
+kind = "backtest"
+coin = "top 50 by V7"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 9108
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = -19.6
+twin = -20.5
+net_minus_twin = 0.9
+counts_stop_rule = "no"
+tries = 1
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -39.2..+1.4 (98.75%); minus random-time twin +0.6 (-19.5..+21.3); before costs -24.6; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 4_2025_and_2026_positive, 6_drawdown_under_20pct"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/BTC_flip/test"
+study = "fundchg"
+kind = "backtest"
+coin = "BTCUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 57
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = 0.4
+twin = -14.1
+net_minus_twin = 14.6
+counts_stop_rule = "no"
+tries = 1
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -53.2..+58.6 (98.75%); minus random-time twin +12.1 (-41.2..+69.7); before costs +14.5; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 4_2025_and_2026_positive"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/ETH_flip/test"
+study = "fundchg"
+kind = "replication"
+coin = "ETHUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "fail"
+trades = 74
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = -42.5
+twin = -14.2
+net_minus_twin = -28.3
+counts_stop_rule = "no"
+tries = 0
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -126.5..+43.4 (98.75%); minus random-time twin -29.5 (-114.8..+55.9); before costs -28.5; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 4_2025_and_2026_positive, 5_train_net_above_0, 6_drawdown_under_20pct"
+added = "2026-11-29"
+
+[[version]]
+id = "fundchg/SOL_flip/test"
+study = "fundchg"
+kind = "replication"
+coin = "SOLUSDT"
+period = "test 2025-01-01..2026-10-31"
+verdict = "inconclusive"
+trades = 100
+unit = "bp per trade (1,000 USDT notional, after fees, slippage, funding)"
+net = 1.5
+twin = -14.5
+net_minus_twin = 16.0
+counts_stop_rule = "no"
+tries = 0
+ref = "fundchg/results_test.json (code b63bf3b)"
+note = "twin = random direction (same exits); interval -72.2..+87.0 (98.75%); minus random-time twin +16.7 (-55.7..+102.1); before costs +15.1; missed checks: 1_net_interval_above_0, 2_minus_dir_twin_above_0, 3_minus_time_twin_above_0, 5_train_net_above_0, 6_drawdown_under_20pct"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/D30_K10_H24_SHORT/train-2022-2024"
+study = "pumps-watchlist"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10939
+unit = "bp per trade"
+net = -5.5
+twin = -17.2
+net_minus_twin = 11.7
+tries = 1
+ref = "pumps/watchlist_train.json"
+note = "walk-forward GBT dump picks, top 10 a day at 00:00 UTC, short 24 h; net by year 2022 +12.2, 2023 -17.1, 2024 -11.4; twin = 20 random coins shorted the same day; train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/D50_K10_H24_SHORT/train-2022-2024"
+study = "pumps-watchlist"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "gate missed (G2, G3)"
+trades = 10943
+unit = "bp per trade"
+net = -8.9
+twin = -17.2
+net_minus_twin = 8.3
+tries = 1
+ref = "pumps/watchlist_train.json"
+note = "walk-forward GBT dump picks, top 10 a day at 00:00 UTC, short 24 h; net by year 2022 -1.3, 2023 -13.2, 2024 -12.0; twin = 20 random coins shorted the same day; train only, not evidence"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/watchlist/train-2022-2024"
+study = "pumps-watchlist"
+kind = "train-screen"
+coin = "cross-section"
+period = "2022-01-01..2024-12-31"
+verdict = "descriptive, no verdict"
+tries = 0
+ref = "pumps/watchlist_train.json"
+note = "descriptive watchlist recall, no verdict; M50 top 10: 67 of 201 events caught, 10884 false alarms, lift 6.5; D30 top 10: 32 of 155 events caught, 10917 false alarms, lift 4.0; RV_up top 10: 66 of 201 events caught, 10883 false alarms, lift 6.4; RV_down top 10: 49 of 155 events caught, 10900 false alarms, lift 6.2"
+added = "2026-11-29"
+
+[[version]]
+id = "pumps/watchlist/seen-2025-2026"
+study = "pumps-watchlist"
+kind = "train-screen"
+coin = "cross-section"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+tries = 0
+ref = "pumps/watchlist_seen.json"
+note = "the registered seen-period read of the watchlist and short books; tries 0; M50 top 10: 322 of 1067 events caught, 6368 false alarms, lift 13.6; D30 top 10: 365 of 1034 events caught, 6325 false alarms, lift 15.9; RV_up top 10: 313 of 1067 events caught, 6377 false alarms, lift 13.2; RV_down top 10: 362 of 1034 events caught, 6328 false alarms, lift 15.8; D30_K10_H24_SHORT: 6680 trades, net -68.1 bp; D50_K10_H24_SHORT: 6680 trades, net -29.1 bp"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V1/train"
+study = "slowtrend"
+kind = "backtest"
+coin = "BTCUSDT+ETHUSDT"
+period = "train 2018-03-05..2024-12-31"
+verdict = "inconclusive"
+trades = 165
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 32.5
+twin = 18.3
+net_minus_twin = 14.2
+counts_stop_rule = "no"
+tries = 1
+ref = "slowtrend/results_train.json (code 4bf5fb4)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 32.5% (98.75%: -6.8..106.2), max DD 40.7%; HOLD 50/50 30.1% a year, max DD 81.5%; Calmar 0.80 vs HOLD 0.37; rule - TWIN_TIME 12.8% a year (-6.6..37.0); 24.2 trades a year; missed: 1_cagr_and_interval_above_0, 4_minus_time_twin_interval_above_0"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V2/train"
+study = "slowtrend"
+kind = "backtest"
+coin = "BTCUSDT+ETHUSDT"
+period = "train 2018-03-05..2024-12-31"
+verdict = "fail"
+trades = 197
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 44.6
+twin = 25.3
+net_minus_twin = 19.3
+counts_stop_rule = "no"
+tries = 1
+ref = "slowtrend/results_train.json (code 4bf5fb4)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 44.6% (98.75%: -10.8..182.8), max DD 51.2%; HOLD 50/50 30.1% a year, max DD 81.5%; Calmar 0.87 vs HOLD 0.37; rule - TWIN_TIME 17.6% a year (-10.0..52.2); 28.9 trades a year; missed: 1_cagr_and_interval_above_0, 2_drawdown_at_most_half_of_hold, 4_minus_time_twin_interval_above_0"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V3/train"
+study = "slowtrend"
+kind = "backtest"
+coin = "BTCUSDT+ETHUSDT"
+period = "train 2018-03-05..2024-12-31"
+verdict = "fail"
+trades = 61
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 35.1
+twin = 25.4
+net_minus_twin = 9.7
+counts_stop_rule = "no"
+tries = 1
+ref = "slowtrend/results_train.json (code 4bf5fb4)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 35.1% (98.75%: -16.8..175.5), max DD 65.1%; HOLD 50/50 30.1% a year, max DD 81.5%; Calmar 0.54 vs HOLD 0.37; rule - TWIN_TIME 12.2% a year (-18.0..52.3); 8.9 trades a year; missed: 1_cagr_and_interval_above_0, 2_drawdown_at_most_half_of_hold, 4_minus_time_twin_interval_above_0"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V4/train"
+study = "slowtrend"
+kind = "backtest"
+coin = "BTCUSDT+ETHUSDT"
+period = "train 2018-03-05..2024-12-31"
+verdict = "fail"
+trades = 59
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 28.4
+twin = 26.9
+net_minus_twin = 1.5
+counts_stop_rule = "no"
+tries = 1
+ref = "slowtrend/results_train.json (code 4bf5fb4)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 28.4% (98.75%: -18.9..156.6), max DD 64.5%; HOLD 50/50 30.1% a year, max DD 81.5%; Calmar 0.44 vs HOLD 0.37; rule - TWIN_TIME 5.7% a year (-24.8..44.4); 8.6 trades a year; missed: 1_cagr_and_interval_above_0, 2_drawdown_at_most_half_of_hold, 4_minus_time_twin_interval_above_0"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V1/seen"
+study = "slowtrend"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "seen 2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+trades = 55
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 1.7
+twin = -4.6
+net_minus_twin = 6.3
+counts_stop_rule = "no"
+tries = 0
+ref = "slowtrend/results_seen.json (code 22b10a7)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 1.7% (98.75%: -26.2..62.5), max DD 25.6%; HOLD 50/50 -16.1% a year, max DD 60.6%; Calmar 0.07 vs HOLD -0.27; rule - TWIN_TIME 6.8% a year (-11.0..31.9); 30.5 trades a year; the registered seen read, once; tries 0 (same version as train)"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V2/seen"
+study = "slowtrend"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "seen 2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+trades = 60
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = 7.8
+twin = -3.8
+net_minus_twin = 11.6
+counts_stop_rule = "no"
+tries = 0
+ref = "slowtrend/results_seen.json (code 22b10a7)"
+note = "spot long/cash BTC+ETH, weekly; CAGR 7.8% (98.75%: -29.1..107.0), max DD 29.7%; HOLD 50/50 -16.1% a year, max DD 60.6%; Calmar 0.26 vs HOLD -0.27; rule - TWIN_TIME 12.3% a year (-10.5..44.9); 33.3 trades a year; the registered seen read, once; tries 0 (same version as train)"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V3/seen"
+study = "slowtrend"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "seen 2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+trades = 14
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = -3.0
+twin = -2.6
+net_minus_twin = -0.4
+counts_stop_rule = "no"
+tries = 0
+ref = "slowtrend/results_seen.json (code 22b10a7)"
+note = "spot long/cash BTC+ETH, weekly; CAGR -3.0% (98.75%: -36.4..93.2), max DD 25.1%; HOLD 50/50 -16.1% a year, max DD 60.6%; Calmar -0.12 vs HOLD -0.27; rule - TWIN_TIME 0.8% a year (-26.2..48.0); 7.8 trades a year; the registered seen read, once; tries 0 (same version as train)"
+added = "2026-11-29"
+
+[[version]]
+id = "slowtrend/V4/seen"
+study = "slowtrend"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "seen 2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+trades = 11
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = -16.1
+twin = -3.2
+net_minus_twin = -12.9
+counts_stop_rule = "no"
+tries = 0
+ref = "slowtrend/results_seen.json (code 22b10a7)"
+note = "spot long/cash BTC+ETH, weekly; CAGR -16.1% (98.75%: -48.0..42.0), max DD 33.7%; HOLD 50/50 -16.1% a year, max DD 60.6%; Calmar -0.48 vs HOLD -0.27; rule - TWIN_TIME -13.6% a year (-40.3..29.8); 6.1 trades a year; the registered seen read, once; tries 0 (same version as train)"
+added = "2026-11-29"
+
+[[version]]
+id = "forward/slowtrend/V1"
+study = "slowtrend"
+kind = "forward"
+coin = "BTCUSDT+ETHUSDT"
+period = "from 2026-11-30"
+verdict = "running"
+unit = "% a year (CAGR, spot long/cash, after costs)"
+counts_stop_rule = "yes"
+ref = "slowtrend/forward/preregistration.toml"
+note = "V1 exactly as registered, scored on the PC after the fact; demo of 8 weeks on or after 27 Jan 2027 (not a verdict), verdict once on the first 52 weeks (decisions to 2027-11-22) at 95%; registered with the owner's yes 29 Nov 2026 19:29 UTC"
+added = "2026-11-29"
+
+[[version]]
+id = "volbot3/base/train-2023-2024"
+study = "volbot3"
+kind = "train-screen"
+coin = "cross-section"
+period = "2023-01-01..2024-12-31"
+verdict = "gate missed"
+trades = 87008
+unit = "bp per trade"
+net = -3.2
+twin = -19.0
+net_minus_twin = 15.8
+tries = 1
+ref = "volbot3/results_train.json"
+note = "D_hold on the v3 coverage, base model; net 2023 -10.9, 2024 +3.9 bp; train only, not evidence"
+added = "2026-12-02"
+
+[[version]]
+id = "volbot3/metrics/train-2023-2024"
+study = "volbot3"
+kind = "train-screen"
+coin = "cross-section"
+period = "2023-01-01..2024-12-31"
+verdict = "gate missed"
+trades = 89407
+unit = "bp per trade"
+net = -8.9
+twin = -19.0
+net_minus_twin = 10.1
+tries = 1
+ref = "volbot3/results_train.json"
+note = "D_hold on the v3 coverage, metrics model; net 2023 -18.1, 2024 -0.1 bp; train only, not evidence"
+added = "2026-12-02"
+
+[[version]]
+id = "volbot3/book/train-2023-2024"
+study = "volbot3"
+kind = "train-screen"
+coin = "cross-section"
+period = "2023-01-01..2024-12-31"
+verdict = "gate missed"
+trades = 85085
+unit = "bp per trade"
+net = -3.6
+twin = -19.0
+net_minus_twin = 15.4
+tries = 1
+ref = "volbot3/results_train.json"
+note = "D_hold on the v3 coverage, base model, thin-book filter; net 2023 -11.0, 2024 +3.0 bp; train only, not evidence"
+added = "2026-12-02"
+
+[[version]]
+id = "volbot3/all/train-2023-2024"
+study = "volbot3"
+kind = "train-screen"
+coin = "cross-section"
+period = "2023-01-01..2024-12-31"
+verdict = "gate missed"
+trades = 87306
+unit = "bp per trade"
+net = -8.7
+twin = -19.0
+net_minus_twin = 10.3
+tries = 1
+ref = "volbot3/results_train.json"
+note = "D_hold on the v3 coverage, metrics model, thin-book filter; net 2023 -16.8, 2024 -1.0 bp; train only, not evidence"
+added = "2026-12-02"
+
+[[version]]
+id = "volbot3/seen-2025-2026"
+study = "volbot3"
+kind = "train-screen"
+coin = "cross-section"
+period = "2025-01-01..2026-10-31"
+verdict = "seen, not evidence"
+unit = "bp per trade"
+tries = 0
+ref = "volbot3/results_seen.json"
+note = "the registered seen-period read of the 4 versions; tries 0, it can't pass anything; base: 78684 trades, net -14.3 bp, - twin +9.5 bp; metrics: 78418 trades, net -15.5 bp, - twin +8.3 bp; book: 72828 trades, net -15.7 bp, - twin +8.0 bp; all: 72678 trades, net -16.0 bp, - twin +7.7 bp"
+added = "2026-12-02"
+
+# Later states (appended 2026-12-03): a [[status]] entry changes only the verdict of the version with its id;
+# lmap.ledger.load applies the latest one. The rows above stay as written.
+
+[[status]]
+id = "forward/carry/a_always_on"
+verdict = "stopped"
+date = "2026-11-29"
+ref = "CRITERIA.md (29 Nov 2026, 15:38 UTC); paper_runs.toml; commit a442f86"
+note = "stopped and disabled on the VPS at 15:38:13 UTC on the owner's word; no verdict, not a result; counts_stop_rule left as written"
+
+[[status]]
+id = "forward/carry/b_on_off"
+verdict = "stopped"
+date = "2026-11-29"
+ref = "CRITERIA.md (29 Nov 2026, 15:38 UTC); paper_runs.toml; commit a442f86"
+note = "stopped and disabled on the VPS at 15:38:13 UTC on the owner's word; no verdict, not a result; counts_stop_rule left as written"
+
+[[status]]
+id = "paper/R1/S2_liquidation_fade"
+verdict = "stopped"
+date = "2026-11-29"
+ref = "CRITERIA.md (29 Nov 2026, 15:38 UTC); paper_runs.toml; commit a442f86"
+note = "recorded with lmap paper-stop at 6 of 377 trades; interim, not a result; a finished test without a pass, the 5th in a row, so the stop rule was reached (CRITERIA.md)"
+
+[[version]]
+id = "riskbrake/train"
+study = "riskbrake"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "train 2021-09-06..2024-12-31"
+verdict = "train only, not evidence"
+trades = 311
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = -1.8
+twin = 12.2
+net_minus_twin = -13.9
+counts_stop_rule = "no"
+tries = 3
+ref = "riskbrake/results_train.json (code 268d95c)"
+note = "net and twin are ALL's (the best CAGR of the three); BTC+ETH spot, daily brake (full/half/cash), measured costs; HOLD 9.0% a year, max DD 77.5%; VOL CAGR -4.6%, max DD 73.2%, Calmar -0.06, twin 11.2%, read fail; ALL CAGR -1.8%, max DD 68.2%, Calmar -0.03, twin 12.2%, read fail; EARNED CAGR -3.4%, max DD 73.2%, Calmar -0.05, twin 11.3%, read fail; three versions in one read (tries 3)"
+added = "2026-12-03"
+
+[[version]]
+id = "riskbrake/seen"
+study = "riskbrake"
+kind = "train-screen"
+coin = "BTCUSDT+ETHUSDT"
+period = "seen 2025-01-06..2026-10-31"
+verdict = "seen, not evidence"
+trades = 193
+unit = "% a year (CAGR, spot long/cash, compounding, after costs)"
+net = -5.6
+twin = -9.8
+net_minus_twin = 4.2
+counts_stop_rule = "no"
+tries = 0
+ref = "riskbrake/results_seen.json (code 53d0ab5)"
+note = "net and twin are VOL's (the best CAGR of the three); BTC+ETH spot, daily brake (full/half/cash), measured costs; HOLD -16.1% a year, max DD 60.6%; VOL CAGR -5.6%, max DD 55.6%, Calmar -0.10, twin -9.8%, read fail; ALL CAGR -8.9%, max DD 50.2%, Calmar -0.18, twin -10.8%, read fail; EARNED CAGR -5.6%, max DD 55.6%, Calmar -0.10, twin -9.8%, read fail; the registered seen read, once, the same three versions as train (tries 0)"
+added = "2026-12-03"
+
+[[version]]
+id = "forward/riskbrake/VOL"
+study = "riskbrake"
+kind = "forward"
+coin = "BTCUSDT+ETHUSDT"
+period = "from 2026-12-07"
+verdict = "running"
+unit = "% a year (CAGR, spot long/cash, after costs)"
+counts_stop_rule = "yes"
+ref = "riskbrake/forward/preregistration.toml"
+note = "VOL (the volatility-only yardstick) exactly as in riskbrake/preregistration.toml, daily decisions, scored on the PC after the fact. VOL, ALL and EARNED together are ONE test toward the stop rule (one verdict day, 98.33% intervals, Bonferroni over the three); these three rows are that one test. Demo of 7 weeks on or after 27 Jan 2027 (not a verdict); verdict once on the first 52 weeks (Monday decisions 2026-12-07 .. 2027-11-29) on or after 7 Dec 2027; registered with the owner's yes 3 Dec 2026 18:12 UTC"
+added = "2026-12-03"
+
+[[version]]
+id = "forward/riskbrake/ALL"
+study = "riskbrake"
+kind = "forward"
+coin = "BTCUSDT+ETHUSDT"
+period = "from 2026-12-07"
+verdict = "running"
+unit = "% a year (CAGR, spot long/cash, after costs)"
+counts_stop_rule = "yes"
+ref = "riskbrake/forward/preregistration.toml"
+note = "ALL (every idle dataset with an equal vote) exactly as in riskbrake/preregistration.toml, daily decisions, scored on the PC after the fact. VOL, ALL and EARNED together are ONE test toward the stop rule (one verdict day, 98.33% intervals, Bonferroni over the three); these three rows are that one test. Demo of 7 weeks on or after 27 Jan 2027 (not a verdict); verdict once on the first 52 weeks (Monday decisions 2026-12-07 .. 2027-11-29) on or after 7 Dec 2027; registered with the owner's yes 3 Dec 2026 18:12 UTC"
+added = "2026-12-03"
+
+[[version]]
+id = "forward/riskbrake/EARNED"
+study = "riskbrake"
+kind = "forward"
+coin = "BTCUSDT+ETHUSDT"
+period = "from 2026-12-07"
+verdict = "running"
+unit = "% a year (CAGR, spot long/cash, after costs)"
+counts_stop_rule = "yes"
+ref = "riskbrake/forward/preregistration.toml"
+note = "EARNED (candles plus each family that earned its place at the 1 Jan refit) exactly as in riskbrake/preregistration.toml, daily decisions, scored on the PC after the fact. VOL, ALL and EARNED together are ONE test toward the stop rule (one verdict day, 98.33% intervals, Bonferroni over the three); these three rows are that one test. Demo of 7 weeks on or after 27 Jan 2027 (not a verdict); verdict once on the first 52 weeks (Monday decisions 2026-12-07 .. 2027-11-29) on or after 7 Dec 2027; registered with the owner's yes 3 Dec 2026 18:12 UTC"
+added = "2026-12-03"
+
+[[version]]
+id = "forward/bookfilter/Q1"
+study = "bookfilter"
+kind = "forward"
+coin = "50 coins (live_multi.toml [coins] book + BTCUSDT)"
+period = "from 2027-01-01, 26 weeks"
+verdict = "running"
+unit = "bp/trade (market-adjusted gross, agree minus disagree, day fixed effects)"
+counts_stop_rule = "no"
+ref = "bookfilter/preregistration.toml"
+note = "Q1, a measurement, one ledger try, not counted toward the stop rule: the order-book lean in [T+14m, T+15m) against volbot D_hold's direction on the 50 covered coins, 97.5% two-way (days x coins) bootstrap; scored once on the PC after day 182; interim 27 Jan 2027 'no power'; registered with the owner's yes 4 Dec 2026 (amendment a1)"
+added = "2026-12-04"
+
+[[version]]
+id = "forward/bookfilter/Q2"
+study = "bookfilter"
+kind = "forward"
+coin = "50 coins (live_multi.toml [coins] book + BTCUSDT)"
+period = "from 2027-01-01, 26 weeks"
+verdict = "running"
+unit = "bp/trade (net at half-spread x1.7, measured per-coin costs)"
+counts_stop_rule = "yes"
+ref = "bookfilter/preregistration.toml"
+note = "Q2, a test counted toward the stop rule: agree-only trades of volbot D_hold on the 50 covered coins, 10,000 USDT account, at most 10 x 1,000 USDT, 15% trade stop, 550-trade coin cap, fail at a 2,000 USDT drop; six-check pass bar at 97.5%; scored once on the PC after day 182; registered with the owner's yes 4 Dec 2026 (amendment a1)"
+added = "2026-12-04"

@@ -1,0 +1,166 @@
+{
+ "symbol": "ETHUSDT",
+ "start": "2020-01-01T00:00:00Z",
+ "start_rule": {
+  "rule": "fixed in the pre-registration"
+ },
+ "period": [
+  "2020-01-01 00:00",
+  "2023-01-01 00:00"
+ ],
+ "qa": {
+  "bars": 315648,
+  "spot_missing": 446,
+  "perp_missing": 0,
+  "mark_missing": 298,
+  "first_spot": 1577836800000,
+  "first_perp": 1577836800000,
+  "first_mark": 1577836800000,
+  "funding_rows": 3288,
+  "funding_rest_rows": 0,
+  "sliced_until": 1672530900000
+ },
+ "b_params": {
+  "theta": 3.777777777777778e-05,
+  "N": 9
+ },
+ "funding": {
+  "payments": 3288,
+  "negative_share": 0.1362530413625304,
+  "mean_rate": 0.00020016565693430657,
+  "mean_annualized_on_notional": 0.2193315185857664,
+  "longest_negative_payments": 25,
+  "longest_negative_from": "2022-09-08 08:00",
+  "longest_negative_to": "2022-09-16 08:00",
+  "longest_negative_days": 8.33
+ },
+ "a": {
+  "1x": {
+   "start": "2020-01-01 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1096.0,
+   "nav_end": 13541.46067024169,
+   "total_return": 0.35414606702416895,
+   "cagr": 0.10631421629433935,
+   "annualized_simple": 0.11802176184359281,
+   "years": {
+    "2020": 0.13414456549331444,
+    "2021": 0.18900908096890046,
+    "2022": 0.004180827060108028
+   },
+   "worst_month": {
+    "month": "2022-09",
+    "return": -0.0027186156253505844
+   },
+   "max_drawdown": 0.037465103680138334,
+   "max_drawdown_at": "2021-08-13 06:20",
+   "funding_usdt": 3621.7959151414034,
+   "fees_usdt": 34.83411075430499,
+   "payments": 3287,
+   "trades": 12,
+   "topups": 10,
+   "topup_usdt": 12543.336625363807,
+   "resizes": 10,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "2x": {
+   "start": "2020-01-01 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1096.0,
+   "nav_end": 14477.514545537704,
+   "total_return": 0.4477514545537704,
+   "cagr": 0.13123400546862607,
+   "annualized_simple": 0.14921644048883634,
+   "years": {
+    "2020": 0.16035322650130657,
+    "2021": 0.24187027601415534,
+    "2022": 0.004679552115288255
+   },
+   "worst_month": {
+    "month": "2022-09",
+    "return": -0.0030406853482134455
+   },
+   "max_drawdown": 0.05344015441063421,
+   "max_drawdown_at": "2021-08-13 06:20",
+   "funding_usdt": 4587.874114858393,
+   "fees_usdt": 45.850139692771066,
+   "payments": 3287,
+   "trades": 14,
+   "topups": 23,
+   "topup_usdt": 19826.31627578326,
+   "resizes": 12,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "3x": {
+   "start": "2020-01-01 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 1096.0,
+   "nav_end": 15006.872188915373,
+   "total_return": 0.5006872188915372,
+   "cagr": 0.14485369595847852,
+   "annualized_simple": 0.16685767034683754,
+   "years": {
+    "2020": 0.1757060913590529,
+    "2021": 0.26949337089152414,
+    "2022": 0.005451156649757927
+   },
+   "worst_month": {
+    "month": "2022-09",
+    "return": -0.0035380476889014245
+   },
+   "max_drawdown": 0.04884480386637036,
+   "max_drawdown_at": "2021-08-13 06:20",
+   "funding_usdt": 5121.594962567815,
+   "fees_usdt": 49.21025601224046,
+   "payments": 3287,
+   "trades": 16,
+   "topups": 35,
+   "topup_usdt": 25333.84612207534,
+   "resizes": 14,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  }
+ },
+ "b_2x": {
+  "start": "2020-01-01 00:00",
+  "end": "2023-01-01 00:00",
+  "days": 1096.0,
+  "nav_end": 14515.994615466907,
+  "total_return": 0.45159946154669073,
+  "cagr": 0.13223513332293635,
+  "annualized_simple": 0.15049881690686934,
+  "years": {
+   "2020": 0.156282756660455,
+   "2021": 0.24715856702649064,
+   "2022": 0.006609616211127767
+  },
+  "worst_month": {
+   "month": "2022-09",
+   "return": -0.0014131528188670028
+  },
+  "max_drawdown": 0.04761663875860578,
+  "max_drawdown_at": "2021-08-13 06:20",
+  "funding_usdt": 4681.088171987869,
+  "fees_usdt": 88.41713021294142,
+  "payments": 3124,
+  "trades": 44,
+  "topups": 23,
+  "topup_usdt": 27791.334882826908,
+  "resizes": 17,
+  "liquidations": 0,
+  "liq_lost_usdt": 0.0,
+  "liq_events": []
+ },
+ "run_utc": "2026-11-28T14:27:08Z",
+ "git_head": "3914a65",
+ "dirty": true,
+ "dirty_files": [
+  "src/lmap/alt/__init__.py",
+  "tests/test_alt.py"
+ ]
+}

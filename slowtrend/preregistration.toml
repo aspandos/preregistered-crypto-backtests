@@ -1,0 +1,222 @@
+# Slow trend on BTC and ETH: long or cash on Binance spot, checked weekly, sized by volatility.
+# Pre-registration, written 29 Nov 2026 from about 19:15 UTC, before any return of these rules was computed by this
+# study and before the 2017-2020 spot files were downloaded. What had been seen is listed in [slowtrend.disclosure].
+#
+# Why this study exists: every fast idea in this project found +5 to +9 bp before costs and lost it to 12-30 bp of
+# costs a round trip; the weekly top-50 trend study (trendml) failed on 2025-26 with costs of only 1-2 bp a week, so
+# its problem was the signal on alts. After a talk about how realistic the goal is, the owner was
+# advised to hold for days or weeks, trade less often and more cheaply, and aim lower: beat cash after costs, with
+# smaller drawdowns than holding. They agreed to this design: a slow trend on BTC and ETH only, long or
+# cash, sized by volatility, weekly checks, history back to 2017 so the 2018 and 2022 crashes are in the test. They
+# were told the expected outcome: probably less return than holding in strong bull years and much smaller drops, and
+# that it can't be proven by 27 Jan 2027; a real verdict needs about a year forward.
+#
+# Change rule: never edit a line below. A change is a dated block under [amendments] with the reason, committed
+# before the data it affects is seen. Every variant ever run is listed in slowtrend/report.md.
+#
+# Paper only. No exchange account, no API key, no orders. A result here is not advice to buy or sell anything.
+
+registered_utc = "2026-11-29"
+
+[slowtrend.user_stories]
+# From the brief; the report is checked against them at the end.
+stories = [
+  "1. The owner opens slowtrend/report.md on the PC. Within the first screen they see, after costs on 2018-2024 and on 2025-Oct 2026, whether the slow trend beat cash and how its worst drop compares with holding BTC/ETH.",
+  "2. A later reader finds this pre-registration's commit, dated before any return. They can see that neither the 2025-26 read nor the forward weeks were used to choose anything.",
+  "3. On 27 Jan 2027 the final report shows the forward demo weeks next to the backtest, marked 'not a verdict'. The real verdict comes after 52 forward weeks.",
+]
+
+[slowtrend]
+instrument = "Binance spot BTCUSDT and ETHUSDT, long or cash, no leverage, no shorts, no borrowing"
+capital_usdt = 10000             # starting capital; the book compounds (NAV), unlike trendml's fixed capital
+split = "two halves: each decision gives each coin a sleeve of 0.5 x NAV; the split is reset every week"
+timezone = "UTC for every clock time below"
+decision_time = "Monday 00:00 UTC, once a week, from daily closes up to and including Sunday's (the close at 24:00)"
+fill_time = "the open of the 1h bar starting Monday 01:00 UTC, one hour after the decision"
+fill_fallback = "if that bar is missing, the open of the first existing bar of the coin in the next 23 hours; if none, that coin isn't traded that week (counted) and keeps its holdings"
+# Why weekly and slow: a few trades a year make a 24 bp round trip cost little; Monday 00:00 is the usual crypto
+# week boundary (trendml's too). The six other weekdays are run as a reported sensitivity (rebalance timing luck).
+
+[slowtrend.data]
+source = "Binance Vision spot monthly 1h klines, BTCUSDT and ETHUSDT"
+on_disk = "data/raw/fundcarry_spot_1h: BTCUSDT 2020-11 .. 2026-10, ETHUSDT 2021-01 .. 2026-10 (the fundcarry B1 download, checksummed)"
+to_download = "data/raw/slowtrend_spot_1h: BTCUSDT 2017-08 .. 2020-10 (39 zips) and ETHUSDT 2017-08 .. 2020-12 (41 zips), 80 zips, 3.24 MB, sized 29 Nov 2026 19:11 UTC (data/slowtrend/plan.json); only after the owner's yes"
+loader = "src/lmap/slowtrend/data.py: each zip checked against its .CHECKSUM, read in memory, never extracted; a month is read from the first folder that has it verified; a bar with no trades counts as missing; a run never loads a bar after its period's last day"
+daily_close = "c(D) at a day boundary D (00:00 UTC) = close of the last existing 1h bar in [D - 24 h, D); a day with no bar takes the previous day's close (filled, counted)"
+daily_log_return = "ln(c(D) / c(D - 1 day))"
+
+[slowtrend.periods]
+# The first spot bars on Vision are from 17 Aug 2017. A decision needs 200 daily closes of both coins, so the first
+# decision is expected on Monday 5 Mar 2018 (the code computes it from the files and reports it).
+train = ["2017-08-01", "2024-12-31"]
+train_first_decision = "the first Monday with 200 daily closes of both coins (expected 2018-03-05)"
+seen = ["2025-01-01", "2026-10-31"]
+# A week belongs to the period of its decision Monday. A week is taken only if its exit fill (the next Monday 01:00)
+# is at or before 23:00 of the period's last day, so no period reads a bar of the next one.
+week_rule = "decision Monday m with m + 7 days + 1 h <= last day 23:00 UTC"
+weeks_expected = {train = "356 (2018-03-05 .. 2024-12-23)", seen = "94 (2025-01-06 .. 2026-10-19)"}
+start_and_end = "each period starts in cash at its first decision and sells everything at its last exit fill, with the cost; signals of the seen period use history from 2017 (warm-up), not returns"
+train_use = "the pass bar below is scored on train, once, after the owner's yes to it. The rules have no fitted parameter, so train is the scored period (see the disclosure for why it is still not clean evidence)"
+seen_use = "read once, for all variants together, only if the owner wants it, logged in out/slowtrend_runs.jsonl (a started line before and a finished line after), labelled 'seen, not evidence': the 2025-26 market path is known to the analyst and to other studies here, and nothing is chosen from it"
+forward_use = "slowtrend/forward/preregistration.toml (proposed in the same commit): V1 from Monday 30 Nov 2026, demo on or after 27 Jan 2027, verdict once after 52 weeks"
+
+# ---------------------------------------------------------------------------------------------
+# Variants: 4, fixed here, no grid, Bonferroni over the 4.
+
+[slowtrend.signals]
+# Per coin at decision m, from c(D) for D <= m (c(m) is Sunday's close):
+ma = "MA_L(m) = mean of the L daily closes c(m - i days), i = 0 .. L - 1"
+above = "a_L = 1 if c(m) > MA_L(m), else 0"
+sigma = "sigma_ann(m) = sqrt(365) x sqrt(mean of the squared daily log returns of the 30 days ending at m); needs 25 returns that aren't across a filled day"
+data_rule = "if c(m) is itself filled, or more than 5 of the 200 closes c(m - 199 d) .. c(m) are filled, the coin gets no new decision that week and keeps its holdings (counted)"
+
+[slowtrend.variants.V1]
+# Primary. The ensemble of three classic moving-average filters, sized to a volatility target, equal risk per coin.
+signal = "s = (a_50 + a_100 + a_200) / 3, so 0, 1/3, 2/3 or 1"
+target = "x = 0.5 x s x min(1, 0.40 / sigma_ann): the coin's share of NAV; each sleeve aims at 40% a year of volatility and is capped at fully invested, so the book is never above 100% exposure"
+primary = true
+[slowtrend.variants.V2]
+signal = "the same s as V1"
+target = "x = 0.5 x s (V1 without the volatility sizing)"
+[slowtrend.variants.V3]
+signal = "s = a_200 (the textbook 200-day average rule)"
+target = "x = 0.5 x s"
+[slowtrend.variants.V4]
+# Absolute momentum. 6 months, not 12, so V4 needs no more history than the 200-day average and all four variants
+# trade the same weeks from 2018-03-05; 12 months would start in Aug 2018 and miss part of the 2018 fall.
+signal = "s = 1 if c(m) > c(m - 182 days), else 0"
+target = "x = 0.5 x s"
+
+[slowtrend.trading]
+band = 0.10                      # of NAV, per coin
+band_rule = "at a fill, coin i is traded to its target only if |x_target - x_held| >= 0.10, or if x_target = 0 and the coin is held (an exit to cash always executes); otherwise the holding is left as it drifted"
+x_held = "value of the coin held at the fill price / NAV at the fill price, before trading"
+holding = "quantities are constant between fills; the rest of NAV is USDT cash"
+
+[slowtrend.costs]
+taker_fee = 0.0010               # per side on traded notional, spot VIP0, no BNB discount
+slippage = 0.0002                # per side; the movers' 2 bp floor, unmeasured (the project's research priorities)
+per_side_total = 0.0012          # a round trip costs 0.24% of the notional traded
+cash_rate = 0.0                  # USDT cash earns nothing
+sensitivity = ["costs x 2 (0.24% a side)", "costs x 0 (gross)", "cash earning 4% a year on the uninvested part, accrued per week (reported only)"]
+# Why 2 bp: BTCUSDT and ETHUSDT are Binance's deepest spot books; an order of a few thousand to tens of thousands of
+# USDT at an hourly open is well inside the top of the book. This study is registered before the bookDepth batch
+# (the project's research priorities), and bookDepth covers futures, not spot. Valid for a book up to about 100k USDT.
+
+[slowtrend.benchmarks]
+cash = "0% (and 4% a year as the sensitivity)"
+buy_and_hold = "HOLD: 50/50 BTC/ETH bought at the first fill of the period with the same costs, never rebalanced, sold at the last exit fill with the cost. HOLD is the benchmark of checks 2 and 3"
+also_reported = "HOLD_BTC and HOLD_ETH alone, and ALWAYS_IN: the variant's own machinery with s = 1 every week (V1: the volatility-sized always-long book)"
+random_time = """TWIN_TIME (scored, check 4): the variant's own signal series s_i(k) over the period's K weeks, circularly shifted
+by a random offset in 1 .. K - 1 drawn independently per coin, then traded by the same rules (V1's volatility scale
+of the week, the band, the costs of its own trades). 1,000 draws, seed 0; the twin's weekly return is the mean over
+the draws. It keeps the rule's long share and the length of its spells in and out, and places them at random weeks,
+so it earns the coins' drift times the rule's average exposure with about the rule's costs: rule - twin is the timing."""
+random_signal = """TWIN_SIGNAL (reported): each week each sub-vote (V1, V2: the three a_L; V3, V4: the one signal) is a fair coin flip,
+traded by the same rules with its own costs, 1,000 draws, seed 0. It shows what a no-skill weekly signal with the
+same sizing earns after its own, larger, costs. Its CAGR, max drawdown and return per drawdown are given as the
+mean and the 5th and 95th percentiles over draws."""
+
+[slowtrend.scoring]
+weekly_return = "R(k) = V(k+1) / V(k) - 1, V(k) = NAV at fill k before trading; week k carries the costs of the trades at fill k, and the last week also the final sale"
+cagr = "(V_end / V_start) ^ (365.25 / days) - 1, days from the first fill to the last exit fill"
+max_drawdown = "largest fall of NAV from its running peak, NAV marked at every 1h close (holdings at the last existing close) and at every fill; the cost of a final sale isn't in the marks"
+return_per_drawdown = "CAGR / max drawdown (the Calmar ratio over the whole period)"
+bootstrap = "moving blocks of 13 weeks (a quarter: trend spells last months, so shorter blocks would understate the error), 10,000 reps, seed 0, over the period's weeks"
+statistic_check1 = "mean weekly log return ln(1 + R(k)); its interval maps to a CAGR interval by exp(mean x 365.25 / 7) - 1"
+statistic_check4 = "mean of d(k) = R_rule(k) - R_TWIN_TIME(k), simple returns"
+n_tests = 4
+interval = 0.9875                # 1 - 0.05 / 4, two-sided, Bonferroni over the 4 variants
+also_reported = [
+  "CAGR, total return, annual volatility and Sharpe of weekly returns (x sqrt(52.18)), worst month, worst week, max drawdown with its dates, time to recover",
+  "per calendar year (2018 from March, to 2024; seen 2025 and Jan-Oct 2026): return and max drawdown, rule against HOLD",
+  "trades a year (coin trades executed), signal changes a year, turnover a year (traded notional / NAV), cost drag in % a year, mean exposure, share of weeks with any coin held",
+  "per coin: the BTC and ETH sleeves on their own (each coin's half run alone on 0.5 x capital, against holding it)",
+  "sensitivities: costs x 2, costs x 0, cash at 4% a year, the six other rebalance weekdays (Tuesday .. Sunday 00:00, fill an hour later)",
+  "the share of the rule's total log return from its best 5 weeks",
+  "measured MDE80 = 3.339 x the bootstrap SE of the mean weekly log return (and of d)",
+  "the equity curve and drawdown against HOLD, as derived charts (CC BY-NC-SA 4.0, credit Binance Vision)",
+]
+
+[slowtrend.power]
+# Before any data (an assumption, not a result). With about iid weekly returns, the smallest annualized Sharpe that
+# check 1 detects 80% of the time at the 98.75% interval is (z(1 - 0.0125/2) + z(0.80)) x sqrt(52.18 / 356)
+# = 3.339 x 0.383 = about 1.28. Probability that check 1 passes for a true Sharpe of 0.5 / 1.0 / 1.5 / 2.0: about
+# 12% / 55% / 92% / 99.7%. Check 4 has the same formula on d(k): the timing part alone needs an annualized
+# mean/SD of d of about 1.28. Its SD is about the coins' weekly SD (8-12%) times the swing in exposure (0.2-0.5), so
+# d needs a mean of very roughly 10-30% a year: likely only if the rule really sidestepped the 2018 and 2022 falls
+# AND kept most of the rises. The 13-week blocks widen every interval beyond the iid guess. Seen period (94 weeks,
+# not scored): MDE Sharpe about 2.49. Forward (52 weeks, one variant at 95%): about 2.81.
+mde80_sharpe_guess = {train = 1.28, seen = 2.49, forward_52w = 2.81}
+pass_probability_check1_guess = {sharpe_0_5 = 0.12, sharpe_1_0 = 0.55, sharpe_1_5 = 0.92, sharpe_2_0 = 0.997}
+mde_factor = 3.339
+trades_a_year_guess = "V3 and V4: about 3-6 signal changes a coin a year, so roughly 6-12 trades a year in all; V2: up to about 3 times as many changes, each of a third of a sleeve; V1: V2's plus volatility rebalances, most cut by the 10% band, so roughly 15-30. A guess, counted in the report. With so few trades, the per-trade statistics of the other studies don't apply; the unit is the week."
+
+[slowtrend.pass_bar]
+# PROPOSED to the owner on 29 Nov 2026, before any return existed. Binding only after their yes, recorded as a
+# dated amendment here and in CRITERIA.md. Each variant gets its own verdict, on train, net of costs.
+status = "proposed"
+pass_if_all = [
+  "1. Beats cash: CAGR > 0, and the 98.75% interval of the mean weekly log return is above zero",
+  "2. Smaller drops: max drawdown at most half of HOLD's over the same weeks (point estimates)",
+  "3. Paid for the drops: CAGR / max drawdown at least HOLD's (point estimates)",
+  "4. Timing, not drift: mean of rule - TWIN_TIME has its 98.75% interval above zero",
+]
+fail_if_any = ["CAGR <= 0", "check 2 missed", "check 3 missed"]
+inconclusive = "CAGR > 0 and checks 2 and 3 met, but the interval of check 1 or of check 4 includes zero"
+win_rate = "never part of the bar"
+not_scored = "the seen read; the sensitivities; the per-coin sleeves; TWIN_SIGNAL; the other weekdays"
+
+[slowtrend.after_a_pass]
+# The house challenges (research/ledger.toml header), in this order. Nothing live starts from this study.
+steps = [
+  "1. The identical version on fresh data: V1's forward run (slowtrend/forward/), whatever the train ranking; a passing V2-V4 isn't swapped in. A passing V2, V3 or V4 would need a forward registration of its own, asked of the owner.",
+  "2. A blind second read for lookahead and code bugs, plus local-review (ask the owner whether the GPU is free first).",
+  "3. The robustness reads: costs x 2, each year, each coin, the other weekdays, the share from the best 5 weeks.",
+  "4. No change after a pass: any tweak is a new version, in the ledger.",
+]
+
+[slowtrend.limits]
+items = [
+  "1h bars and one fill an hour after the decision; slippage is a flat, unmeasured 2 bp a side; no partial fills",
+  "two coins on one exchange: exchange failure, frozen withdrawals, a USDT de-peg and tax aren't modelled",
+  "fixed rules from the literature, no fitted parameter; the 2018-2024 path was not hidden from the analyst (disclosure)",
+  "one market history: two crashes and two bull runs in train; a year forward is one more path, not a sample of many",
+  "a book of 10,000 USDT growing with NAV; costs are valid to about 100k USDT",
+]
+
+[slowtrend.disclosure]
+seen = """The analyst (Claude Opus 5.5) knows the broad BTC and ETH price path from its training data, which runs to about
+mid-2026: the 2017-18 bubble and the 2018 fall, the March 2020 crash, the 2020-21 bull run, the 2022 fall (LUNA, FTX),
+the 2023-24 recovery and the 2024 spot ETFs, and much of 2025. It also knows that the 200-day average rule on BTC is
+widely reported to have cut drawdowns in these years. That knowledge can't be removed, so the train result says how
+these textbook rules would have done on a history everyone knows, not that they have an edge. This is why the pass
+bar asks for timing against a random-time twin, why no variant or parameter is chosen from data, and why the forward
+run is the only clean evidence.
+Seen by this session in this project: trendml/report.md and its status note (simple trend rules on top-50 alts failed
+on 2025-26; ML_LS inconclusive; costs 1-2 bp a week; BTC fell 21.5% from 2 to 23 Nov 2026 at the 01:00 opens);
+the fundcarry note (BTC carry about +7.9% a year on 2020-24 and +2.1% on 2025-26, a market-neutral book); CRITERIA.md
+sections 1-18. No study here has computed a moving-average, momentum or volatility-target book on BTC or ETH spot.
+No slowtrend number on real data exists at registration: no daily close, signal or return has been computed. The
+2017-2020 files aren't downloaded yet; the 2020-2026 files on disk were read only by the fundcarry code."""
+variant_origin = """From the brief (written by the parent session after the owner's yes): V1 the average of the 50-, 100- and
+200-day average filters sized to about 40% a year per coin, capped at 100%, equal risk; V2 without the sizing; V3 the
+200-day average; V4 the sign of the 6- or 12-month return; weekly Monday decisions, next-bar fills, a 10% band, 0.1%
+fee plus slippage, 2x costs and 4% cash as sensitivities. Fixed by this session without data: 6 months (not 12) for
+V4 (reason in [slowtrend.variants.V4]), 30-day volatility, 2 bp slippage, the 01:00 fill, the exit-always band rule,
+13-week bootstrap blocks, the circular-shift twin, and failing a variant whose drawdown misses check 2 or 3."""
+
+[amendments]
+# 1. 29 Nov 2026, about 19:29 UTC, before any slowtrend return existed and before the download ran: the owner answered four
+# questions (asked after cafe491, committed 19:17:36 UTC).
+#    - Download: yes, 3.2 MB (80 zips, data/slowtrend/plan.json).
+#    - Pass bar: yes, as written. The dialog stated checks 1-4, the fail and inconclusive rules, the
+#      power (a Sharpe of about 1.3 detected four times in five; check 4 the most likely to miss), and that textbook
+#      rules on a known history aren't clean evidence. So [slowtrend.pass_bar] decides each variant's verdict on train.
+#    - Seen read: yes, once, for all 4 variants, labelled seen, not evidence.
+#    - Forward: yes, register it. slowtrend/forward/preregistration.toml gets its own amendment 1.
+pass_bar_agreed = true
+pass_bar_agreed_utc = "2026-11-29T19:29Z"
+pass_bar_owner_answer = "yes, as written"
+seen_read_agreed = "yes, once"
+download_agreed = "yes, 3.2 MB"

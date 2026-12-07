@@ -1,0 +1,2405 @@
+{
+ "made_utc": "2026-12-03T19:18:14Z",
+ "draws": 1000,
+ "raw_bars": {
+  "BTCUSDT": {
+   "bars_with_trades": 46024,
+   "mismatched": 0,
+   "zero_trade_rows": 1,
+   "grid_bar_without_raw_row": 0
+  },
+  "ETHUSDT": {
+   "bars_with_trades": 46024,
+   "mismatched": 0,
+   "zero_trade_rows": 1,
+   "grid_bar_without_raw_row": 0
+  }
+ },
+ "periods": {
+  "train": {
+   "first_decision": "2021-09-06",
+   "last_exit_fill": "2024-12-30 01:00",
+   "weeks": 173,
+   "results_git_head": "268d95c",
+   "books": {
+    "VOL": {
+     "book": "VOL",
+     "weekly_nav_points": 174,
+     "max_rel_weekly_nav_diff": 6.517102373700501e-16,
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 8543.195248253553,
+      "committed": 8543.195248253553,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 8543.195248253553,
+      "total_return": -0.14568047517464477,
+      "cagr": -0.046378592237918514,
+      "max_drawdown": 0.7319786682064081,
+      "calmar": -0.06336057900643681,
+      "fills": 106,
+      "fills_by_coin": [
+       52,
+       54
+      ],
+      "fills_per_year": 31.970685383980182,
+      "stops": 6,
+      "turnover_per_year": 8.80005902144612,
+      "cost_pct_per_year": 0.948670905814208,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.40483437534308064,
+       "fitted": 0.5287327006801857,
+       "measured": 0.015103829790941613
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2021-09-22",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-01-22",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-01-25",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2022-05-10",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-05-12"
+       ],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-05-11",
+         "target"
+        ],
+        [
+         "2022-05-12",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2022-05-12",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-05-10"
+       ],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-06-14",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-06-14",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2024-08-06",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2024-08-06",
+         "target"
+        ]
+       ]
+      }
+     ]
+    },
+    "ALL": {
+     "book": "ALL",
+     "weekly_nav_points": 174,
+     "max_rel_weekly_nav_diff": 4.0790866072683e-16,
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 9424.045758663435,
+      "committed": 9424.045758663435,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 9424.045758663435,
+      "total_return": -0.05759542413365648,
+      "cagr": -0.017732597332668742,
+      "max_drawdown": 0.6823807210455828,
+      "calmar": -0.025986369171593596,
+      "fills": 106,
+      "fills_by_coin": [
+       52,
+       54
+      ],
+      "fills_per_year": 31.970685383980182,
+      "stops": 4,
+      "turnover_per_year": 8.749174768404178,
+      "cost_pct_per_year": 0.9559798947035226,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.4615075706549238,
+       "floor": 0.018096614368290676,
+       "fitted": 0.47637570968030796
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2021-09-22",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-01-22",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-06-14",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-06-14",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2024-08-06",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      }
+     ]
+    },
+    "EARNED": {
+     "book": "EARNED",
+     "weekly_nav_points": 174,
+     "max_rel_weekly_nav_diff": 7.313760978598158e-16,
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 8909.003804621505,
+      "committed": 8909.003804621505,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 8909.003804621505,
+      "total_return": -0.10909961953784952,
+      "cagr": -0.034242796423199495,
+      "max_drawdown": 0.7319786682064081,
+      "calmar": -0.04678113982078982,
+      "fills": 99,
+      "fills_by_coin": [
+       48,
+       51
+      ],
+      "fills_per_year": 29.859413707679604,
+      "stops": 6,
+      "turnover_per_year": 8.389602599032084,
+      "cost_pct_per_year": 0.9075276555538854,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.40483437534308064,
+       "fitted": 0.5026932802108047
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2021-09-22",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-01-22",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-01-25",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2022-05-10",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-05-12"
+       ],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-05-11",
+         "target"
+        ],
+        [
+         "2022-05-12",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2022-05-12",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-05-10"
+       ],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-06-14",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-06-14",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2024-08-06",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2024-08-06",
+         "target"
+        ]
+       ]
+      }
+     ]
+    },
+    "ALWAYS_IN": {
+     "book": "ALWAYS_IN",
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 17778.495702775093,
+      "committed": 17778.495702775093,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 17778.495702775093,
+      "total_return": 0.7778495702775092,
+      "cagr": 0.1895176600808668,
+      "max_drawdown": 0.6854969051177278,
+      "calmar": 0.2764675648656924,
+      "fills": 18,
+      "fills_by_coin": [
+       8,
+       10
+      ],
+      "fills_per_year": 5.428984310487201,
+      "stops": 5,
+      "turnover_per_year": 2.2701005923900857,
+      "cost_pct_per_year": 0.2640082557681526,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.22151637912251923,
+       "fitted": 0.04249187664563338
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2021-09-22",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-01-22",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-05-12",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2022-06-13",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-06-13"
+       ],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-06-13",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2022-06-13",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [
+        "2022-06-13"
+       ],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2022-06-13",
+         "target"
+        ]
+       ]
+      }
+     ]
+    },
+    "HOLD": {
+     "book": "HOLD",
+     "weekly_nav_points": 174,
+     "max_rel_weekly_nav_diff": 1.1485605045703775e-15,
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 13326.589076682623,
+      "committed": 13326.589076682623,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 13326.589076682623,
+      "total_return": 0.3326589076682622,
+      "cagr": 0.09047704875253659,
+      "max_drawdown": 0.7754327884570754,
+      "calmar": 0.11667942096253647,
+      "fills": 2,
+      "fills_by_coin": [
+       1,
+       1
+      ],
+      "fills_per_year": 0.6032204789430223,
+      "stops": 0,
+      "turnover_per_year": 0.6028589804538435,
+      "cost_pct_per_year": 0.06635115817996957,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.03614984891787988,
+       "fitted": 0.030201309262089696
+      }
+     }
+    },
+    "HOLD_BTC": {
+     "book": "HOLD_BTC",
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 18047.140540357766,
+      "committed": 18047.140540357766,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 18047.140540357766,
+      "total_return": 0.8047140540357767,
+      "cagr": 0.19491055951507774,
+      "max_drawdown": 0.7719848663243953,
+      "calmar": 0.2524797674377913,
+      "fills": 1,
+      "fills_by_coin": [
+       1,
+       0
+      ],
+      "fills_per_year": 0.30161023947151117,
+      "stops": 0,
+      "turnover_per_year": 0.6028589804538433,
+      "cost_pct_per_year": 0.06634535513559428,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.036149848917879875,
+       "fitted": 0.030195506217714402
+      }
+     }
+    },
+    "HOLD_ETH": {
+     "book": "HOLD_ETH",
+     "daily_nav_days": 1212,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 8594.68748178721,
+      "committed": 8594.68748178721,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 8594.68748178721,
+      "total_return": -0.140531251821279,
+      "cagr": -0.04464865015433639,
+      "max_drawdown": 0.8134301412710889,
+      "calmar": -0.05488934806935866,
+      "fills": 1,
+      "fills_by_coin": [
+       0,
+       1
+      ],
+      "fills_per_year": 0.30161023947151117,
+      "stops": 0,
+      "turnover_per_year": 0.6028589804538433,
+      "cost_pct_per_year": 0.06638860067849475,
+      "cost_pct_per_year_by_kind": {
+       "flat": 0.036149848917879875,
+       "fitted": 0.030238751760614874
+      }
+     }
+    }
+   },
+   "fill_fallbacks": 0,
+   "raw_price_check": {
+    "fills_checked": 230,
+    "mismatches": []
+   },
+   "raw_stop_check": {
+    "stops_checked": 15,
+    "mismatches": []
+   },
+   "gap_path": {
+    "stop_only_over_HOLD": [
+     {
+      "date": "2021-09-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-22",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-29",
+      "ratio": 0.9878231832421404
+     },
+     {
+      "date": "2022-01-22",
+      "ratio": 0.9870176970848888
+     },
+     {
+      "date": "2022-01-29",
+      "ratio": 0.9685124790779389
+     },
+     {
+      "date": "2022-05-12",
+      "ratio": 0.9746591442930058
+     },
+     {
+      "date": "2022-05-19",
+      "ratio": 1.026978903513234
+     },
+     {
+      "date": "2022-06-13",
+      "ratio": 1.0212474476979696
+     },
+     {
+      "date": "2022-06-20",
+      "ratio": 1.3223269137257598
+     },
+     {
+      "date": "2022-09-06",
+      "ratio": 1.3682191272668514
+     },
+     {
+      "date": "2023-10-20",
+      "ratio": 1.3214803444517347
+     },
+     {
+      "date": "2024-10-30",
+      "ratio": 1.2783505119976544
+     },
+     {
+      "date": "end",
+      "ratio": 1.2781544849161095
+     }
+    ],
+    "band_only_over_HOLD": [
+     {
+      "date": "2021-09-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-22",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-29",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-01-22",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-01-29",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-05-12",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-05-19",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-06-13",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-06-20",
+      "ratio": 1.0
+     },
+     {
+      "date": "2022-09-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2023-10-20",
+      "ratio": 1.0
+     },
+     {
+      "date": "2024-10-30",
+      "ratio": 0.967713071245461
+     },
+     {
+      "date": "end",
+      "ratio": 0.978535399877625
+     }
+    ],
+    "ALWAYS_IN_over_HOLD": [
+     {
+      "date": "2021-09-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-22",
+      "ratio": 1.0
+     },
+     {
+      "date": "2021-09-29",
+      "ratio": 0.9878231832421404
+     },
+     {
+      "date": "2022-01-22",
+      "ratio": 0.9870176970848888
+     },
+     {
+      "date": "2022-01-29",
+      "ratio": 0.9685124790779389
+     },
+     {
+      "date": "2022-05-12",
+      "ratio": 0.9746591442930058
+     },
+     {
+      "date": "2022-05-19",
+      "ratio": 1.026978903513234
+     },
+     {
+      "date": "2022-06-13",
+      "ratio": 1.0212474476979696
+     },
+     {
+      "date": "2022-06-20",
+      "ratio": 1.3223269137257598
+     },
+     {
+      "date": "2022-09-06",
+      "ratio": 1.3682191272668514
+     },
+     {
+      "date": "2023-10-20",
+      "ratio": 1.379461277310658
+     },
+     {
+      "date": "2024-10-30",
+      "ratio": 1.3348001901292084
+     },
+     {
+      "date": "end",
+      "ratio": 1.3340619719326319
+     }
+    ]
+   },
+   "always_in_vs_hold": {
+    "variants": {
+     "HOLD (buy once, never trade)": {
+      "net": {
+       "cagr": 0.09047704875253659,
+       "nav_end": 13326.589076682623,
+       "max_drawdown": 0.7754327884570754,
+       "fills": 2,
+       "stops": 0
+      },
+      "gross": {
+       "cagr": 0.09106114970180279,
+       "nav_end": 13350.270816912296,
+       "max_drawdown": 0.7754762959087244,
+       "fills": 2,
+       "stops": 0
+      }
+     },
+     "level 1, no stop, no band (should equal HOLD)": {
+      "net": {
+       "cagr": 0.09047704875253659,
+       "nav_end": 13326.589076682623,
+       "max_drawdown": 0.7754327884570754,
+       "fills": 2,
+       "stops": 0
+      },
+      "max_rel_daily_nav_diff_vs_HOLD": 0.0,
+      "gross": {
+       "cagr": 0.09106114970180279,
+       "nav_end": 13350.270816912296,
+       "max_drawdown": 0.7754762959087244,
+       "fills": 2,
+       "stops": 0
+      }
+     },
+     "level 1, band only": {
+      "net": {
+       "cagr": 0.08336379516058079,
+       "nav_end": 13040.539171156419,
+       "max_drawdown": 0.7754327884570754,
+       "fills": 6,
+       "stops": 0
+      },
+      "gross": {
+       "cagr": 0.08413025954540432,
+       "nav_end": 13071.15336483528,
+       "max_drawdown": 0.7754762959087244,
+       "fills": 6,
+       "stops": 0
+      }
+     },
+     "level 1, stop only": {
+      "net": {
+       "cagr": 0.1742570022448775,
+       "nav_end": 17033.43959699593,
+       "max_drawdown": 0.6913242411844785,
+       "fills": 12,
+       "stops": 5
+      },
+      "gross": {
+       "cagr": 0.1770886280441326,
+       "nav_end": 17170.005115025117,
+       "max_drawdown": 0.6897496007184584,
+       "fills": 12,
+       "stops": 5
+      }
+     },
+     "ALWAYS_IN (stop and band)": {
+      "net": {
+       "cagr": 0.1895176600808668,
+       "nav_end": 17778.495702775093,
+       "max_drawdown": 0.6854969051177278,
+       "fills": 18,
+       "stops": 5
+      },
+      "gross": {
+       "cagr": 0.19280098554049907,
+       "nav_end": 17941.717931216328,
+       "max_drawdown": 0.6837734187391111,
+       "fills": 18,
+       "stops": 5
+      }
+     }
+    },
+    "stop_trips": [
+     {
+      "coin": "ETHUSDT",
+      "stop_decision": "2021-09-22",
+      "avg_price": 3930.5,
+      "last_close": 2765.9,
+      "exit_fill_price": 2774.93,
+      "exit_usdt": 3521.5343470547464,
+      "reentry_date": "2021-09-29",
+      "reentry_price": 2844.81,
+      "reentry_vs_exit": 0.025182617219173142,
+      "usdt_saved_about": -88.6814514860505
+     },
+     {
+      "coin": "BTCUSDT",
+      "stop_decision": "2022-01-22",
+      "avg_price": 51741.28,
+      "last_close": 36445.31,
+      "exit_fill_price": 36487.96,
+      "exit_usdt": 3526.0009029540824,
+      "reentry_date": "2022-01-29",
+      "reentry_price": 37788.27,
+      "reentry_vs_exit": 0.035636686731732814,
+      "usdt_saved_about": -125.65498959438168
+     },
+     {
+      "coin": "ETHUSDT",
+      "stop_decision": "2022-05-12",
+      "avg_price": 2844.81,
+      "last_close": 2084.99,
+      "exit_fill_price": 2152.25,
+      "exit_usdt": 2657.8414610923483,
+      "reentry_date": "2022-05-19",
+      "reentry_price": 1932.01,
+      "reentry_vs_exit": -0.10233011964223493,
+      "usdt_saved_about": 271.9772347036725
+     },
+     {
+      "coin": "BTCUSDT",
+      "stop_decision": "2022-06-13",
+      "avg_price": 37788.27,
+      "last_close": 26574.53,
+      "exit_fill_price": 26307.16,
+      "exit_usdt": 2326.913847601692,
+      "reentry_date": "2022-06-20",
+      "reentry_price": 20060.4,
+      "reentry_vs_exit": -0.23745474616036089,
+      "usdt_saved_about": 552.5367370192885
+     },
+     {
+      "coin": "ETHUSDT",
+      "stop_decision": "2022-06-13",
+      "avg_price": 1932.01,
+      "last_close": 1434.84,
+      "exit_fill_price": 1387.31,
+      "exit_usdt": 1934.3340611076749,
+      "reentry_date": "2022-06-20",
+      "reentry_price": 1087.95,
+      "reentry_vs_exit": -0.21578450382394698,
+      "usdt_saved_about": 417.39931560587996
+     }
+    ],
+    "band_fills": [
+     {
+      "date": "2022-09-06",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 573.0888930501833,
+      "price": 1662.32
+     },
+     {
+      "date": "2022-09-06",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 571.7151282246539,
+      "price": 20100.26
+     },
+     {
+      "date": "2023-10-20",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 670.1045397774915,
+      "price": 28640.01
+     },
+     {
+      "date": "2023-10-20",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 668.7622855058225,
+      "price": 1563.69
+     },
+     {
+      "date": "2024-10-30",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 1391.3333961525632,
+      "price": 72289.99
+     },
+     {
+      "date": "2024-10-30",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 1388.5488322757005,
+      "price": 2620.41
+     }
+    ],
+    "fills": [
+     {
+      "date": "2021-09-06",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 5000.0,
+      "price": 51741.28,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2021-09-06",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 4988.014382740711,
+      "price": 3930.5,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2021-09-22",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 3521.5343470547464,
+      "price": 2774.93,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2021-09-29",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 3513.0927944848986,
+      "price": 2844.81,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-01-22",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 3526.0009029540824,
+      "price": 36487.96,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-01-29",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 3342.4379043542353,
+      "price": 37788.27,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-05-12",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 2657.8414610923483,
+      "price": 2152.25,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-05-19",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 2693.812305397236,
+      "price": 1932.01,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-06-13",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 2326.913847601692,
+      "price": 26307.16,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-06-13",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 1934.3340611076749,
+      "price": 1387.31,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-06-20",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 2194.531227212659,
+      "price": 20060.4,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-06-20",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 2189.270664942073,
+      "price": 1087.95,
+      "why": "target",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-09-06",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 573.0888930501833,
+      "price": 1662.32,
+      "why": "band",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2022-09-06",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 571.7151282246539,
+      "price": 20100.26,
+      "why": "band",
+      "kind": "flat",
+      "rate": 0.0012
+     },
+     {
+      "date": "2023-10-20",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 670.1045397774915,
+      "price": 28640.01,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.0010017765507660064
+     },
+     {
+      "date": "2023-10-20",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 668.7622855058225,
+      "price": 1563.69,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.0010032849573492191
+     },
+     {
+      "date": "2024-10-30",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 1391.3333961525632,
+      "price": 72289.99,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.0010009632443498918
+     },
+     {
+      "date": "2024-10-30",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 1388.5488322757005,
+      "price": 2620.41,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.001002406231553884
+     }
+    ]
+   },
+   "vol_stop_trips": [
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2021-09-22",
+     "avg_price": 3930.5,
+     "last_close": 2765.9,
+     "exit_fill_price": 2774.93,
+     "exit_usdt": 3521.5343470547464,
+     "reentry_date": "2021-09-29",
+     "reentry_price": 2844.81,
+     "reentry_vs_exit": 0.025182617219173142,
+     "usdt_saved_about": -88.6814514860505
+    },
+    {
+     "coin": "BTCUSDT",
+     "stop_decision": "2022-01-22",
+     "avg_price": 51741.28,
+     "last_close": 36445.31,
+     "exit_fill_price": 36487.96,
+     "exit_usdt": 3526.0009029540824,
+     "reentry_date": "2022-01-29",
+     "reentry_price": 37788.27,
+     "reentry_vs_exit": 0.035636686731732814,
+     "usdt_saved_about": -125.65498959438168
+    },
+    {
+     "coin": "BTCUSDT",
+     "stop_decision": "2022-05-10",
+     "avg_price": 40613.23490335861,
+     "last_close": 30076.31,
+     "exit_fill_price": 30800.11,
+     "exit_usdt": 2389.361820434145,
+     "reentry_date": "2022-05-25",
+     "reentry_price": 29625.2,
+     "reentry_vs_exit": -0.03814629233467026,
+     "usdt_saved_about": 91.14529449558081
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2022-05-12",
+     "avg_price": 2805.71812973742,
+     "last_close": 2084.99,
+     "exit_fill_price": 2152.25,
+     "exit_usdt": 1188.881778234353,
+     "reentry_date": "2022-05-25",
+     "reentry_price": 1974.96,
+     "reentry_vs_exit": -0.0823742594958764,
+     "usdt_saved_about": 97.93325611019559
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2022-06-14",
+     "avg_price": 1867.1647281035164,
+     "last_close": 1209.82,
+     "exit_fill_price": 1172.53,
+     "exit_usdt": 878.5768960321802,
+     "reentry_date": "2022-07-02",
+     "reentry_price": 1052.14,
+     "reentry_vs_exit": -0.10267541129011615,
+     "usdt_saved_about": 90.20824415009771
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2024-08-06",
+     "avg_price": 3285.6786584272595,
+     "last_close": 2419.59,
+     "exit_fill_price": 2540.9,
+     "exit_usdt": 2831.3214017769433,
+     "reentry_date": "2024-08-19",
+     "reentry_price": 2612.23,
+     "reentry_vs_exit": 0.028072730134991453,
+     "usdt_saved_about": -79.48292163750983
+    }
+   ],
+   "reads": {
+    "VOL": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 0.0,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 2.3415912391797837e-16,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 0.0,
+      "half_spread_x2.5": 1.1682539511381987e-16,
+      "cash_4pct": 0.0
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       16,
+       16
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       -0.6853063684941111,
+       -0.6853063684941112
+      ]
+     }
+    },
+    "ALL": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 1.1672599164536578e-16,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "extra_data": {
+      "recomputed": "can't tell",
+      "committed": "can't tell",
+      "boot_97_5_max_rel_diff": 0.0
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 1.1618014949599824e-16,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 0.0,
+      "half_spread_x2.5": 0.0,
+      "cash_4pct": 1.16125242301175e-16
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       14,
+       14
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       -0.5821113868775379,
+       -0.5821113868775378
+      ]
+     }
+    },
+    "EARNED": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 0.0,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "extra_data": {
+      "recomputed": "no sign",
+      "committed": "no sign",
+      "boot_97_5_max_rel_diff": 0.0
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 0.0,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 0.0,
+      "half_spread_x2.5": 1.2213116345636323e-16,
+      "cash_4pct": 0.0
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       15,
+       15
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       -0.6446478215243084,
+       -0.6446478215243084
+      ]
+     }
+    }
+   }
+  },
+  "seen": {
+   "first_decision": "2025-01-06",
+   "last_exit_fill": "2026-10-26 01:00",
+   "weeks": 94,
+   "results_git_head": "53d0ab5",
+   "books": {
+    "VOL": {
+     "book": "VOL",
+     "weekly_nav_points": 95,
+     "max_rel_weekly_nav_diff": 6.054707413900446e-16,
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 9012.769466133763,
+      "committed": 9012.769466133763,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 9012.769466133763,
+      "total_return": -0.09872305338662368,
+      "cagr": -0.05606471757187925,
+      "max_drawdown": 0.5555131626550607,
+      "calmar": -0.10092419287406151,
+      "fills": 68,
+      "fills_by_coin": [
+       32,
+       36
+      ],
+      "fills_per_year": 37.746200607902736,
+      "stops": 4,
+      "turnover_per_year": 10.06021740859546,
+      "cost_pct_per_year": 1.0348792940135663,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.8715616123862141,
+       "floor": 0.16331768162735222
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2025-03-04",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2025-11-21",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2026-02-02",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2026-02-03",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2026-06-06",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2026-06-07",
+         "target"
+        ]
+       ]
+      }
+     ]
+    },
+    "ALL": {
+     "book": "ALL",
+     "weekly_nav_points": 95,
+     "max_rel_weekly_nav_diff": 1.147394639321955e-15,
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 8459.414671288647,
+      "committed": 8459.414671288647,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 8459.414671288647,
+      "total_return": -0.15405853287113536,
+      "cagr": -0.08868766466091915,
+      "max_drawdown": 0.5015648494689795,
+      "calmar": -0.17682192991557366,
+      "fills": 57,
+      "fills_by_coin": [
+       27,
+       30
+      ],
+      "fills_per_year": 31.64019756838906,
+      "stops": 2,
+      "turnover_per_year": 8.859640916293271,
+      "cost_pct_per_year": 0.9038125490775271,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.805906494963973,
+       "floor": 0.09790605411355395
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2025-02-07",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2025-03-11",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2025-03-11",
+         "band"
+        ]
+       ]
+      }
+     ]
+    },
+    "EARNED": {
+     "book": "EARNED",
+     "weekly_nav_points": 95,
+     "max_rel_weekly_nav_diff": 6.054707413900446e-16,
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 9012.769466133763,
+      "committed": 9012.769466133763,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stop_list_equal": true,
+     "stop_days_out_equal": true,
+     "stats": {
+      "nav_end": 9012.769466133763,
+      "total_return": -0.09872305338662368,
+      "cagr": -0.05606471757187925,
+      "max_drawdown": 0.5555131626550607,
+      "calmar": -0.10092419287406151,
+      "fills": 68,
+      "fills_by_coin": [
+       32,
+       36
+      ],
+      "fills_per_year": 37.746200607902736,
+      "stops": 4,
+      "turnover_per_year": 10.06021740859546,
+      "cost_pct_per_year": 1.0348792940135663,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.8715616123862141,
+       "floor": 0.16331768162735222
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2025-03-04",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2025-11-21",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2026-02-02",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2026-02-03",
+         "target"
+        ]
+       ]
+      },
+      {
+       "date": "2026-06-06",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2026-06-07",
+         "target"
+        ]
+       ]
+      }
+     ]
+    },
+    "ALWAYS_IN": {
+     "book": "ALWAYS_IN",
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 7965.645992106753,
+      "committed": 7965.645992106753,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 7965.645992106753,
+      "total_return": -0.20343540078932476,
+      "cagr": -0.11860892458515171,
+      "max_drawdown": 0.5822330232670208,
+      "calmar": -0.20371383938275153,
+      "fills": 12,
+      "fills_by_coin": [
+       5,
+       7
+      ],
+      "fills_per_year": 6.661094224924012,
+      "stops": 3,
+      "turnover_per_year": 2.8909690323723414,
+      "cost_pct_per_year": 0.28970236394788035,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.28970236394788035
+      }
+     },
+     "stop_isolation": [
+      {
+       "date": "2025-02-07",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": []
+      },
+      {
+       "date": "2025-03-11",
+       "coin": "ETHUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2025-03-11",
+         "band"
+        ]
+       ]
+      },
+      {
+       "date": "2026-02-02",
+       "coin": "BTCUSDT",
+       "stopped_coin_out_7_days": true,
+       "back_at_book_level_on_day_8": true,
+       "other_coin_at_book_level_or_own_stop": true,
+       "other_coin_own_stop_dates_nearby": [],
+       "other_coin_fills_in_the_7_days": [
+        [
+         "2026-02-06",
+         "band"
+        ]
+       ]
+      }
+     ]
+    },
+    "HOLD": {
+     "book": "HOLD",
+     "weekly_nav_points": 95,
+     "max_rel_weekly_nav_diff": 8.472131614820358e-16,
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 7284.104611885128,
+      "committed": 7284.104611885128,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 7284.104611885128,
+      "total_return": -0.2715895388114872,
+      "cagr": -0.16130080246677114,
+      "max_drawdown": 0.6062633082376432,
+      "calmar": -0.26605733890718064,
+      "fills": 2,
+      "fills_by_coin": [
+       1,
+       1
+      ],
+      "fills_per_year": 1.1101823708206686,
+      "stops": 0,
+      "turnover_per_year": 1.1096270296484998,
+      "cost_pct_per_year": 0.11113289753210914,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.11113289753210914
+      }
+     }
+    },
+    "HOLD_BTC": {
+     "book": "HOLD_BTC",
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 8145.992483223601,
+      "committed": 8145.992483223601,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 8145.992483223601,
+      "total_return": -0.18540075167763992,
+      "cagr": -0.10758717664394124,
+      "max_drawdown": 0.5374206478011061,
+      "calmar": -0.20019174381211746,
+      "fills": 1,
+      "fills_by_coin": [
+       1,
+       0
+      ],
+      "fills_per_year": 0.5550911854103343,
+      "stops": 0,
+      "turnover_per_year": 1.1096273116344881,
+      "cost_pct_per_year": 0.1110684333664891,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.1110684333664891
+      }
+     }
+    },
+    "HOLD_ETH": {
+     "book": "HOLD_ETH",
+     "daily_nav_days": 659,
+     "daily_nav_dates_equal": true,
+     "max_rel_daily_nav_diff": 0.0,
+     "nav_end": {
+      "recomputed": 6420.484809408243,
+      "committed": 6420.484809408243,
+      "rel_diff": 0.0
+     },
+     "max_drawdown_abs_diff": 0.0,
+     "cagr_abs_diff": 0.0,
+     "fills_equal": true,
+     "fills_by_coin_equal": true,
+     "stops_equal": true,
+     "turnover_rel_diff": 0.0,
+     "cost_kinds_equal": true,
+     "cost_by_kind_max_rel_diff": 0.0,
+     "stats": {
+      "nav_end": 6420.484809408243,
+      "total_return": -0.35795151905917577,
+      "cagr": -0.2180434989601333,
+      "max_drawdown": 0.6914772032699852,
+      "calmar": -0.31532998908569787,
+      "fills": 1,
+      "fills_by_coin": [
+       0,
+       1
+      ],
+      "fills_per_year": 0.5550911854103343,
+      "stops": 0,
+      "turnover_per_year": 1.1096264663599262,
+      "cost_pct_per_year": 0.11124873764003075,
+      "cost_pct_per_year_by_kind": {
+       "fitted": 0.11124873764003075
+      }
+     }
+    }
+   },
+   "fill_fallbacks": 0,
+   "raw_price_check": {
+    "fills_checked": 137,
+    "mismatches": []
+   },
+   "raw_stop_check": {
+    "stops_checked": 9,
+    "mismatches": []
+   },
+   "gap_path": {
+    "stop_only_over_HOLD": [
+     {
+      "date": "2025-01-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-07",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-14",
+      "ratio": 1.0015495252960271
+     },
+     {
+      "date": "2025-03-11",
+      "ratio": 1.00101273405405
+     },
+     {
+      "date": "2025-03-18",
+      "ratio": 0.9790173099389982
+     },
+     {
+      "date": "2025-08-13",
+      "ratio": 0.9715487879531292
+     },
+     {
+      "date": "2026-02-02",
+      "ratio": 0.9752493706464026
+     },
+     {
+      "date": "2026-02-06",
+      "ratio": 1.0566372601839118
+     },
+     {
+      "date": "2026-02-09",
+      "ratio": 0.9932943380638475
+     },
+     {
+      "date": "end",
+      "ratio": 1.0044239479571468
+     }
+    ],
+    "band_only_over_HOLD": [
+     {
+      "date": "2025-01-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-07",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-14",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-03-11",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-03-18",
+      "ratio": 0.9977676100552973
+     },
+     {
+      "date": "2025-08-13",
+      "ratio": 1.05295949891087
+     },
+     {
+      "date": "2026-02-02",
+      "ratio": 1.0528850078268734
+     },
+     {
+      "date": "2026-02-06",
+      "ratio": 1.0528843535200996
+     },
+     {
+      "date": "2026-02-09",
+      "ratio": 1.0528854006075028
+     },
+     {
+      "date": "end",
+      "ratio": 1.052880655737378
+     }
+    ],
+    "ALWAYS_IN_over_HOLD": [
+     {
+      "date": "2025-01-06",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-07",
+      "ratio": 1.0
+     },
+     {
+      "date": "2025-02-14",
+      "ratio": 1.0015495252960271
+     },
+     {
+      "date": "2025-03-11",
+      "ratio": 1.00101273405405
+     },
+     {
+      "date": "2025-03-18",
+      "ratio": 0.9706640479611006
+     },
+     {
+      "date": "2025-08-13",
+      "ratio": 1.0212429041009103
+     },
+     {
+      "date": "2026-02-02",
+      "ratio": 1.0238569697658502
+     },
+     {
+      "date": "2026-02-06",
+      "ratio": 1.1525746724864834
+     },
+     {
+      "date": "2026-02-09",
+      "ratio": 1.0956360430231058
+     },
+     {
+      "date": "end",
+      "ratio": 1.0935655672914946
+     }
+    ]
+   },
+   "always_in_vs_hold": {
+    "variants": {
+     "HOLD (buy once, never trade)": {
+      "net": {
+       "cagr": -0.16130080246677114,
+       "nav_end": 7284.104611885128,
+       "max_drawdown": 0.6062633082376432,
+       "fills": 2,
+       "stops": 0
+      },
+      "gross": {
+       "cagr": -0.16042303040892292,
+       "nav_end": 7297.844065745784,
+       "max_drawdown": 0.606333985731727,
+       "fills": 2,
+       "stops": 0
+      }
+     },
+     "level 1, no stop, no band (should equal HOLD)": {
+      "net": {
+       "cagr": -0.16130080246677114,
+       "nav_end": 7284.104611885128,
+       "max_drawdown": 0.6062633082376432,
+       "fills": 2,
+       "stops": 0
+      },
+      "max_rel_daily_nav_diff_vs_HOLD": 0.0,
+      "gross": {
+       "cagr": -0.16042303040892292,
+       "nav_end": 7297.844065745784,
+       "max_drawdown": 0.606333985731727,
+       "fills": 2,
+       "stops": 0
+      }
+     },
+     "level 1, band only": {
+      "net": {
+       "cagr": -0.1369644320424791,
+       "nav_end": 7669.292840221274,
+       "max_drawdown": 0.6063009011108351,
+       "fills": 6,
+       "stops": 0
+      },
+      "gross": {
+       "cagr": -0.13585862160550843,
+       "nav_end": 7687.004771077352,
+       "max_drawdown": 0.6062850214993734,
+       "fills": 6,
+       "stops": 0
+      }
+     },
+     "level 1, stop only": {
+      "net": {
+       "cagr": -0.15924323603649837,
+       "nav_end": 7316.329111602521,
+       "max_drawdown": 0.5796140415064813,
+       "fills": 8,
+       "stops": 3
+      },
+      "gross": {
+       "cagr": -0.15709627679284766,
+       "nav_end": 7350.021086739205,
+       "max_drawdown": 0.5794547195487173,
+       "fills": 8,
+       "stops": 3
+      }
+     },
+     "ALWAYS_IN (stop and band)": {
+      "net": {
+       "cagr": -0.11860892458515171,
+       "nav_end": 7965.645992106753,
+       "max_drawdown": 0.5822330232670208,
+       "fills": 12,
+       "stops": 3
+      },
+      "gross": {
+       "cagr": -0.11603568408288412,
+       "nav_end": 8007.590599430976,
+       "max_drawdown": 0.5816959306057164,
+       "fills": 12,
+       "stops": 3
+      }
+     }
+    },
+    "stop_trips": [
+     {
+      "coin": "ETHUSDT",
+      "stop_decision": "2025-02-07",
+      "avg_price": 3621.74,
+      "last_close": 2686.64,
+      "exit_fill_price": 2687.65,
+      "exit_usdt": 3703.0160667979094,
+      "reentry_date": "2025-02-14",
+      "reentry_price": 2675.27,
+      "reentry_vs_exit": -0.004606254534630705,
+      "usdt_saved_about": 17.057034549498226
+     },
+     {
+      "coin": "ETHUSDT",
+      "stop_decision": "2025-03-11",
+      "avg_price": 2675.27,
+      "last_close": 1865.1,
+      "exit_fill_price": 1813.96,
+      "exit_usdt": 2505.7905439896795,
+      "reentry_date": "2025-03-18",
+      "reentry_price": 1922.17,
+      "reentry_vs_exit": 0.059654016626607076,
+      "usdt_saved_about": -149.48047077395512
+     },
+     {
+      "coin": "BTCUSDT",
+      "stop_decision": "2026-02-02",
+      "avg_price": 102875.18648930478,
+      "last_close": 76968.21,
+      "exit_fill_price": 77672.61,
+      "exit_usdt": 4123.451147631748,
+      "reentry_date": "2026-02-09",
+      "reentry_price": 70502.37,
+      "reentry_vs_exit": -0.09231362252407904,
+      "usdt_saved_about": 380.65071273895774
+     }
+    ],
+    "band_fills": [
+     {
+      "date": "2025-03-11",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 724.191546627967,
+      "price": 77673.6
+     },
+     {
+      "date": "2025-08-13",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 1379.8851845333984,
+      "price": 4614.11
+     },
+     {
+      "date": "2025-08-13",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 1377.125564830817,
+      "price": 119713.19
+     },
+     {
+      "date": "2026-02-06",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 770.8378572188808,
+      "price": 1870.63
+     }
+    ],
+    "fills": [
+     {
+      "date": "2025-01-06",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 5000.0,
+      "price": 98217.23,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010008082171526034
+     },
+     {
+      "date": "2025-01-06",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 4989.995501558856,
+      "price": 3621.74,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010020958227807382
+     },
+     {
+      "date": "2025-02-07",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 3703.0160667979094,
+      "price": 2687.65,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010028567581538289
+     },
+     {
+      "date": "2025-02-14",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 3695.5976254268394,
+      "price": 2675.27,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010024530041157806
+     },
+     {
+      "date": "2025-03-11",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 724.191546627967,
+      "price": 77673.6,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.001001132331472411
+     },
+     {
+      "date": "2025-03-11",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 2505.7905439896795,
+      "price": 1813.96,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.001004585309026512
+     },
+     {
+      "date": "2025-03-18",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 3223.5067156845435,
+      "price": 1922.17,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010030155172880619
+     },
+     {
+      "date": "2025-08-13",
+      "coin": "ETHUSDT",
+      "side": -1,
+      "notional": 1379.8851845333984,
+      "price": 4614.11,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.0010014163909421246
+     },
+     {
+      "date": "2025-08-13",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 1377.125564830817,
+      "price": 119713.19,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.0010005065919530477
+     },
+     {
+      "date": "2026-02-02",
+      "coin": "BTCUSDT",
+      "side": -1,
+      "notional": 4123.451147631748,
+      "price": 77672.61,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010011924420030007
+     },
+     {
+      "date": "2026-02-06",
+      "coin": "ETHUSDT",
+      "side": 1,
+      "notional": 770.8378572188808,
+      "price": 1870.63,
+      "why": "band",
+      "kind": "fitted",
+      "rate": 0.001004567624955484
+     },
+     {
+      "date": "2026-02-09",
+      "coin": "BTCUSDT",
+      "side": 1,
+      "notional": 3344.361613387674,
+      "price": 70502.37,
+      "why": "target",
+      "kind": "fitted",
+      "rate": 0.0010013587656980385
+     }
+    ]
+   },
+   "vol_stop_trips": [
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2025-03-04",
+     "avg_price": 2923.245153154003,
+     "last_close": 2149.01,
+     "exit_fill_price": 2125.21,
+     "exit_usdt": 1852.167876009141,
+     "reentry_date": "2025-03-11",
+     "reentry_price": 1813.96,
+     "reentry_vs_exit": -0.14645611492511323,
+     "usdt_saved_about": 271.2613113093976
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2025-11-21",
+     "avg_price": 3892.9368577775663,
+     "last_close": 2834.22,
+     "exit_fill_price": 2861.11,
+     "exit_usdt": 2410.6384900293288,
+     "reentry_date": "2025-11-28",
+     "reentry_price": 3014.61,
+     "reentry_vs_exit": 0.053650506272041376,
+     "usdt_saved_about": -129.33197542894285
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2026-02-02",
+     "avg_price": 3102.658327526559,
+     "last_close": 2270.15,
+     "exit_fill_price": 2293.21,
+     "exit_usdt": 2051.02149830208,
+     "reentry_date": "2026-02-19",
+     "reentry_price": 1956.54,
+     "reentry_vs_exit": -0.14681167446505117,
+     "usdt_saved_about": 301.11390052954647
+    },
+    {
+     "coin": "ETHUSDT",
+     "stop_decision": "2026-06-06",
+     "avg_price": 2112.080194273518,
+     "last_close": 1583.4,
+     "exit_fill_price": 1593.04,
+     "exit_usdt": 1730.2322188324658,
+     "reentry_date": "2026-06-18",
+     "reentry_price": 1752.97,
+     "reentry_vs_exit": 0.10039295937327375,
+     "usdt_saved_about": -173.70313285157704
+    }
+   ],
+   "reads": {
+    "VOL": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 1.9164392792651077e-16,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 2.14678370745541e-16,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 0.0,
+      "half_spread_x2.5": 2.1409048395972743e-16,
+      "cash_4pct": 0.0
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       12,
+       12
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       0.11873991389154392,
+       0.11873991389154395
+      ]
+     }
+    },
+    "ALL": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 0.0,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "extra_data": {
+      "recomputed": "no sign",
+      "committed": "no sign",
+      "boot_97_5_max_rel_diff": 0.0
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 0.0,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 1.2270852894883387e-16,
+      "half_spread_x2.5": 2.451223549874848e-16,
+      "cash_4pct": 1.228141546605611e-16
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       9,
+       9
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       0.06209452042784295,
+       0.06209452042784293
+      ]
+     }
+    },
+    "EARNED": {
+     "twin_weekly_max_abs_diff": 0.0,
+     "twin_summary_max_rel_diff": 0.0,
+     "check1_boot_max_rel_diff": 1.9164392792651077e-16,
+     "check4_boot_max_rel_diff": 0.0,
+     "verdict": {
+      "recomputed": "fail",
+      "committed": "fail"
+     },
+     "extra_data": {
+      "recomputed": "no dataset earned a place",
+      "committed": "no dataset earned a place"
+     },
+     "sensitivity_max_rel_diff": {
+      "costs_x2": 2.14678370745541e-16,
+      "costs_x0": 0.0,
+      "flat_0.12pct": 0.0,
+      "half_spread_x1.7": 0.0,
+      "half_spread_x2.5": 2.1409048395972743e-16,
+      "cash_4pct": 0.0
+     },
+     "per_coin_max_rel_diff": {
+      "BTCUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      },
+      "ETHUSDT": {
+       "rule": 0.0,
+       "rule_stops_equal": true,
+       "hold": 0.0
+      }
+     },
+     "episodes": {
+      "count": [
+       12,
+       12
+      ],
+      "bounds_equal": true,
+      "value_max_abs_diff": 0.0,
+      "usdt_by_coin_max_abs_diff": 0.0,
+      "sum_log": [
+       0.11873991389154392,
+       0.11873991389154395
+      ]
+     }
+    }
+   }
+  }
+ },
+ "seconds": 98,
+ "cost_lookups": 217187
+}

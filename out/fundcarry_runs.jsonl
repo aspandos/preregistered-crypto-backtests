@@ -1,0 +1,8 @@
+{"utc": "2026-11-29T16:52:50Z", "step": "a-train", "event": "started", "git_head": "b78db4683280ac090eb641fb3bd5cc4fe3716dcf", "note": ""}
+{"utc": "2026-11-29T16:53:03Z", "step": "a-train", "event": "finished", "git_head": "b78db4683280ac090eb641fb3bd5cc4fe3716dcf", "out": "fundcarry\\results_a_train.json", "A1_2x_cagr": 0.0757844621615329, "EQ_2x_cagr": 0.08095674537473574, "BTC_2x_cagr": 0.07757214246268629, "gate": "inconclusive"}
+{"utc": "2026-11-29T16:54:24Z", "step": "a-seen", "event": "started", "git_head": "c1919930a238e292b81917c8be55a416523d6b89", "note": ""}
+{"utc": "2026-11-29T16:54:33Z", "step": "a-seen", "event": "finished", "git_head": "c1919930a238e292b81917c8be55a416523d6b89", "out": "fundcarry\\results_a_seen.json", "A1_2x_cagr": -0.004542351296655478, "EQ_2x_cagr": 0.012165466644491696, "BTC_2x_cagr": 0.01956059072789218}
+{"utc": "2026-11-29T18:06:25Z", "step": "b-train", "event": "started", "git_head": "50c15f22723ca130c3fc3efb86e53e788abf9bac", "note": ""}
+{"utc": "2026-11-29T18:14:19Z", "step": "b-train", "event": "finished", "git_head": "50c15f22723ca130c3fc3efb86e53e788abf9bac", "out": "fundcarry\\results_b_train.json", "B1_2x_cagr": 0.006591808834856661, "BTC_2x_cagr": 0.07859987722789952, "RANDOM_2x_cagr_mean": -0.07390002191805789, "gate": "fail"}
+{"utc": "2026-11-29T18:16:34Z", "step": "b-seen", "event": "started", "git_head": "6b569cda7681280081bb03500b7da0a9d7ac8375", "note": ""}
+{"utc": "2026-11-29T18:22:35Z", "step": "b-seen", "event": "finished", "git_head": "6b569cda7681280081bb03500b7da0a9d7ac8375", "out": "fundcarry\\results_b_seen.json", "B1_2x_cagr": -0.14277582961154855, "BTC_2x_cagr": 0.020919325975178538, "RANDOM_2x_cagr_mean": -0.18187839755913393}

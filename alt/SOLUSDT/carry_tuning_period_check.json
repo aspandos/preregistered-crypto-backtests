@@ -1,0 +1,168 @@
+{
+ "symbol": "SOLUSDT",
+ "start": "2020-09-15T00:00:00Z",
+ "start_rule": {
+  "rule": "first funding with spot, perp and mark bars, from the day after the first perp bar",
+  "first_perp_bar_utc": "2020-09-14T07:00:00Z",
+  "first_spot_bar_utc": "2020-09-01T00:00:00Z"
+ },
+ "period": [
+  "2020-09-15 00:00",
+  "2023-01-01 00:00"
+ ],
+ "qa": {
+  "bars": 241344,
+  "spot_missing": 267,
+  "perp_missing": 1440,
+  "mark_missing": 1732,
+  "first_spot": 1598918400000,
+  "first_perp": 1600066800000,
+  "first_mark": 1599998100000,
+  "funding_rows": 2589,
+  "funding_rest_rows": 0,
+  "sliced_until": 1672530900000
+ },
+ "b_params": {
+  "theta": 3.777777777777778e-05,
+  "N": 9
+ },
+ "funding": {
+  "payments": 2589,
+  "negative_share": 0.25917342603321747,
+  "mean_rate": -5.095682116647355e-05,
+  "mean_annualized_on_notional": -0.05583593679316339,
+  "longest_negative_payments": 53,
+  "longest_negative_from": "2022-11-17 14:00",
+  "longest_negative_to": "2022-12-02 16:00",
+  "longest_negative_days": 15.42
+ },
+ "a": {
+  "1x": {
+   "start": "2020-09-15 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 838.0,
+   "nav_end": 11268.606549558794,
+   "total_return": 0.12686065495587928,
+   "cagr": 0.053435888977156454,
+   "annualized_simple": 0.05529338212724929,
+   "years": {
+    "2020": -0.005738430627907465,
+    "2021": 0.14313818798479705,
+    "2022": -0.008549972536744943
+   },
+   "worst_month": {
+    "month": "2022-03",
+    "return": -0.013262980404217362
+   },
+   "max_drawdown": 0.05104868092759107,
+   "max_drawdown_at": "2022-12-31 23:25",
+   "funding_usdt": 1315.0369948607722,
+   "fees_usdt": 40.628165343227465,
+   "payments": 2588,
+   "trades": 14,
+   "topups": 12,
+   "topup_usdt": 14158.371784907142,
+   "resizes": 12,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "2x": {
+   "start": "2020-09-15 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 838.0,
+   "nav_end": 11581.642295087438,
+   "total_return": 0.15816422950874376,
+   "cagr": 0.06609229530937011,
+   "annualized_simple": 0.0689373327303922,
+   "years": {
+    "2020": -0.007380541132582241,
+    "2021": 0.17898223089858578,
+    "2022": -0.010353477159959712
+   },
+   "worst_month": {
+    "month": "2022-03",
+    "return": -0.016007538664392973
+   },
+   "max_drawdown": 0.06126285380151919,
+   "max_drawdown_at": "2022-12-31 23:25",
+   "funding_usdt": 1643.6370676777349,
+   "fees_usdt": 50.62222998702526,
+   "payments": 2588,
+   "trades": 21,
+   "topups": 23,
+   "topup_usdt": 25202.388551516582,
+   "resizes": 19,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  },
+  "3x": {
+   "start": "2020-09-15 00:00",
+   "end": "2023-01-01 00:00",
+   "days": 838.0,
+   "nav_end": 11768.159231118461,
+   "total_return": 0.17681592311184624,
+   "cagr": 0.07354181513773428,
+   "annualized_simple": 0.0770668447692146,
+   "years": {
+    "2020": -0.008158780583404357,
+    "2021": 0.19963761546672565,
+    "2022": -0.010954416004616663
+   },
+   "worst_month": {
+    "month": "2022-03",
+    "return": -0.01691801627915046
+   },
+   "max_drawdown": 0.0665957844888384,
+   "max_drawdown_at": "2021-01-07 12:40",
+   "funding_usdt": 1848.4224467613963,
+   "fees_usdt": 56.659746250658024,
+   "payments": 2588,
+   "trades": 20,
+   "topups": 40,
+   "topup_usdt": 30450.674982349436,
+   "resizes": 18,
+   "liquidations": 0,
+   "liq_lost_usdt": 0.0,
+   "liq_events": []
+  }
+ },
+ "b_2x": {
+  "start": "2020-09-15 00:00",
+  "end": "2023-01-01 00:00",
+  "days": 838.0,
+  "nav_end": 12045.235524449025,
+  "total_return": 0.2045235524449025,
+  "cagr": 0.08448634846178149,
+  "annualized_simple": 0.08914346960680267,
+  "years": {
+   "2020": -0.00423961523568106,
+   "2021": 0.19926094690163398,
+   "2022": 0.00866455684071421
+  },
+  "worst_month": {
+   "month": "2020-12",
+   "return": -0.004773916543731271
+  },
+  "max_drawdown": 0.09095880212643848,
+  "max_drawdown_at": "2022-07-13 12:25",
+  "funding_usdt": 1930.9311652676815,
+  "fees_usdt": 156.03642875004994,
+  "payments": 1906,
+  "trades": 68,
+  "topups": 27,
+  "topup_usdt": 29225.35221911207,
+  "resizes": 20,
+  "liquidations": 0,
+  "liq_lost_usdt": 0.0,
+  "liq_events": []
+ },
+ "run_utc": "2026-11-28T15:02:22Z",
+ "git_head": "52aa4b0",
+ "dirty": true,
+ "dirty_files": [
+  "src/lmap/alt/__init__.py",
+  "tests/test_alt.py"
+ ]
+}

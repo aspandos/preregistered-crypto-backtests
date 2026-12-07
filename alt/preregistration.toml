@@ -1,0 +1,137 @@
+# ETHUSDT and SOLUSDT: the three historical BTC studies run again, the same way. Pre-registration.
+# Written 28 Nov 2026, about 13:45 UTC, before any ETH or SOL historical file was downloaded.
+#
+# Why: the owner asked for the same scan of ETH and SOL history as on
+# BTC, and agreed to about 300 MB of Binance Vision downloads (28 Nov 2026).
+#
+# What had been seen when this was written:
+# - The Binance Vision bucket listing for ETHUSDT and SOLUSDT (file names and sizes only, no file content). It
+#   gives the start dates used below.
+# - No ETH or SOL price, open-interest or funding history was on this PC. The live S1 paper tests on ETH (run R2)
+#   and SOL (run R3) have recorded live streams since 28 Nov 2026 12:51 UTC; that is after every period here,
+#   and these studies never read it.
+# - The strategies research notes (research/REPORT-strategies-2026-11-27*.md) quote published averages of
+#   combined BTC+ETH funding (Ethena: 7.8-9% a year over the three years to 2024; about 11% in 2024 and 5% in 2025).
+#   Claude also knows the broad price history of ETH and SOL from general knowledge. No definition below was
+#   chosen with either: every definition is BTC's, copied unchanged. The only per-symbol settings are start dates
+#   (from the listing) and the map's price-grid bounds (set wide, with a stop if any level falls outside).
+#
+# Change rule, as for BTC: never edit a line below. A change is a dated block under [amendments] with the reason,
+# committed before the data it affects is seen. Paper only: no exchange account, no key, no orders. A result here
+# is not advice to buy or trade anything.
+
+registered_utc = "2026-11-28T13:45Z"
+symbols = ["ETHUSDT", "SOLUSDT"]
+owner_agreed = true
+
+# ---------------------------------------------------------------------------------------------
+[data]
+source = "Binance Vision zips, SHA-256 checked against Binance's .CHECKSUM files, read in memory and never extracted (lmap.load readers)"
+folders = "data/alt/<SYMBOL>/raw/<dataset> (data/ is gitignored, Vision Dataset Terms cl. 4.3)"
+end_date = "2026-10-31"                       # the same last day as BTC
+# Per symbol, from the bucket listing (28 Nov 2026):
+# dataset            Vision path                                         ETHUSDT                  SOLUSDT
+# klines_5m          futures/um/monthly/klines/<SYM>/5m                  2020-01..2026-10          2020-09..2026-10
+# mark_5m            futures/um/monthly/markPriceKlines/<SYM>/5m         2020-01..2026-10          2020-09..2026-10
+# funding            futures/um/monthly/fundingRate/<SYM>                2020-01..2026-10          2020-09..2026-10
+# carry_spot_5m      spot/monthly/klines/<SYM>/5m                        2020-01..2026-10          2020-09..2026-10
+# metrics (OI)       futures/um/daily/metrics/<SYM>                      2021-12-01..2026-10-31    2021-12-01..2026-10-31
+# liq_binance_cm     futures/cm/daily/liquidationSnapshot/<ETH|SOL>USD_PERP  2023-06-25..2024-10-14  2023-06-25..2024-10-14
+planned_zips = { ETHUSDT = 2598, SOLUSDT = 2547 }
+planned_mb = { ETHUSDT = 109.1, SOLUSDT = 89.3 }
+rest_data = "none: BTC's carry study added Sep-Dec 2019 from Binance REST with the owner's yes; nothing like that is asked for here"
+
+# ---------------------------------------------------------------------------------------------
+# Study 1. Liquidation-map backtest, H1 direction and H2 volatility.
+[map_study]
+unchanged = """Everything in preregistration.toml [h1], [h2] and [robustness]; config.toml [map] (bin width 0.0005 log,
+maintenance margin 0.004, leverage tiers 5/10/25/50/100x, leverage weights, side split, leveraged share 0.5) and the six
+[[sensitivity]] sets; evaluate.py's out-of-sample rule (quarterly expanding refits on outcomes resolved before each
+quarter, the first train year as the initial fit), block lengths, reps and seeds; synthetic.py's null (shuffled bars)
+and planted magnet (mu = 0.1 x the symbol's own median |5m log return|, the same formula on the symbol's data), with
+the x3 and x10 power curve as context; the owner's 'too few samples' label and the 30-sample floor."""
+maintenance_margin_note = "0.004 is Binance BTCUSDT tier 1. ETH and SOL tier tables weren't checked (the bracket endpoint needs a key); kept unchanged, and the report says so."
+# What changes only because the data does:
+oi_start = "2021-12-01"                       # Vision metrics (5-minute OI) start here for both; BTC's start 2020-09-01
+burn_in = ["2021-12-01", "2022-02-28"]        # the first 3 calendar months of OI, as BTC's 2020-09-01..2020-11-30
+train = ["2022-03-01", "2024-12-31"]          # BTC: 2020-12-01..2024-12-31. Shorter: 2 years 10 months instead of 4 years 1 month
+test = ["2025-01-01", "2026-10-31"]           # unchanged
+klines_start = "one month of price before the first OI snapshot, as load.py does for BTC (frame from 2021-10-31)"
+train_scoring_note = "evaluate --period train fits on the first train year, as for BTC, so its Brier part scores 2023-04..2024-12 (BTC 2022-01..2024-12); the primary statistic covers the whole train period"
+planted_period = "2 years from the train start, as for BTC: 2022-03-01..2024-02-28"
+# Price grid: config.toml has 3,000..400,000 for BTC, outside any level BTC's map can place. ETH and SOL trade far
+# lower. The bounds are set about a decade beyond each coin's whole price range; bin width and band width are
+# unchanged, so only the (arbitrary) bin alignment differs. The run stops before building if the lowest possible
+# long level (0.804 x the period's lowest low) or the highest short level (1.196 x the highest high) is off the grid.
+price_grid = { ETHUSDT = [10, 100000], SOLUSDT = [0.1, 10000] }
+validity = """Context only, as for BTC (not pre-registered there and not part of any verdict): map validity vs the OI drop
+in each bar over the full history, and vs seconds with a Binance COIN-M ETHUSD_PERP / SOLUSD_PERP liquidation
+(2023-06-25..2024-10-14). No Tardis data."""
+not_run = "the extra checks h1_ls_crowding and h2_dvol_control (not among the three studies; DVOL needs Deribit) and the CoinGlass comparison"
+# Verdicts: CRITERIA.md section 1 applied mechanically, per symbol and hypothesis. BTC's verdict is computed by the
+# same rule from its existing out/ files, with nothing rescored.
+h1_pass = "test 'beats baseline' in all six sets, AND in no set is the null check's 95% interval wholly above zero, AND the planted x1 magnet is detected (interval above zero) in all six sets"
+h1_fail = "not a pass, the null check is clean and planted x1 is detected in all six sets, and at least one set with enough samples (not labelled 'too few samples') does not beat the baseline"
+h1_inconclusive = "everything else: planted x1 missed in any set (too little power), or the only sets that miss are labelled 'too few samples', or the null check finds an effect"
+h2_pass = "test MSE-reduction interval above zero in all six sets AND in no set is the null check's interval wholly above zero"
+h2_fail = "not a pass and the null check is clean"
+h2_inconclusive = "the null check finds an effect in any set"
+h2_power_note = "synthetic.py plants an H1 magnet only, so H2 has no planted check, as for BTC; the report says so"
+
+# ---------------------------------------------------------------------------------------------
+# Study 2. Day-trade rules D1-D4.
+[daytrade_study]
+unchanged = """daytrade/preregistration.toml in full: the four rules and every parameter, 10,000 USDT at 1x, taker fills,
+0.05% fee + 1 bp slippage per side (12 bp a round trip) plus funding, flat by 24:00 UTC, the no-skill twins, periods
+(train 2020-12-01..2024-12-31 for code checks only, test 2025-01-01..2026-10-31 scored once), 98.75% intervals from a
+7-day block bootstrap (2000 reps, seed 0), and the pass bar of its amendment 1 (CRITERIA.md section 5, 20% drawdown)."""
+data_change = "perp klines, mark klines and funding from data/alt/<SYMBOL>/raw (ETH from 2020-01, SOL from 2020-09); BTC also used carry_*_early folders, which don't exist here"
+periods = "unchanged for both symbols: SOL's perp starts in Sep 2020, so D2's 14 and D3's 30 warm-up days fall before 2020-12-01. Days without the bars a rule needs are skipped and counted, as the BTC rules say."
+cost_note = "the fee is the same VIP0 USD-M taker fee on all three perps. 1 bp slippage per side is BTC's and is kept; SOL's book is thinner, so the 2 bp sensitivity (reported, never scored, as for BTC) matters more there."
+
+# ---------------------------------------------------------------------------------------------
+# Study 3. Funding carry, historical (spot long + USD-M perp short).
+[carry_study]
+unchanged = """carry/preregistration.toml: 10,000 USDT capital, books at 1x/2x/3x with 2x scored, 0.25 reserve, VIP0 taker
+fees on both legs (spot 0.10%, perp 0.05%), 1 bp slippage per leg, isolated margin with maintenance margin 0.004,
+the rebalance and top-up rule, NAV and every scoring definition, two-month windows; variant (a) always on; variant (c)
+not run (dropped for BTC too). CRITERIA.md section 3: positive in at least 5 of the 7 calendar years 2020-2026, positive
+over the held-out period, held-out CAGR at least 5%, no liquidation at 2x."""
+variant_b = "BTC's amendment 2 values, fixed on BTC's tuning period and not re-tuned: theta = 0.0034 / 90 per 8 h (0.0000377778), N = 9, trailing window 21"
+b_theta = 0.000037777777777777778
+b_N = 9
+held_out = ["2023-01-01T00:00:00Z", "2026-10-31T23:55:00Z"]   # the carry study's own held-out period, unchanged (it differs from the map and day-trade test period)
+tuning_period_use = "start..2022-12-31: code checks only (nothing is tuned)"
+# What changes only because the data does:
+start_ETHUSDT = "2020-01-01T00:00:00Z"        # BTC's pre-registered start when no REST data is used (start_if_rest_declined), the first month of Vision ETHUSDT perp files
+start_SOLUSDT = "the first funding settlement at or after 00:00 UTC of the day after SOLUSDT's first Vision perp 5m bar at which that bar has a spot close, a perp close and a mark high; the report prints the date"
+years_note = "2020-2026 as for BTC. SOL's 2020 runs from its start, with BTC's formula NAV(last bar of year) / NAV(previous year end, or start) - 1, so the bar stays 5 of 7."
+
+# ---------------------------------------------------------------------------------------------
+[process]
+order = """1. This file and a CRITERIA.md amendment are committed before the first ETH or SOL download.
+2. Download with SHA-256 checks, then load.
+3. Train period (map, day-trade) and tuning period (carry) runs: code checks only (counts, no crash, null check, twins).
+   Nothing can be tuned. A bug found here is fixed and logged under [amendments] before any test scoring.
+4. The run code is committed. Then the held-out period is scored once per symbol and study."""
+log = "alt/test_runs.jsonl: a 'started' line before and a 'finished' line after every held-out scoring, with symbol, study, git head and uncommitted files. A scoring with uncommitted changes in src/, tests/, *.toml or alt/ definitions is refused. A crash stays on record; a rerun gets a note saying why, as for BTC."
+outputs = "data/alt/<SYMBOL>/ and out/alt/<SYMBOL>/ (gitignored, rebuildable); committed results in alt/<SYMBOL>/ and the report alt/report.md. BTC's out/, report/, daytrade/, carry/ and data/cache/ files are never written, and BTC's test logs get no entry."
+licence = "derived numbers and charts are CC BY-NC-SA 4.0 with credit to Binance Vision (Vision Dataset Terms cl. 2.4, 4.5)"
+
+[counting]
+tests_added = "per symbol: H1, H2, D1, D2, D3, D4, carry (a), carry (b) = 8 verdicts; 16 for ETH and SOL together"
+all_reported = "every symbol x study verdict goes in alt/report.md next to BTC's, whatever it is; none is dropped"
+not_variants = "no definition changes, so these are replications, not variants: they don't count toward backtest_variants.toml's cap of 10 or the day-trade limit of 4 rules, and they don't touch the paper stop rule"
+multiplicity = """Per-test levels are unchanged (95% for H1/H2, 98.75% per day-trade rule). With three symbols, the chance that a
+test passes on at least one of them by luck is about three times the per-test rate. So a pass on ETH or SOL is reported
+on its own bar, beside whether its interval also clears zero at the level that splits the error over three symbols
+(H1/H2 98.33%, day-trade 99.58%; same bootstrap, computed only if something passes). A pass on one symbol confirms
+nothing for another symbol or for BTC."""
+caveats = "as for BTC: per-set H1 power labels, planted x1 detection per set and the x3/x10 power curve; day-trade minimum detectable edge; carry two-month windows, top-ups and margin needed without top-ups"
+
+[amendments]
+# 1. 28 Nov 2026, about 14:10 UTC, while the download ran and before any ETH or SOL file was read. [map_study]
+#    planted_period says 2022-03-01..2024-02-28, but its own rule, "2 years from the train start, as for BTC", gives
+#    2024-02-29 in synthetic.py (train start + 2 years - 1 day; 2024 is a leap year). The rule holds: the date in
+#    that line was an arithmetic slip. No other line changes.
+planted_period_end = "2024-02-29"

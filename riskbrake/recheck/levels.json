@@ -1,0 +1,814 @@
+{
+ "made_utc": "2026-12-03T19:12:31Z",
+ "periods": {
+  "train": {
+   "last_day": "2024-12-31",
+   "d1_against_loader": {
+    "BTCUSDT": {
+     "points": 34574,
+     "times_equal": true,
+     "d1_mismatches": 0
+    },
+    "ETHUSDT": {
+     "points": 34622,
+     "times_equal": true,
+     "d1_mismatches": 0
+    }
+   },
+   "hours": {
+    "00:00": {
+     "first_decision": "2021-09-06",
+     "last_exit": "2024-12-30",
+     "weeks": 173,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [
+       "spot"
+      ],
+      "2025": []
+     },
+     "earning": {
+      "rows": [
+       {
+        "year": "2021",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2022",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2023",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2024",
+        "families": [
+         "spot"
+        ],
+        "all_equal": true
+       },
+       {
+        "year": "2025",
+        "families": [],
+        "all_equal": true
+       }
+      ],
+      "max_rel_diff_half_numbers": 0.0
+     },
+     "earned_equal": true,
+     "levels": {
+      "VOL": {
+       "days": 1211,
+       "equal": 1211,
+       "mismatches": []
+      },
+      "ALL": {
+       "days": 1211,
+       "equal": 1211,
+       "mismatches": []
+      },
+      "EARNED": {
+       "days": 1211,
+       "equal": 1211,
+       "mismatches": []
+      }
+     },
+     "reading_stats": {
+      "mismatches": [],
+      "rank_correlation_max_abs_diff": {
+       "pearson": 0.12716382320830666,
+       "spearman": 3.3306690738754696e-16
+      },
+      "max_rel_diff_shares": 0.0
+     },
+     "reading_stats_recomputed": {
+      "readings": {
+       "vol": {
+        "valid_days": {
+         "BTCUSDT": 1211,
+         "ETHUSDT": 1211
+        },
+        "book_rank_days": 1211,
+        "share_rank_above_0.80": 0.15194054500412882
+       },
+       "oi": {
+        "valid_days": {
+         "BTCUSDT": 1202,
+         "ETHUSDT": 1119
+        },
+        "book_rank_days": 1211,
+        "share_rank_above_0.80": 0.41288191577208916
+       },
+       "crowd": {
+        "valid_days": {
+         "BTCUSDT": 1186,
+         "ETHUSDT": 1094
+        },
+        "book_rank_days": 1186,
+        "share_rank_above_0.80": 0.18465430016863407
+       },
+       "sell": {
+        "valid_days": {
+         "BTCUSDT": 1074,
+         "ETHUSDT": 982
+        },
+        "book_rank_days": 774,
+        "share_rank_above_0.80": 0.27648578811369506
+       },
+       "froth": {
+        "valid_days": {
+         "BTCUSDT": 1197,
+         "ETHUSDT": 1197
+        },
+        "book_rank_days": 1204,
+        "share_rank_above_0.80": 0.18687707641196014
+       },
+       "gap": {
+        "valid_days": {
+         "BTCUSDT": 1190,
+         "ETHUSDT": 1197
+        },
+        "book_rank_days": 1197,
+        "share_rank_above_0.80": 0.13450292397660818
+       },
+       "xgap": {
+        "valid_days": {
+         "BTCUSDT": 1161,
+         "ETHUSDT": 1190
+        },
+        "book_rank_days": 1190,
+        "share_rank_above_0.80": 0.13277310924369748
+       },
+       "thin": {
+        "valid_days": {
+         "BTCUSDT": 725,
+         "ETHUSDT": 725
+        },
+        "book_rank_days": 425,
+        "share_rank_above_0.80": 0.5388235294117647
+       }
+      },
+      "families": {
+       "candles": {
+        "days": 1211,
+        "in_score_days": 1211,
+        "share_above_0.80": 0.15194054500412882
+       },
+       "futures": {
+        "days": 1211,
+        "in_score_days": 975,
+        "share_above_0.80": 0.13955408753096615
+       },
+       "book": {
+        "days": 425,
+        "in_score_days": 125,
+        "share_above_0.80": 0.5388235294117647
+       },
+       "premium": {
+        "days": 1204,
+        "in_score_days": 1194,
+        "share_above_0.80": 0.18687707641196014
+       },
+       "spot": {
+        "days": 1197,
+        "in_score_days": 1197,
+        "share_above_0.80": 0.1010860484544695
+       }
+      },
+      "rank_correlation": {
+       "candles~futures": {
+        "pearson": -0.07940529043668862,
+        "spearman": -0.07660146929270345
+       },
+       "book~candles": {
+        "pearson": 0.5828062382485485,
+        "spearman": 0.5753843988195859
+       },
+       "candles~premium": {
+        "pearson": 0.1413448905727486,
+        "spearman": 0.08721064953241826
+       },
+       "candles~spot": {
+        "pearson": 0.7235235372709127,
+        "spearman": 0.6951718029939007
+       },
+       "book~futures": {
+        "pearson": -0.4144733128416528,
+        "spearman": -0.4066821532223364
+       },
+       "futures~premium": {
+        "pearson": -0.27875044015624406,
+        "spearman": -0.2546838874283576
+       },
+       "futures~spot": {
+        "pearson": 0.10353705248401596,
+        "spearman": 0.10766366969287212
+       },
+       "book~premium": {
+        "pearson": 0.4035322704521386,
+        "spearman": 0.5306960936604452
+       },
+       "book~spot": {
+        "pearson": 0.34348443935511647,
+        "spearman": 0.3372163922477748
+       },
+       "premium~spot": {
+        "pearson": -0.007475512418583344,
+        "spearman": -0.12447305598372341
+       }
+      },
+      "versions": {
+       "VOL": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 1211,
+         "futures": 0,
+         "book": 0,
+         "premium": 0,
+         "spot": 0
+        },
+        "levels": {
+         "full": 0.6705202312138728,
+         "half": 0.19322873658133774,
+         "cash": 0.13625103220478943
+        }
+       },
+       "ALL": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 1211,
+         "futures": 975,
+         "book": 125,
+         "premium": 1194,
+         "spot": 1197
+        },
+        "levels": {
+         "full": 0.6952931461601982,
+         "half": 0.17588769611891,
+         "cash": 0.12881915772089184
+        }
+       },
+       "EARNED": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 1211,
+         "futures": 0,
+         "book": 0,
+         "premium": 0,
+         "spot": 364
+        },
+        "levels": {
+         "full": 0.6672171758876961,
+         "half": 0.22213047068538397,
+         "cash": 0.1106523534269199
+        }
+       }
+      }
+     },
+     "vol_first_applied_level": "2021-09-05"
+    },
+    "06:00": {
+     "first_decision": "2021-09-06",
+     "last_exit": "2024-12-30",
+     "weeks": 173,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [
+       "spot"
+      ],
+      "2025": []
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.06586465371097994,
+       "max_drawdown": 0.7394364013138575,
+       "calmar": -0.08907412942336788
+      },
+      "ALL": {
+       "cagr": -0.0077805598318821945,
+       "max_drawdown": 0.6808674946445424,
+       "calmar": -0.011427421477866495
+      },
+      "EARNED": {
+       "cagr": -0.04924884539946295,
+       "max_drawdown": 0.7394364013138575,
+       "calmar": -0.06660322011731612
+      },
+      "HOLD": {
+       "cagr": 0.09214069755420717,
+       "max_drawdown": 0.7754573156646964,
+       "calmar": 0.11882110812924268
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    },
+    "12:00": {
+     "first_decision": "2021-09-06",
+     "last_exit": "2024-12-30",
+     "weeks": 173,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [],
+      "2025": [
+       "futures"
+      ]
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.05504348488089583,
+       "max_drawdown": 0.7212415674493657,
+       "calmar": -0.0763176824036284
+      },
+      "ALL": {
+       "cagr": -0.03654743128146143,
+       "max_drawdown": 0.6980858964357228,
+       "calmar": -0.0523537740385027
+      },
+      "EARNED": {
+       "cagr": -0.05504348488089583,
+       "max_drawdown": 0.7212415674493657,
+       "calmar": -0.0763176824036284
+      },
+      "HOLD": {
+       "cagr": 0.09393289990166176,
+       "max_drawdown": 0.7754236720579588,
+       "calmar": 0.12113751912211518
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    },
+    "18:00": {
+     "first_decision": "2021-09-06",
+     "last_exit": "2024-12-30",
+     "weeks": 173,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [],
+      "2025": [
+       "futures"
+      ]
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.056723845611885815,
+       "max_drawdown": 0.7169802870545969,
+       "calmar": -0.07911493054420111
+      },
+      "ALL": {
+       "cagr": -0.009717546749462347,
+       "max_drawdown": 0.6831109324531965,
+       "calmar": -0.014225429996508138
+      },
+      "EARNED": {
+       "cagr": -0.056723845611885815,
+       "max_drawdown": 0.7169802870545969,
+       "calmar": -0.07911493054420111
+      },
+      "HOLD": {
+       "cagr": 0.09234034004604696,
+       "max_drawdown": 0.7753868865165383,
+       "calmar": 0.11908937544828781
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    }
+   }
+  },
+  "seen": {
+   "last_day": "2026-10-31",
+   "d1_against_loader": {
+    "BTCUSDT": {
+     "points": 66586,
+     "times_equal": true,
+     "d1_mismatches": 0
+    },
+    "ETHUSDT": {
+     "points": 66634,
+     "times_equal": true,
+     "d1_mismatches": 0
+    }
+   },
+   "hours": {
+    "00:00": {
+     "first_decision": "2025-01-06",
+     "last_exit": "2026-10-26",
+     "weeks": 94,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [
+       "spot"
+      ],
+      "2025": [],
+      "2026": []
+     },
+     "earning": {
+      "rows": [
+       {
+        "year": "2021",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2022",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2023",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2024",
+        "families": [
+         "spot"
+        ],
+        "all_equal": true
+       },
+       {
+        "year": "2025",
+        "families": [],
+        "all_equal": true
+       },
+       {
+        "year": "2026",
+        "families": [],
+        "all_equal": true
+       }
+      ],
+      "max_rel_diff_half_numbers": 0.0
+     },
+     "earned_equal": true,
+     "levels": {
+      "VOL": {
+       "days": 658,
+       "equal": 658,
+       "mismatches": []
+      },
+      "ALL": {
+       "days": 658,
+       "equal": 658,
+       "mismatches": []
+      },
+      "EARNED": {
+       "days": 658,
+       "equal": 658,
+       "mismatches": []
+      }
+     },
+     "reading_stats": {
+      "mismatches": [],
+      "rank_correlation_max_abs_diff": {
+       "pearson": 0.04054733116858983,
+       "spearman": 2.7755575615628914e-16
+      },
+      "max_rel_diff_shares": 0.0
+     },
+     "reading_stats_recomputed": {
+      "readings": {
+       "vol": {
+        "valid_days": {
+         "BTCUSDT": 658,
+         "ETHUSDT": 658
+        },
+        "book_rank_days": 658,
+        "share_rank_above_0.80": 0.1413373860182371
+       },
+       "oi": {
+        "valid_days": {
+         "BTCUSDT": 658,
+         "ETHUSDT": 658
+        },
+        "book_rank_days": 658,
+        "share_rank_above_0.80": 0.4939209726443769
+       },
+       "crowd": {
+        "valid_days": {
+         "BTCUSDT": 658,
+         "ETHUSDT": 658
+        },
+        "book_rank_days": 658,
+        "share_rank_above_0.80": 0.09422492401215805
+       },
+       "sell": {
+        "valid_days": {
+         "BTCUSDT": 658,
+         "ETHUSDT": 658
+        },
+        "book_rank_days": 658,
+        "share_rank_above_0.80": 0.13221884498480244
+       },
+       "froth": {
+        "valid_days": {
+         "BTCUSDT": 651,
+         "ETHUSDT": 651
+        },
+        "book_rank_days": 651,
+        "share_rank_above_0.80": 0.05069124423963134
+       },
+       "gap": {
+        "valid_days": {
+         "BTCUSDT": 651,
+         "ETHUSDT": 651
+        },
+        "book_rank_days": 651,
+        "share_rank_above_0.80": 0.17665130568356374
+       },
+       "xgap": {
+        "valid_days": {
+         "BTCUSDT": 651,
+         "ETHUSDT": 651
+        },
+        "book_rank_days": 651,
+        "share_rank_above_0.80": 0.1827956989247312
+       },
+       "thin": {
+        "valid_days": {
+         "BTCUSDT": 625,
+         "ETHUSDT": 625
+        },
+        "book_rank_days": 625,
+        "share_rank_above_0.80": 0.0208
+       }
+      },
+      "families": {
+       "candles": {
+        "days": 658,
+        "in_score_days": 658,
+        "share_above_0.80": 0.1413373860182371
+       },
+       "futures": {
+        "days": 658,
+        "in_score_days": 658,
+        "share_above_0.80": 0.013677811550151976
+       },
+       "book": {
+        "days": 625,
+        "in_score_days": 625,
+        "share_above_0.80": 0.0208
+       },
+       "premium": {
+        "days": 651,
+        "in_score_days": 651,
+        "share_above_0.80": 0.05069124423963134
+       },
+       "spot": {
+        "days": 651,
+        "in_score_days": 651,
+        "share_above_0.80": 0.10599078341013825
+       }
+      },
+      "rank_correlation": {
+       "candles~futures": {
+        "pearson": -0.018912303375611037,
+        "spearman": -0.03805382498918793
+       },
+       "book~candles": {
+        "pearson": 0.4683376758717106,
+        "spearman": 0.47667820998026833
+       },
+       "candles~premium": {
+        "pearson": -0.257582324732587,
+        "spearman": -0.27632037979899826
+       },
+       "candles~spot": {
+        "pearson": 0.6374561575285846,
+        "spearman": 0.613906108245676
+       },
+       "book~futures": {
+        "pearson": 0.19431749104673227,
+        "spearman": 0.2348648222153222
+       },
+       "futures~premium": {
+        "pearson": 0.4730182968063579,
+        "spearman": 0.4840902694407025
+       },
+       "futures~spot": {
+        "pearson": -0.33164512326356704,
+        "spearman": -0.3071586377134976
+       },
+       "book~premium": {
+        "pearson": -0.11372900671939891,
+        "spearman": -0.11522966924743439
+       },
+       "book~spot": {
+        "pearson": 0.33505175025096734,
+        "spearman": 0.3097703203173914
+       },
+       "premium~spot": {
+        "pearson": -0.697125946821029,
+        "spearman": -0.7126999803217308
+       }
+      },
+      "versions": {
+       "VOL": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 658,
+         "futures": 0,
+         "book": 0,
+         "premium": 0,
+         "spot": 0
+        },
+        "levels": {
+         "full": 0.7142857142857143,
+         "half": 0.23100303951367782,
+         "cash": 0.0547112462006079
+        }
+       },
+       "ALL": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 658,
+         "futures": 658,
+         "book": 625,
+         "premium": 651,
+         "spot": 651
+        },
+        "levels": {
+         "full": 0.7720364741641338,
+         "half": 0.16717325227963525,
+         "cash": 0.060790273556231005
+        }
+       },
+       "EARNED": {
+        "carried_days": 0,
+        "families_in_score_days": {
+         "candles": 658,
+         "futures": 0,
+         "book": 0,
+         "premium": 0,
+         "spot": 0
+        },
+        "levels": {
+         "full": 0.7142857142857143,
+         "half": 0.23100303951367782,
+         "cash": 0.0547112462006079
+        }
+       }
+      }
+     }
+    },
+    "06:00": {
+     "first_decision": "2025-01-06",
+     "last_exit": "2026-10-26",
+     "weeks": 94,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [
+       "spot"
+      ],
+      "2025": [],
+      "2026": []
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.12317407824737525,
+       "max_drawdown": 0.573256076487175,
+       "calmar": -0.2148674620287796
+      },
+      "ALL": {
+       "cagr": -0.10954050683301142,
+       "max_drawdown": 0.5116405492379932,
+       "calmar": -0.21409660941876968
+      },
+      "EARNED": {
+       "cagr": -0.12317407824737525,
+       "max_drawdown": 0.573256076487175,
+       "calmar": -0.2148674620287796
+      },
+      "HOLD": {
+       "cagr": -0.1681632814850399,
+       "max_drawdown": 0.6062947971149197,
+       "calmar": -0.2773622374548688
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    },
+    "12:00": {
+     "first_decision": "2025-01-06",
+     "last_exit": "2026-10-26",
+     "weeks": 94,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [],
+      "2025": [
+       "futures"
+      ],
+      "2026": []
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.1233718698296632,
+       "max_drawdown": 0.5844218775014608,
+       "calmar": -0.21110070409599754
+      },
+      "ALL": {
+       "cagr": -0.11843009713289532,
+       "max_drawdown": 0.5195735137928839,
+       "calmar": -0.22793713303119753
+      },
+      "EARNED": {
+       "cagr": -0.11532185224088831,
+       "max_drawdown": 0.5676404797920852,
+       "calmar": -0.20316002178549403
+      },
+      "HOLD": {
+       "cagr": -0.1649408715975904,
+       "max_drawdown": 0.6063975086892888,
+       "calmar": -0.2720012355494426
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    },
+    "18:00": {
+     "first_decision": "2025-01-06",
+     "last_exit": "2026-10-26",
+     "weeks": 94,
+     "earned_families_by_year": {
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [],
+      "2025": [
+       "futures"
+      ],
+      "2026": []
+     },
+     "books": {
+      "VOL": {
+       "cagr": -0.12123227087750932,
+       "max_drawdown": 0.5818282730076674,
+       "calmar": -0.20836435165107853
+      },
+      "ALL": {
+       "cagr": -0.1030819480141203,
+       "max_drawdown": 0.5054244757152642,
+       "calmar": -0.20395123894275458
+      },
+      "EARNED": {
+       "cagr": -0.1930523515667497,
+       "max_drawdown": 0.6238739399395632,
+       "calmar": -0.3094412816561169
+      },
+      "HOLD": {
+       "cagr": -0.1756984131971715,
+       "max_drawdown": 0.606922257428741,
+       "calmar": -0.2894908055300647
+      }
+     },
+     "max_rel_diff": {
+      "VOL": 0.0,
+      "ALL": 0.0,
+      "EARNED": 0.0,
+      "HOLD": 0.0
+     }
+    }
+   }
+  }
+ },
+ "seconds": 16
+}

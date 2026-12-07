@@ -1,0 +1,62 @@
+{
+ "definitions": "volbot3/extras.md (9b731f8)",
+ "period": "2023-01-01..2024-12-31",
+ "versions": {
+  "base": {
+   "trades": 87008,
+   "most_open_at_once": 238,
+   "capital_usdt": 238000.0,
+   "net_usdt": -27690.15,
+   "return_against_cash": -0.11634515371589799,
+   "max_drawdown_usdt": 57255.72,
+   "max_drawdown_share_of_capital": 0.24057025174501745,
+   "buy_and_hold_same_coins": {
+    "coins": 334,
+    "return": 0.6420873879718354,
+    "max_drawdown": 1.4541191815929864
+   }
+  },
+  "metrics": {
+   "trades": 89407,
+   "most_open_at_once": 235,
+   "capital_usdt": 235000.0,
+   "net_usdt": -79881.96,
+   "return_against_cash": -0.3399232249607316,
+   "max_drawdown_usdt": 92450.05,
+   "max_drawdown_share_of_capital": 0.39340448000950706,
+   "buy_and_hold_same_coins": {
+    "coins": 334,
+    "return": 0.6420873879718356,
+    "max_drawdown": 1.4541191815929868
+   }
+  },
+  "book": {
+   "trades": 85085,
+   "most_open_at_once": 236,
+   "capital_usdt": 236000.0,
+   "net_usdt": -30702.62,
+   "return_against_cash": -0.13009584744062913,
+   "max_drawdown_usdt": 60502.13,
+   "max_drawdown_share_of_capital": 0.25636493926094667,
+   "buy_and_hold_same_coins": {
+    "coins": 334,
+    "return": 0.6420873879718356,
+    "max_drawdown": 1.4541191815929824
+   }
+  },
+  "all": {
+   "trades": 87306,
+   "most_open_at_once": 235,
+   "capital_usdt": 235000.0,
+   "net_usdt": -75675.75,
+   "return_against_cash": -0.32202445485307285,
+   "max_drawdown_usdt": 87634.1,
+   "max_drawdown_share_of_capital": 0.3729110802715431,
+   "buy_and_hold_same_coins": {
+    "coins": 334,
+    "return": 0.6420873879718356,
+    "max_drawdown": 1.4541191815929868
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "run_utc": "2026-11-28T14:53:37Z",
+ "git_head": "91a5120",
+ "dirty_files": [],
+ "data_qa": {
+  "days": [
+   "2024-12-30",
+   "2024-12-31"
+  ],
+  "trades_per_day": {
+   "2024-12-30": 1913815,
+   "2024-12-31": 1516788
+  },
+  "trades": 3430603,
+  "seconds_without_trade": 3361,
+  "gaps_over_60s": [],
+  "n_gaps_over_60s": 0,
+  "funding_rows": 6
+ },
+ "result": {
+  "trades": 96,
+  "signals": 5646,
+  "blocked_by_position_or_cooldown": 5550,
+  "z_values": 171000,
+  "seconds_abs_z_ge_3": 5646,
+  "trades_per_day": 48.0,
+  "mean_net_bp": -9.975297913065127,
+  "ci_net_bp": [
+   -13.180592237234242,
+   -5.864207249736715
+  ],
+  "mean_twin_bp": -11.429349381413838,
+  "mean_rule_minus_twin_bp": 1.4540514683487094,
+  "ci_rule_minus_twin_bp": [
+   -1.5389333421218847,
+   5.320323073166554
+  ],
+  "mean_twin_realized_bp": -13.825421103197046,
+  "mean_same_exit_twin_bp": -11.999291838239248,
+  "mean_gross_bp": 2.0238686823085987,
+  "mean_cost_bp": 11.999166595373728,
+  "mean_funding_bp": 0.0,
+  "sd_net_bp": 19.958676346586216,
+  "hit_rate": 0.3229166666666667,
+  "long_share": 0.5520833333333334,
+  "exit_share": {
+   "time": 0.46875,
+   "sl": 0.3020833333333333,
+   "tp": 0.22916666666666666
+  },
+  "mean_hold_s": 421.54769791666666,
+  "entry_delay_ms_median": 303.0,
+  "exit_delay_ms_median": 318.5,
+  "total_net_usdt": -95.76285996542524,
+  "max_drawdown_usdt": 97.29284048367197,
+  "drawdown_200_hit_at_trade": null,
+  "net_usdt_first_half": -56.00696299310205,
+  "net_usdt_second_half": -39.755896972323164,
+  "mde80_net_bp": 5.225989276783948,
+  "ci_net_bp_2day_blocks": [
+   -9.975297913065127,
+   -9.975297913065127
+  ],
+  "ci_net_bp_3day_blocks": [
+   null,
+   null
+  ],
+  "sensitivity_mean_net_bp": {
+   "slip_0bp": -8.0379724925351,
+   "slip_2bp": -12.744667554995006,
+   "fee_0.04%": -7.97541994998497,
+   "latency_0ms": -10.29458421593804,
+   "latency_1000ms": -10.226907853179892
+  }
+ }
+}
